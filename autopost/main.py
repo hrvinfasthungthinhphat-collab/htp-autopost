@@ -27,6 +27,10 @@ def save_state(st):
 def handle_zalo(st):
     pending = st.setdefault("pending", {})
     done = st.setdefault("zalo_done", [])
+    if not config.ZALO_ADMIN_CHAT_IDS:
+        print("[zalo getMe]", str(zalo.call("getMe"))[:300])
+        print("[zalo getWebhookInfo]", str(zalo.call("getWebhookInfo"))[:300])
+        print("[zalo deleteWebhook]", str(zalo.call("deleteWebhook"))[:300])
     # Chưa có admin -> chế độ cài đặt: nghe 3 lượt x 30 giây để bắt tin nhắn lấy Chat ID
     updates = zalo.get_updates(max_rounds=3, wait=30) if not config.ZALO_ADMIN_CHAT_IDS else zalo.get_updates()
     for u in updates:
