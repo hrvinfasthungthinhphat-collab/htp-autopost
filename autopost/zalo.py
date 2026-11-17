@@ -26,7 +26,9 @@ def send_text(chat_id, text):
     if buf.strip():
         chunks.append(buf)
     for c in chunks:
-        call("sendMessage", {"chat_id": str(chat_id), "text": c.rstrip()})
+        r = call("sendMessage", {"chat_id": str(chat_id), "text": c.rstrip()})
+        if not r.get("ok"):
+            print("[zalo sendMessage lỗi]", str(r)[:300])
 
 
 def send_photo(chat_id, url, caption=None):
@@ -58,13 +60,15 @@ def _extract(it):
     }
 
 
-def get_updates(max_rounds=10):
+def get_updates(max_rounds=10, wait=10):
     """Lấy tin nhắn mới (long polling). Trả về list dict {chat_id, text, message_id}."""
     out = []
     for _ in range(max_rounds):
-        res = call("getUpdates", {"timeout": "10"}, timeout=40)
+        res = call("getUpdates", {"timeout": str(wait)}, timeout=wait + 30)
         print("[zalo getUpdates]", str(res)[:800])
         if not res.get("ok"):
+            if res.get("error_code") == 408 and _ < max_rounds - 1 and wait >= 30:
+                continue  # chế độ chờ dài: hết 1 lượt thì nghe tiếp
             break
         result = res.get("result")
         items = result if isinstance(result, list) else ([result] if result else [])

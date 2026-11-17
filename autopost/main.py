@@ -27,7 +27,9 @@ def save_state(st):
 def handle_zalo(st):
     pending = st.setdefault("pending", {})
     done = st.setdefault("zalo_done", [])
-    for u in zalo.get_updates():
+    # Chưa có admin -> chế độ cài đặt: nghe 3 lượt x 30 giây để bắt tin nhắn lấy Chat ID
+    updates = zalo.get_updates(max_rounds=3, wait=30) if not config.ZALO_ADMIN_CHAT_IDS else zalo.get_updates()
+    for u in updates:
         if u["message_id"] and u["message_id"] in done:
             continue
         done.append(u["message_id"])
