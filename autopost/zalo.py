@@ -41,11 +41,29 @@ def broadcast(text):
         send_text(cid, text)
 
 
+def _extract(it):
+    """Rút chat_id / text / message_id từ 1 update (chấp nhận vài dạng cấu trúc)."""
+    it = it or {}
+    msg = it.get("message")
+    if not msg and isinstance(it.get("result"), dict):
+        msg = it["result"].get("message")
+    msg = msg or {}
+    chat = msg.get("chat") or {}
+    sender = msg.get("from") or it.get("sender") or {}
+    return {
+        "chat_id": str(chat.get("id") or sender.get("id") or ""),
+        "text": (msg.get("text") or "").strip(),
+        "message_id": str(msg.get("message_id") or msg.get("msg_id") or ""),
+        "event": it.get("event_name", ""),
+    }
+
+
 def get_updates(max_rounds=10):
     """Lấy tin nhắn mới (long polling). Trả về list dict {chat_id, text, message_id}."""
     out = []
     for _ in range(max_rounds):
-        res = call("getUpdates", {"timeout": "5"}, timeout=30)
+        res = call("getUpdates", {"timeout": "10"}, timeout=40)
+        print("[zalo getUpdates]", str(res)[:800])
         if not res.get("ok"):
             break
         result = res.get("result")
@@ -54,17 +72,12 @@ def get_updates(max_rounds=10):
             break
         new = 0
         for it in items:
-            msg = (it or {}).get("message") or {}
-            mid = str(msg.get("message_id") or "")
-            if any(o["message_id"] == mid for o in out):
+            u = _extract(it)
+            if not u["chat_id"] or any(o["message_id"] == u["message_id"] and u["message_id"] for o in out):
                 continue
             new += 1
-            out.append({
-                "chat_id": str((msg.get("chat") or {}).get("id") or (msg.get("from") or {}).get("id") or ""),
-                "text": (msg.get("text") or "").strip(),
-                "message_id": mid,
-                "event": (it or {}).get("event_name", ""),
-            })
+            out.append(u)
         if new == 0:
             break
+    print(f"[zalo] nhận {len(out)} tin nhắn")
     return out
