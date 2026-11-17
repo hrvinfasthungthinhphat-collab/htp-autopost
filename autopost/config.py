@@ -1,0 +1,51 @@
+"""Cấu hình đọc từ biến môi trường (GitHub Secrets / Variables)."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def env(name, default=""):
+    v = os.environ.get(name, "")
+    return v.strip() if v.strip() else default
+
+
+# --- Bắt buộc (GitHub Secrets) ---
+# FB_PAGES: mỗi dòng 1 page, dạng  PAGE_ID|PAGE_TOKEN|Tên hiển thị
+def _pages():
+    pages = []
+    for ln in env("FB_PAGES").replace(",", "\n").splitlines():
+        parts = [x.strip() for x in ln.split("|")]
+        if len(parts) >= 2 and parts[0] and parts[1]:
+            pages.append({"id": parts[0], "token": parts[1], "name": parts[2] if len(parts) > 2 else parts[0]})
+    if not pages and env("FB_PAGE_ID") and env("FB_PAGE_TOKEN"):
+        pages.append({"id": env("FB_PAGE_ID"), "token": env("FB_PAGE_TOKEN"), "name": "Page"})
+    return pages
+
+
+FB_PAGES = _pages()
+APIFY_TOKEN = env("APIFY_TOKEN")
+GEMINI_API_KEY = env("GEMINI_API_KEY")
+ZALO_BOT_TOKEN = env("ZALO_BOT_TOKEN")
+ZALO_ADMIN_CHAT_IDS = [x.strip() for x in env("ZALO_ADMIN_CHAT_IDS").split(",") if x.strip()]
+
+# --- Tùy chọn (GitHub Variables) ---
+SOURCE_PAGE_URL = env("SOURCE_PAGE_URL", "https://www.facebook.com/VinFastAuto.Official")
+APIFY_ACTOR = env("APIFY_ACTOR", "apify~facebook-posts-scraper")
+APIFY_INPUT_JSON = env("APIFY_INPUT_JSON")  # VD: {"pageUrls":["{URL}"],"maxPosts":{LIMIT}}
+FETCH_LIMIT = int(env("FETCH_LIMIT", "3"))               # số bài mới nhất lấy mỗi lần
+FETCH_INTERVAL_MIN = int(env("FETCH_INTERVAL_MIN", "180"))  # bao lâu quét page VinFast 1 lần
+GEMINI_MODEL = env("GEMINI_MODEL", "gemini-2.5-flash")
+GRAPH_VERSION = env("GRAPH_VERSION", "v27.0")
+LOGO_POSITION = env("LOGO_POSITION", "top-right")       # top-left | top-right | bottom-left | bottom-right
+LOGO_WIDTH_RATIO = float(env("LOGO_WIDTH_RATIO", "0.30"))
+PENDING_EXPIRE_HOURS = int(env("PENDING_EXPIRE_HOURS", "72"))
+
+LOGO_PATH = ROOT / "assets" / "logo.png"
+FOOTER_PATH = ROOT / "autopost" / "footer.txt"
+STATE_PATH = ROOT / "state" / "state.json"
+WORK_DIR = ROOT / "work"
+
+
+def footer():
+    return FOOTER_PATH.read_text(encoding="utf-8").strip()

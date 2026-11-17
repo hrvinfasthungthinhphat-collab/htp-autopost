@@ -1,0 +1,177 @@
+"""Chạy 1 vòng: xử lý lệnh duyệt Zalo -> quét bài mới VinFast -> tạo bản nháp gửi Zalo."""
+import json
+import re
+import traceback
+from datetime import datetime, timedelta, timezone
+
+from . import config, facebook, imaging, rewrite, source, zalo
+
+CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
+NOW = datetime.now(timezone.utc)
+
+
+def load_state():
+    if config.STATE_PATH.exists():
+        return json.loads(config.STATE_PATH.read_text(encoding="utf-8"))
+    return {}
+
+
+def save_state(st):
+    st["seen"] = st.get("seen", [])[-300:]
+    st["zalo_done"] = st.get("zalo_done", [])[-500:]
+    config.STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    config.STATE_PATH.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# ---------- 1. Lệnh duyệt từ Zalo ----------
+def handle_zalo(st):
+    pending = st.setdefault("pending", {})
+    done = st.setdefault("zalo_done", [])
+    for u in zalo.get_updates():
+        if u["message_id"] and u["message_id"] in done:
+            continue
+        done.append(u["message_id"])
+        cid, text = u["chat_id"], u["text"]
+        if not config.ZALO_ADMIN_CHAT_IDS:
+            zalo.send_text(cid, f"Chat ID của bạn: {cid}\nHãy lưu số này vào secret ZALO_ADMIN_CHAT_IDS.")
+            continue
+        if cid not in config.ZALO_ADMIN_CHAT_IDS:
+            continue
+        m = CMD_RE.match(text)
+        if not m:
+            if text.lower() in ("help", "huongdan", "hướng dẫn", "?"):
+                zalo.send_text(cid, help_text())
+            elif text.lower() in ("list", "ds", "danh sach", "danh sách"):
+                zalo.send_text(cid, "Bài chờ duyệt: " + (", ".join(f"#{k}" for k in pending) or "không có"))
+            continue
+        act, code, extra = m.group(1).lower(), m.group(2), m.group(3).strip()
+        item = pending.get(code)
+        if not item:
+            zalo.send_text(cid, f"Không tìm thấy bài #{code} (đã xử lý hoặc hết hạn).")
+            continue
+        try:
+            if act in ("huy", "hủy"):
+                pending.pop(code)
+                zalo.broadcast(f"🗑 Đã hủy bài #{code}.")
+            else:
+                msg = item["message"]
+                if act in ("sua", "sửa"):
+                    if not extra:
+                        zalo.send_text(cid, f"Cú pháp: SUA {code} <nội dung mới>")
+                        continue
+                    msg = extra if "0974 489 876" in extra else rewrite.compose(extra)
+                lines, left = [], []
+                for page in config.FB_PAGES:
+                    if page["id"] in item.get("done_pages", []):
+                        continue
+                    try:
+                        ids = item.get("photo_ids", {}).get(page["id"], [])
+                        _, link = facebook.publish(page, msg, ids)
+                        item.setdefault("done_pages", []).append(page["id"])
+                        lines.append(f"✅ {page['name']}: {link}")
+                    except Exception as e:
+                        left.append(page["name"])
+                        lines.append(f"❌ {page['name']}: {e}")
+                if left:
+                    item["message"] = msg
+                    lines.append(f"→ Nhắn lại OK {code} để thử đăng lại cho: {', '.join(left)}")
+                else:
+                    pending.pop(code)
+                zalo.broadcast(f"Bài #{code}:\n" + "\n".join(lines))
+        except Exception as e:
+            zalo.send_text(cid, f"❌ Lỗi khi đăng #{code}: {e}")
+
+
+def expire_pending(st):
+    pending = st.setdefault("pending", {})
+    for code in list(pending):
+        created = datetime.fromisoformat(pending[code]["created"])
+        if NOW - created > timedelta(hours=config.PENDING_EXPIRE_HOURS):
+            pending.pop(code)
+            zalo.broadcast(f"⌛ Bài #{code} quá {config.PENDING_EXPIRE_HOURS}h không duyệt, đã tự hủy.")
+
+
+# ---------- 2. Quét bài mới ----------
+def due_for_fetch(st):
+    last = st.get("last_fetch")
+    return not last or NOW - datetime.fromisoformat(last) >= timedelta(minutes=config.FETCH_INTERVAL_MIN - 10)
+
+
+def make_draft(st, post):
+    code = str(st.get("next_code", 1))
+    st["next_code"] = int(code) + 1
+    photo_ids, preview_urls = {}, []
+    if post["images"]:
+        files = imaging.process(post["images"], config.WORK_DIR, f"p{code}")
+        for n, page in enumerate(config.FB_PAGES):
+            photo_ids[page["id"]] = []
+            for f in files:
+                pid, url = facebook.upload_unpublished_photo(page, f)
+                photo_ids[page["id"]].append(pid)
+                if n == 0:
+                    preview_urls.append(url)
+    body, used_ai, note = rewrite.rewrite(post["text"])
+    message = rewrite.compose(body)
+    st["pending"][code] = {
+        "source_id": post["id"], "source_url": post["url"], "message": message,
+        "photo_ids": photo_ids, "created": NOW.isoformat(),
+    }
+    for cid in config.ZALO_ADMIN_CHAT_IDS:
+        for i, url in enumerate(preview_urls):
+            zalo.send_photo(cid, url, f"#{code} – ảnh {i + 1}/{len(preview_urls)}")
+        zalo.send_text(cid, f"📝 BẢN NHÁP #{code}\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}\n"
+                            f"━━━━━━━━━━━━\n{message}")
+        zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
+                            f"SUA {code} <nội dung mới>  → đăng bản anh sửa")
+
+
+def fetch_new(st):
+    posts, _ = source.fetch_posts()
+    st["last_fetch"] = NOW.isoformat()
+    seen = st.setdefault("seen", [])
+    fails = st.setdefault("fails", {})
+    if not st.get("bootstrapped"):
+        seen.extend(p["id"] for p in posts if p["id"] not in seen)
+        st["bootstrapped"] = True
+        zalo.broadcast(f"🚀 Hệ thống đã khởi động. Bỏ qua {len(posts)} bài cũ, từ giờ bài mới của VinFast "
+                       f"sẽ được gửi về đây để duyệt.\nGõ HELP để xem lệnh.")
+        return
+    for post in [p for p in posts if p["id"] not in seen]:
+        try:
+            if post["is_video"]:
+                zalo.broadcast(f"🎬 VinFast vừa đăng bài VIDEO (chưa hỗ trợ tự động):\n{post['url']}")
+            elif not post["text"] and not post["images"]:
+                pass
+            else:
+                make_draft(st, post)
+            seen.append(post["id"])
+            fails.pop(post["id"], None)
+        except Exception as e:
+            traceback.print_exc()
+            fails[post["id"]] = fails.get(post["id"], 0) + 1
+            if fails[post["id"]] >= 3:
+                seen.append(post["id"])
+                fails.pop(post["id"], None)
+                zalo.broadcast(f"❌ Bỏ qua bài sau 3 lần lỗi: {post['url']}\n{e}")
+
+
+def help_text():
+    return ("📖 LỆNH:\nOK 12 → đăng bài #12\nHUY 12 → hủy bài #12\n"
+            "SUA 12 <nội dung> → đăng với nội dung anh viết (tự thêm chân trang nếu thiếu)\n"
+            "LIST → xem các bài đang chờ duyệt")
+
+
+def main():
+    st = load_state()
+    st.setdefault("pending", {})
+    try:
+        handle_zalo(st)
+        expire_pending(st)
+        if config.ZALO_ADMIN_CHAT_IDS and due_for_fetch(st):
+            fetch_new(st)
+    finally:
+        save_state(st)
+
+
+if __name__ == "__main__":
+    main()
