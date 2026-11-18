@@ -1,5 +1,6 @@
 """Chạy 1 vòng: xử lý lệnh duyệt Zalo -> quét bài mới VinFast -> tạo bản nháp gửi Zalo."""
 import json
+import os
 import re
 import traceback
 from datetime import datetime, timedelta, timezone
@@ -134,7 +135,10 @@ def make_draft(st, post):
 
 
 def fetch_new(st):
-    posts, _ = source.fetch_posts()
+    posts, raw = source.fetch_posts()
+    print(f"[apify] nhận {len(raw)} bản ghi, đọc được {len(posts)} bài")
+    for p in posts:
+        print(f"   • {p['id']} | ảnh: {len(p['images'])} | video: {p['is_video']} | {p['text'][:60]!r}")
     st["last_fetch"] = NOW.isoformat()
     seen = st.setdefault("seen", [])
     fails = st.setdefault("fails", {})
@@ -175,8 +179,10 @@ def main():
     try:
         handle_zalo(st)
         expire_pending(st)
-        if config.ZALO_ADMIN_CHAT_IDS and due_for_fetch(st):
+        if config.ZALO_ADMIN_CHAT_IDS and (due_for_fetch(st) or os.environ.get("FORCE_FETCH") == "1"):
             fetch_new(st)
+        else:
+            print(f"[apify] chưa đến giờ quét (lần trước: {st.get('last_fetch')}, đã khởi động: {st.get('bootstrapped')})")
     finally:
         save_state(st)
 
