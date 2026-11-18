@@ -2,8 +2,10 @@ name: VinFast HTP AutoPost
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/30 * * * *"   # 30 phút chạy 1 lần (GitHub có thể trễ vài phút)
   workflow_dispatch:
+  repository_dispatch:
+    types: [zalo]
 
 concurrency:
   group: autopost
@@ -23,13 +25,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Chay he thong
+      - name: Chạy hệ thống
         env:
           FB_PAGES: ${{ secrets.FB_PAGES }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_ADMIN_CHAT_IDS: ${{ secrets.ZALO_ADMIN_CHAT_IDS }}
+          ZALO_INBOX_URL: ${{ secrets.ZALO_INBOX_URL }}
+          ZALO_INBOX_SECRET: ${{ secrets.ZALO_INBOX_SECRET }}
           SOURCE_PAGE_URL: ${{ vars.SOURCE_PAGE_URL }}
           APIFY_ACTOR: ${{ vars.APIFY_ACTOR }}
           APIFY_INPUT_JSON: ${{ vars.APIFY_INPUT_JSON }}
@@ -39,7 +43,7 @@ jobs:
           LOGO_POSITION: ${{ vars.LOGO_POSITION }}
           LOGO_WIDTH_RATIO: ${{ vars.LOGO_WIDTH_RATIO }}
         run: python -m autopost.main
-      - name: Luu trang thai
+      - name: Lưu trạng thái
         if: always()
         run: |
           git config user.name "htp-bot"
