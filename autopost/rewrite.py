@@ -1,67 +1,97 @@
-"""Viết lại nội dung bằng Gemini, KHÓA CỨNG mọi dòng chứa con số / chính sách / ưu đãi.
+"""Viết lại nội dung bằng AI nhưng GIỮ TUYỆT ĐỐI số liệu, chính sách, ưu đãi.
 
-Cơ chế:
-1. Code tách mọi dòng có chữ số hoặc từ khóa chính sách -> thay bằng [[P1]], [[P2]]...
-2. AI chỉ được viết lại phần còn lại, phải giữ nguyên các placeholder.
-3. Code kiểm tra: đủ placeholder, đúng thứ tự, không có con số/link mới.
-4. Code chèn lại NGUYÊN VĂN các dòng gốc. Sai -> thử lại; vẫn sai -> dùng nguyên văn bài gốc.
+Cơ chế (phân loại từng dòng):
+1. Dòng ƯU ĐÃI/CHÍNH SÁCH và dòng LƯU Ý  -> khóa nguyên văn bằng [[P1]], [[P2]]...
+2. Dòng THÔNG SỐ (có số nhưng không phải ưu đãi) -> AI được viết lại câu, nhưng từng
+   "số + đơn vị" (vd 370 km, 43 kWh) phải xuất hiện y nguyên -> code kiểm tra.
+3. Phần còn lại -> AI viết lại hoàn toàn, theo 1 "góc viết" chọn ngẫu nhiên mỗi bài.
+4. Kiểm tra: đủ placeholder, đủ mọi số liệu, không thêm số/ưu đãi/link mới.
+   Sai -> thử lại; vẫn sai -> dùng nguyên văn bài gốc.
 """
+import random
 import re
 import time
+import unicodedata
 
 import requests
 
 from . import config
 
-POLICY_KW = [
-    "ưu đãi", "khuyến mại", "khuyến mãi", "miễn phí", "tặng", "giảm", "hỗ trợ", "lãi suất",
-    "trả góp", "bảo hành", "áp dụng", "điều kiện", "chính sách", "voucher", "hoàn tiền",
-    "trả trước", "đặt cọc", "giá", "quà", "chiết khấu", "thời hạn", "từ ngày", "đến hết",
-    "thuê pin", "ưu tiên", "bảo dưỡng", "cam kết", "độc quyền", "duy nhất",
+# Có các từ này -> dòng là ưu đãi/chính sách -> KHÓA NGUYÊN VĂN
+LOCK_KW = [
+    "ưu đãi", "khuyến mại", "khuyến mãi", "miễn phí", "tặng", "giảm", "lãi suất", "trả góp",
+    "trả trước", "bảo hành", "áp dụng", "điều kiện", "chính sách", "voucher", "hoàn tiền",
+    "đặt cọc", "cọc", "quà", "chiết khấu", "thuê pin", "giá", "vay", "hỗ trợ", "thời gian",
+    "từ ngày", "đến hết", "đến ngày", "hạn", "minh họa", "minh hoạ", "tham khảo", "lưu ý",
 ]
+# AI không được tự thêm các từ khuyến mại này nếu bài gốc không có
+NEW_PROMO_KW = [
+    "ưu đãi", "khuyến mại", "khuyến mãi", "miễn phí", "tặng", "giảm giá", "lãi suất", "trả góp",
+    "voucher", "hoàn tiền", "quà", "chiết khấu", "bảo hành", "thuê pin", "0 đồng", "0đ",
+]
+UNITS = r"(?:%|km/h|km|kwh|kw|triệu|tỷ|nghìn|ngàn|đồng|vnđ|vnd|đ|năm|tháng|ngày|chỗ|lít|giờ|phút|giây|mã lực|hp|nm|inch|mm|cm|kg|l)"
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
+SPEC_RE = re.compile(r"\d+(?:[.,]\d+)*\s*" + UNITS + r"\b", re.I)
 PH_RE = re.compile(r"\[\[P(\d+)\]\]")
 
+ANGLES = [
+    "Mở bằng một câu hỏi chạm đúng nỗi băn khoăn thực tế của người định mua xe.",
+    "Mở bằng một tình huống đời thường (đi làm, đưa đón con, về quê, cuối tuần) rồi dẫn vào xe.",
+    "Mở bằng con số/thông số ấn tượng nhất trong bài và giải thích nó có lợi gì cho người dùng.",
+    "Mở bằng góc nhìn chi phí: tiết kiệm, vận hành nhẹ ví, đầu tư đáng tiền.",
+    "Mở bằng góc nhìn gia đình: an toàn, rộng rãi, yên tâm cho người thân.",
+    "Mở bằng một nhận định ngắn, mạnh, tự tin như lời tư vấn viên giàu kinh nghiệm.",
+    "Mở bằng sự so sánh trước/sau khi chuyển sang xe điện.",
+]
 
-def is_protected(line: str) -> bool:
+
+def _norm(t):
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", t).lower()).strip()
+
+
+def is_locked(line: str) -> bool:
     s = line.strip()
-    if not s:
+    if not s or all(tok.startswith("#") for tok in s.split()):
         return False
-    if all(tok.startswith("#") for tok in s.split()):   # dòng chỉ có hashtag
-        return False
-    low = s.lower()
-    return bool(re.search(r"\d", s)) or any(k in low for k in POLICY_KW)
+    low = _norm(s)
+    return s.startswith("(*") or s.startswith("*") or any(k in low for k in LOCK_KW)
 
 
 def mask(text: str):
-    lines, protected, out = text.splitlines(), [], []
-    for ln in lines:
-        if is_protected(ln):
+    protected, out = [], []
+    for ln in text.splitlines():
+        if is_locked(ln):
             protected.append(ln)
             out.append(f"[[P{len(protected)}]]")
         else:
             out.append(ln)
-    return "\n".join(out), protected
+    masked = "\n".join(out)
+    specs = sorted({_norm(m.group(0)) for m in SPEC_RE.finditer(masked)})
+    return masked, protected, specs
 
 
-def validate(ai_text: str, n_protected: int, original: str):
+def validate(ai_text: str, n_protected: int, original: str, specs=()):
     found = [int(x) for x in PH_RE.findall(ai_text)]
     if found != list(range(1, n_protected + 1)):
-        return f"Placeholder sai. Cần đúng [[P1]]..[[P{n_protected}]] mỗi cái 1 lần theo thứ tự, nhận được {found}."
+        return f"Mã khóa sai. Cần đúng [[P1]]..[[P{n_protected}]] mỗi mã 1 lần, đúng thứ tự; nhận được {found}."
     rest = PH_RE.sub("", ai_text)
+    nrest = _norm(rest)
+    missing = [sp for sp in specs if re.sub(r"\s", "", sp) not in re.sub(r"\s", "", nrest)]
+    if missing:
+        return f"Thiếu hoặc sai thông số: {missing}. Phải giữ y nguyên từng số kèm đơn vị."
     allowed = set(NUM_RE.findall(original))
     new_nums = [n for n in NUM_RE.findall(rest) if n not in allowed]
     if new_nums:
         return f"Có con số không có trong bài gốc: {new_nums}. Không được thêm con số."
-    low_orig = original.lower()
-    new_kw = [k for k in POLICY_KW if k in rest.lower() and k not in low_orig]
+    low_orig = _norm(original)
+    new_kw = [k for k in NEW_PROMO_KW if k in nrest and k not in low_orig]
     if new_kw:
-        return f"Có từ ngữ chính sách/ưu đãi không có trong bài gốc: {new_kw}. Không được thêm."
+        return f"Có từ ngữ ưu đãi không có trong bài gốc: {new_kw}. Không được thêm."
     for bad in ("http", "www.", "hotline", "0974"):
-        if bad in rest.lower() and bad not in low_orig:
+        if bad in nrest and bad not in low_orig:
             return "Không được tự thêm link/hotline/thông tin liên hệ."
-    if len(rest.strip()) < 10 and n_protected == 0:
-        return "Nội dung quá ngắn."
+    if len(rest.strip()) < 40:
+        return "Nội dung viết lại quá ngắn."
     return None
 
 
@@ -69,16 +99,31 @@ def unmask(ai_text: str, protected):
     return PH_RE.sub(lambda m: protected[int(m.group(1)) - 1], ai_text)
 
 
-PROMPT = """Bạn là copywriter của VinFast Hưng Thịnh Phát – đại lý ủy quyền chính thức tại Thái Bình/Hưng Yên.
-Viết lại bài đăng fanpage dưới đây để KHÔNG trùng lặp với bài gốc của hãng, giữ nguyên ý.
+PROMPT = """Bạn là copywriter giỏi nhất của VinFast Hưng Thịnh Phát – đại lý ủy quyền chính thức (Thái Bình/Hưng Yên).
+Nhiệm vụ: VIẾT LẠI HOÀN TOÀN bài đăng fanpage dưới đây thành một bài mới, hay hơn, tự nhiên như người thật viết,
+không trùng câu chữ với bài gốc của hãng (để Facebook không coi là nội dung sao chép).
 
-QUY TẮC BẮT BUỘC:
-- Các mã [[P1]], [[P2]]... là nội dung chính sách/số liệu bị khóa. Giữ NGUYÊN mỗi mã đúng 1 lần, đúng thứ tự, mỗi mã đứng riêng 1 dòng. Không sửa, không tách, không bỏ.
-- TUYỆT ĐỐI không thêm bất kỳ con số, giá, %, ngày tháng, chính sách, quà tặng nào mới.
-- Không thêm hotline, địa chỉ, link (sẽ được thêm tự động).
-- Viết 1 câu hook mới hấp dẫn ở đầu bài, giọng gần gũi với khách hàng Thái Bình, chuyên nghiệp, không sến.
-- Giữ emoji vừa phải, độ dài tương đương bài gốc. Có thể giữ hoặc viết lại hashtag, thêm #VinFastHungThinhPhat #VinFastThaiBinh.
+GÓC VIẾT CHO BÀI NÀY: {angle}
+
+YÊU CẦU VĂN PHONG:
+- Viết lại toàn bộ thân bài bằng câu chữ mới: đổi cấu trúc câu, đổi thứ tự trình bày, đổi cách diễn đạt. KHÔNG chép lại câu nào của bài gốc (trừ các mã khóa).
+- Giọng đại lý: gần gũi, chân thành, chuyên nghiệp, có cảm xúc nhưng không sến, không khẩu hiệu sáo rỗng.
+- Câu đầu tiên phải cuốn hút, khác hẳn các câu mở đầu đã dùng gần đây (liệt kê bên dưới). Không mở đầu bằng "Bà con", không lặp lại cấu trúc "...đang nhắm/đang tìm... chưa, ghé ngay...".
+- Không cần lần nào cũng nhắc tên tỉnh; nếu nhắc thì tự nhiên, tối đa 1 lần.
+- Thông số kỹ thuật: diễn đạt thành LỢI ÍCH cho người dùng; được viết lại câu nhưng PHẢI giữ y nguyên từng con số kèm đơn vị.
+- Gạch đầu dòng ngắn gọn, emoji vừa phải (3–6 cái), độ dài tương đương bài gốc.
+- Kết bài bằng 1 câu kêu gọi hành động mới mẻ (lái thử, ghé showroom, inbox), không lặp khuôn.
+- Hashtag: giữ hashtag dòng xe, thêm #VinFastHungThinhPhat #VinFastThaiBinh.
+
+QUY TẮC BẮT BUỘC (vi phạm sẽ bị loại):
+- Các mã [[P1]], [[P2]]... là nội dung ưu đãi/chính sách/lưu ý đã khóa. Giữ NGUYÊN mỗi mã đúng 1 lần, đúng thứ tự, đứng riêng 1 dòng.
+- Giữ y nguyên các thông số: {specs}
+- TUYỆT ĐỐI không thêm con số, giá, %, ngày tháng, ưu đãi, quà tặng nào không có trong bài gốc.
+- Không thêm hotline, địa chỉ, link (hệ thống tự thêm chân trang).
 - Chỉ trả về nội dung bài viết, không giải thích.
+
+CÁC CÂU MỞ ĐẦU ĐÃ DÙNG GẦN ĐÂY (KHÔNG được dùng lại hoặc na ná):
+{recent}
 
 BÀI GỐC:
 <<<
@@ -205,24 +250,34 @@ def call_ai(prompt: str) -> str:
     raise RuntimeError(" | ".join(errors) or "Chưa khai báo key AI nào")
 
 
-def rewrite(original: str, llm=None, tries=3):
+def rewrite(original: str, llm=None, tries=3, recent_hooks=()):
     """Trả về (nội_dung, dùng_AI: bool, ghi_chú)."""
+    llm = llm or call_ai
     if not original.strip():
         return "", False, "Bài gốc không có chữ."
-    llm = llm or call_ai
-    masked, protected = mask(original)
-    prompt = PROMPT.format(masked=masked)
+    masked, protected, specs = mask(original)
+    prompt = PROMPT.format(angle=random.choice(ANGLES), specs=", ".join(specs) or "(không có)",
+                           recent="\n".join(f"- {h}" for h in recent_hooks) or "(chưa có)",
+                           masked=masked)
     err = None
     for _ in range(tries):
         try:
-            out = llm(prompt if not err else prompt + f"\n\nLẦN TRƯỚC BỊ LỖI: {err} Hãy sửa.")
+            out = llm(prompt if not err else prompt + f"\n\nLẦN TRƯỚC BỊ LOẠI VÌ: {err} Hãy viết lại cho đúng.")
         except Exception as e:  # lỗi mạng / quota
             err = f"Lỗi gọi AI: {e}"
             continue
-        err = validate(out, len(protected), original)
+        err = validate(out, len(protected), original, specs)
         if not err:
-            return unmask(out, protected), True, f"Khóa {len(protected)} dòng số liệu/chính sách."
+            return (unmask(out, protected), True,
+                    f"Viết lại toàn bài; khóa {len(protected)} dòng ưu đãi/chính sách, giữ {len(specs)} thông số.")
     return original, False, f"Dùng NGUYÊN VĂN bài gốc vì AI không đạt kiểm tra ({err})."
+
+
+def first_line(text: str) -> str:
+    for ln in text.splitlines():
+        if ln.strip() and not PH_RE.search(ln):
+            return ln.strip()[:150]
+    return ""
 
 
 def compose(body: str) -> str:

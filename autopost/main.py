@@ -124,7 +124,11 @@ def make_draft(st, post):
                 photo_ids[page["id"]].append(pid)
                 if n == 0:
                     preview_urls.append(url)
-    body, used_ai, note = rewrite.rewrite(post["text"])
+    recent = st.setdefault("recent_hooks", [])
+    body, used_ai, note = rewrite.rewrite(post["text"], recent_hooks=recent[-8:])
+    if used_ai:
+        recent.append(rewrite.first_line(body))
+        st["recent_hooks"] = recent[-8:]
     message = rewrite.compose(body)
     st["pending"][code] = {
         "source_id": post["id"], "source_url": post["url"], "message": message,
