@@ -109,9 +109,11 @@ def due_for_fetch(st):
 def make_draft(st, post):
     code = str(st.get("next_code", 1))
     st["next_code"] = int(code) + 1
-    photo_ids, preview_urls = {}, []
+    photo_ids, preview_urls, logo_note = {}, [], ""
     if post["images"]:
-        files = imaging.process(post["images"], config.WORK_DIR, f"p{code}")
+        files, replaced = imaging.process(post["images"], config.WORK_DIR, f"p{code}")
+        if replaced < len(files):
+            logo_note = f"\n⚠️ {len(files) - replaced}/{len(files)} ảnh không tìm thấy logo VinFast gốc → logo đặt ở góc trên trái, anh kiểm tra kỹ ảnh."
         for n, page in enumerate(config.FB_PAGES):
             photo_ids[page["id"]] = []
             for f in files:
@@ -128,7 +130,7 @@ def make_draft(st, post):
     for cid in config.ZALO_ADMIN_CHAT_IDS:
         for i, url in enumerate(preview_urls):
             zalo.send_photo(cid, url, f"#{code} – ảnh {i + 1}/{len(preview_urls)}")
-        zalo.send_text(cid, f"📝 BẢN NHÁP #{code}\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}\n"
+        zalo.send_text(cid, f"📝 BẢN NHÁP #{code}\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}{logo_note}\n"
                             f"━━━━━━━━━━━━\n{message}")
         zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
                             f"SUA {code} <nội dung mới>  → đăng bản anh sửa")
