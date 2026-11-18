@@ -52,6 +52,9 @@ jobs:
           PHOTO_INPUT_JSON: ${{ vars.PHOTO_INPUT_JSON }}
           FETCH_LIMIT: ${{ vars.FETCH_LIMIT }}
           FETCH_INTERVAL_MIN: ${{ vars.FETCH_INTERVAL_MIN }}
+          MAX_DRAFTS_PER_DAY: ${{ vars.MAX_DRAFTS_PER_DAY }}
+          FILTER_MODE: ${{ vars.FILTER_MODE }}
+          APIFY_BUDGET_USD: ${{ vars.APIFY_BUDGET_USD }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           LOGO_POSITION: ${{ vars.LOGO_POSITION }}
           LOGO_WIDTH_RATIO: ${{ vars.LOGO_WIDTH_RATIO }}
