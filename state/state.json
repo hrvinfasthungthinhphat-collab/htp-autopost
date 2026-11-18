@@ -16,6 +16,23 @@
         ]
       },
       "created": "2026-11-18T02:03:22.601205+00:00"
+    },
+    "11": {
+      "source_id": "1458553679826215",
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02iC5Wcs9Fecs86pycxoXLJTZqVry8U3gsG4NbGtB2x1RUA9y7jsXXisJwJsvuShcJl",
+      "message": "Bà con Thái Bình đang tìm kiếm một dòng xe đa dụng rộng rãi, hiện đại cho gia đình và kinh doanh thì đừng bỏ lỡ những thông tin hấp dẫn ngay dưới đây!\n\nVINFAST MPV 7 – RỘNG HƠN. ÊM HƠN. KINH TẾ HƠN.\n\nTừ những chuyến đưa đón hằng ngày đến hành trình dài cùng gia đình, khoang nội thất 7 chỗ rộng rãi của VinFast MPV 7 mang đến sự thoải mái cho cả nhà. Hệ thống treo sau đa liên kết giúp xe vận hành êm ái ngay cả trên những đoạn đường kém bằng phẳng.\n\nTừ nay đến hết 19/12, khách hàng chọn VinFast MPV 7 sẽ được hưởng các ưu đãi từ chương trình Vì tương lai xanh:\n🔹 Ưu đãi tới 9% giá trị xe\n🔹 Hỗ trợ vay tới 100% giá trị xe\n🔹 Miễn phí sạc tại trạm V-Green đến 10/02/2029\n\n👉 Cùng gia đình trải nghiệm MPV 7 tại showroom VinFast gần nhất. Đăng ký lái thử ngay!\n\n(*) Hình ảnh chỉ mang tính chất minh hoạ, được tạo bởi AI.\n#VinFast #MPV7 #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {
+        "1095519086975480": [
+          "122104408028539288"
+        ],
+        "1043219388877425": [
+          "122143701866809607"
+        ],
+        "1050617144799590": [
+          "122137551506984098"
+        ]
+      },
+      "created": "2026-11-18T02:49:24.918289+00:00"
     }
   },
   "zalo_done": [
@@ -38,13 +55,12 @@
     "1458085279873055",
     "1458498949831688",
     "1458516849829898",
-    "1458535533161363"
+    "1458535533161363",
+    "1458553679826215"
   ],
   "inbox_since": 13,
-  "last_fetch": "2026-11-18T02:36:46.463522+00:00",
-  "fails": {
-    "1458553679826215": 1
-  },
+  "last_fetch": "2026-11-18T02:49:24.918289+00:00",
+  "fails": {},
   "bootstrapped": true,
-  "next_code": 11
+  "next_code": 12
 }
