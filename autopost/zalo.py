@@ -85,3 +85,16 @@ def get_updates(max_rounds=10, wait=10):
             break
     print(f"[zalo] nhận {len(out)} tin nhắn")
     return out
+
+
+def fetch_inbox(since):
+    """Đọc tin nhắn từ hộp thư Google Apps Script (webhook). Trả về (list, last_row)."""
+    r = requests.get(config.ZALO_INBOX_URL, params={"s": config.ZALO_INBOX_SECRET, "since": since}, timeout=60)
+    data = r.json()
+    if not data.get("ok"):
+        print("[inbox lỗi]", str(data)[:300])
+        return [], since
+    items = [{"chat_id": i["chat_id"], "text": (i.get("text") or "").strip(),
+              "message_id": f"row{i['row']}", "event": ""} for i in data.get("items", [])]
+    print(f"[inbox] {len(items)} tin nhắn mới")
+    return items, int(data.get("last_row", since))

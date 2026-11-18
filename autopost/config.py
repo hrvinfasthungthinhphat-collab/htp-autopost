@@ -27,6 +27,8 @@ FB_PAGES = _pages()
 APIFY_TOKEN = env("APIFY_TOKEN")
 GEMINI_API_KEY = env("GEMINI_API_KEY")
 ZALO_BOT_TOKEN = env("ZALO_BOT_TOKEN")
+ZALO_INBOX_URL = env("ZALO_INBOX_URL")        # URL Web App Google Apps Script
+ZALO_INBOX_SECRET = env("ZALO_INBOX_SECRET")
 ZALO_ADMIN_CHAT_IDS = [x.strip() for x in env("ZALO_ADMIN_CHAT_IDS").split(",") if x.strip()]
 
 # --- Tùy chọn (GitHub Variables) ---

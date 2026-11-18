@@ -27,18 +27,20 @@ def save_state(st):
 def handle_zalo(st):
     pending = st.setdefault("pending", {})
     done = st.setdefault("zalo_done", [])
-    if not config.ZALO_ADMIN_CHAT_IDS:
-        print("[zalo getMe]", str(zalo.call("getMe"))[:300])
-        print("[zalo getWebhookInfo]", str(zalo.call("getWebhookInfo"))[:300])
-        print("[zalo deleteWebhook]", str(zalo.call("deleteWebhook"))[:300])
-    # Chưa có admin -> chế độ cài đặt: nghe 3 lượt x 30 giây để bắt tin nhắn lấy Chat ID
-    updates = zalo.get_updates(max_rounds=3, wait=30) if not config.ZALO_ADMIN_CHAT_IDS else zalo.get_updates()
+    if config.ZALO_INBOX_URL:
+        updates, last = zalo.fetch_inbox(st.get("inbox_since", 1))
+        st["inbox_since"] = last
+    else:
+        # Không có hộp thư webhook -> long polling (chỉ nhận tin gửi đúng lúc đang chạy)
+        updates = zalo.get_updates(max_rounds=3, wait=30) if not config.ZALO_ADMIN_CHAT_IDS else zalo.get_updates()
     for u in updates:
         if u["message_id"] and u["message_id"] in done:
             continue
         done.append(u["message_id"])
         cid, text = u["chat_id"], u["text"]
         if not config.ZALO_ADMIN_CHAT_IDS:
+            if config.ZALO_INBOX_URL:
+                continue  # Apps Script đã tự trả lời Chat ID
             zalo.send_text(cid, f"Chat ID của bạn: {cid}\nHãy lưu số này vào secret ZALO_ADMIN_CHAT_IDS.")
             continue
         if cid not in config.ZALO_ADMIN_CHAT_IDS:
