@@ -64,7 +64,7 @@
     "1458572819824301"
   ],
   "inbox_since": 17,
-  "last_fetch": "2026-11-18T09:27:08.566697+00:00",
+  "last_fetch": "2026-11-18T18:17:17.993746+00:00",
   "fails": {},
   "bootstrapped": true,
   "next_code": 16,
@@ -73,13 +73,13 @@
   ],
   "usage": {
     "month": "2026-11",
-    "usd": 0.015,
-    "posts": 3,
+    "usd": 0.03,
+    "posts": 6,
     "photos": 0,
     "warned": false
   },
   "drafts_day": {
-    "day": "2026-11-18",
+    "day": "2026-11-19",
     "count": 0
   }
 }
