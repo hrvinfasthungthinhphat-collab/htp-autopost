@@ -48,6 +48,8 @@ jobs:
           SOURCE_PAGE_URL: ${{ vars.SOURCE_PAGE_URL }}
           APIFY_ACTOR: ${{ vars.APIFY_ACTOR }}
           APIFY_INPUT_JSON: ${{ vars.APIFY_INPUT_JSON }}
+          PHOTO_ACTOR: ${{ vars.PHOTO_ACTOR }}
+          PHOTO_INPUT_JSON: ${{ vars.PHOTO_INPUT_JSON }}
           FETCH_LIMIT: ${{ vars.FETCH_LIMIT }}
           FETCH_INTERVAL_MIN: ${{ vars.FETCH_INTERVAL_MIN }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
