@@ -5,7 +5,7 @@ import re
 import traceback
 from datetime import datetime, timedelta, timezone
 
-from . import config, facebook, imaging, rewrite, source, zalo
+from . import config, facebook, filters, imaging, rewrite, source, zalo
 
 CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
 NOW = datetime.now(timezone.utc)
@@ -50,6 +50,12 @@ def handle_zalo(st):
         if not m:
             if text.lower() in ("help", "huongdan", "hướng dẫn", "?"):
                 zalo.send_text(cid, help_text())
+            elif text.lower() in ("chiphi", "chi phi", "chi phí", "cost"):
+                u = _usage(st)
+                d = _drafts_today(st)
+                zalo.send_text(cid, f"💰 Apify tháng {u['month']}: ~{u['usd']:.2f}/{config.APIFY_BUDGET_USD:.2f} USD "
+                                    f"({u['posts']} bài, {u['photos']} ảnh HD)\n"
+                                    f"📝 Bản nháp hôm nay: {d['count']}/{config.MAX_DRAFTS_PER_DAY}")
             elif text.lower() in ("list", "ds", "danh sach", "danh sách"):
                 zalo.send_text(cid, "Bài chờ duyệt: " + (", ".join(f"#{k}" for k in pending) or "không có"))
             continue
@@ -137,14 +143,42 @@ def make_draft(st, post):
     for cid in config.ZALO_ADMIN_CHAT_IDS:
         for i, url in enumerate(preview_urls):
             zalo.send_photo(cid, url, f"#{code} – ảnh {i + 1}/{len(preview_urls)}")
-        zalo.send_text(cid, f"📝 BẢN NHÁP #{code}\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}{logo_note}\n"
+        zalo.send_text(cid, f"📝 BẢN NHÁP #{code}" + (f" ({post['why']})" if post.get('why') else "") + f"\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}{logo_note}\n"
                             f"━━━━━━━━━━━━\n{message}")
         zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
                             f"SUA {code} <nội dung mới>  → đăng bản anh sửa")
 
 
+def _usage(st):
+    month = NOW.strftime("%Y-%m")
+    u = st.setdefault("usage", {})
+    if u.get("month") != month:
+        u.clear()
+        u.update({"month": month, "usd": 0.0, "posts": 0, "photos": 0, "warned": False})
+    return u
+
+
+def _drafts_today(st):
+    day = (NOW + timedelta(hours=7)).strftime("%Y-%m-%d")   # theo giờ Việt Nam
+    d = st.setdefault("drafts_day", {})
+    if d.get("day") != day:
+        d.clear()
+        d.update({"day": day, "count": 0})
+    return d
+
+
 def fetch_new(st):
+    u = _usage(st)
+    if u["usd"] >= config.APIFY_BUDGET_USD:
+        if not u.get("warned"):
+            zalo.broadcast(f"💰 Đã dùng ~{u['usd']:.2f}/{config.APIFY_BUDGET_USD:.2f} USD Apify tháng này. "
+                           f"Tạm dừng quét bài đến đầu tháng sau để không vượt ngân sách.")
+            u["warned"] = True
+        print(f"[ngân sách] hết ngân sách tháng ({u['usd']:.2f} USD) -> bỏ qua quét")
+        return
     posts, raw = source.fetch_posts()
+    u["posts"] += len(raw)
+    u["usd"] = round(u["usd"] + len(raw) * config.PRICE_POST, 4)
     print(f"[apify] nhận {len(raw)} bản ghi, đọc được {len(posts)} bài")
     for p in posts:
         print(f"   • {p['id']} | ảnh: {len(p['images'])} | video: {p['is_video']} | {p['text'][:60]!r}")
@@ -158,8 +192,27 @@ def fetch_new(st):
                        f"sẽ được gửi về đây để duyệt.\nGõ HELP để xem lệnh.")
         return
     new_posts = [p for p in posts if p["id"] not in seen]
-    source.upgrade_images(new_posts)
-    for post in new_posts:
+    # lọc: chỉ làm bài xe + ưu đãi/thông số (bài ưu tiên xếp trước)
+    new_posts, dropped = filters.pick(new_posts)
+    for p in dropped:
+        seen.append(p["id"])
+    if dropped:
+        zalo.broadcast("🔎 Bỏ qua bài không thuộc nhóm xe/ưu đãi:\n" +
+                       "\n".join(f"• {p['why']}: {p['url']}" for p in dropped))
+    # giới hạn số bản nháp mỗi ngày
+    d = _drafts_today(st)
+    room = max(0, config.MAX_DRAFTS_PER_DAY - d["count"])
+    todo, over = new_posts[:room], new_posts[room:]
+    for p in over:
+        seen.append(p["id"])
+    if over:
+        zalo.broadcast(f"⏸ Đã đủ {config.MAX_DRAFTS_PER_DAY} bản nháp hôm nay, bỏ qua {len(over)} bài mới "
+                       f"(anh tự xem nếu cần):\n" + "\n".join(p["url"] for p in over))
+    photos = source.upgrade_images(todo)
+    u["photos"] += photos
+    u["usd"] = round(u["usd"] + photos * config.PRICE_PHOTO, 4)
+    print(f"[ngân sách] tháng {u['month']}: ~{u['usd']:.2f}/{config.APIFY_BUDGET_USD:.2f} USD")
+    for post in todo:
         try:
             if post["is_video"]:
                 zalo.broadcast(f"🎬 VinFast vừa đăng bài VIDEO (chưa hỗ trợ tự động):\n{post['url']}")
@@ -167,6 +220,7 @@ def fetch_new(st):
                 pass
             else:
                 make_draft(st, post)
+                d["count"] += 1
             seen.append(post["id"])
             fails.pop(post["id"], None)
         except Exception as e:
@@ -181,7 +235,8 @@ def fetch_new(st):
 def help_text():
     return ("📖 LỆNH:\nOK 12 → đăng bài #12\nHUY 12 → hủy bài #12\n"
             "SUA 12 <nội dung> → đăng với nội dung anh viết (tự thêm chân trang nếu thiếu)\n"
-            "LIST → xem các bài đang chờ duyệt")
+            "LIST → xem các bài đang chờ duyệt\n"
+            "CHIPHI → xem chi phí Apify tháng này & số bản nháp hôm nay")
 
 
 def main():

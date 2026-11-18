@@ -48,6 +48,14 @@ GEMINI_MODEL = env("GEMINI_MODEL", "gemini-flash-latest")
 GRAPH_VERSION = env("GRAPH_VERSION", "v27.0")
 LOGO_POSITION = env("LOGO_POSITION", "top-right")       # top-left | top-right | bottom-left | bottom-right
 LOGO_WIDTH_RATIO = float(env("LOGO_WIDTH_RATIO", "0.26"))
+# --- Lọc bài ---
+FILTER_MODE = env("FILTER_MODE", "uu_tien")   # uu_tien: chỉ bài xe + ưu đãi/thông số | tat_ca
+
+# --- Giới hạn chi phí ---
+MAX_DRAFTS_PER_DAY = int(env("MAX_DRAFTS_PER_DAY", "5"))      # số bản nháp tối đa / ngày
+APIFY_BUDGET_USD = float(env("APIFY_BUDGET_USD", "4.5"))      # ngân sách Apify ước tính / tháng
+PRICE_POST = float(env("PRICE_POST", "0.005"))                # USD / bài (công cụ lấy bài, gói Free)
+PRICE_PHOTO = float(env("PRICE_PHOTO", "0.003"))              # USD / ảnh (công cụ lấy ảnh HD)
 PENDING_EXPIRE_HOURS = int(env("PENDING_EXPIRE_HOURS", "72"))
 
 LOGO_PATH = ROOT / "assets" / "logo.png"
