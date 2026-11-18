@@ -37,6 +37,10 @@ APIFY_ACTOR = env("APIFY_ACTOR", "apify~facebook-posts-scraper")
 APIFY_INPUT_JSON = env("APIFY_INPUT_JSON")  # VD: {"pageUrls":["{URL}"],"maxPosts":{LIMIT}}
 FETCH_LIMIT = int(env("FETCH_LIMIT", "3"))               # số bài mới nhất lấy mỗi lần
 FETCH_INTERVAL_MIN = int(env("FETCH_INTERVAL_MIN", "180"))  # bao lâu quét page VinFast 1 lần
+OPENAI_API_KEY = env("OPENAI_API_KEY")
+OPENAI_MODEL = env("OPENAI_MODEL", "gpt-5-mini")
+# Thứ tự dùng AI: mặc định ChatGPT trước (nếu có key), Gemini dự phòng
+AI_ORDER = [x.strip() for x in env("AI_ORDER", "openai,gemini").split(",") if x.strip()]
 GEMINI_MODEL = env("GEMINI_MODEL", "gemini-flash-latest")
 GRAPH_VERSION = env("GRAPH_VERSION", "v27.0")
 LOGO_POSITION = env("LOGO_POSITION", "top-right")       # top-left | top-right | bottom-left | bottom-right

@@ -108,7 +108,7 @@ _RETRY = (429, 500, 502, 503, 504)
 
 def _post(model, body):
     return requests.post(f"{_BASE}/models/{model}:generateContent", json=body,
-                         headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=120)
+                         headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=90)
 
 
 def call_gemini(prompt: str) -> str:
@@ -123,11 +123,15 @@ def call_gemini(prompt: str) -> str:
         if model in tried:
             continue
         tried.append(model)
-        for wait in (0, 8, 20, 40):
+        for wait in (0, 8, 20):
             if wait:
                 print(f"[gemini] {model} quá tải, chờ {wait}s rồi thử lại...")
                 time.sleep(wait)
-            r = _post(model, body)
+            try:
+                r = _post(model, body)
+            except requests.RequestException as e:
+                last_err = f"mạng/timeout: {e}"
+                continue
             if r.status_code == 200:
                 _MODEL = model
                 parts = r.json()["candidates"][0]["content"]["parts"]
@@ -144,10 +148,68 @@ def call_gemini(prompt: str) -> str:
     raise RuntimeError(f"Gemini lỗi: {last_err}")
 
 
-def rewrite(original: str, llm=call_gemini, tries=3):
+_OAI = "https://api.openai.com/v1"
+_OAI_MODEL = None
+
+
+def _oai_pick():
+    r = requests.get(f"{_OAI}/models", headers={"Authorization": f"Bearer {config.OPENAI_API_KEY}"}, timeout=60)
+    ids = [m["id"] for m in r.json().get("data", [])]
+    bad = ("audio", "realtime", "transcribe", "tts", "search", "image", "codex", "nano", "embedding")
+    minis = sorted([i for i in ids if i.startswith("gpt-") and "mini" in i and not any(b in i for b in bad)], reverse=True)
+    return minis[0] if minis else "gpt-4o-mini"
+
+
+def call_openai(prompt: str) -> str:
+    """Gọi ChatGPT (OpenAI API). Sai tên model thì tự tìm model 'mini' mới nhất."""
+    global _OAI_MODEL
+    _OAI_MODEL = _OAI_MODEL or config.OPENAI_MODEL
+    hdr = {"Authorization": f"Bearer {config.OPENAI_API_KEY}"}
+    last = None
+    for attempt, wait in enumerate((0, 8, 20)):
+        if wait:
+            time.sleep(wait)
+        try:
+            r = requests.post(f"{_OAI}/chat/completions", headers=hdr, timeout=90,
+                              json={"model": _OAI_MODEL, "messages": [{"role": "user", "content": prompt}]})
+        except requests.RequestException as e:
+            last = f"mạng/timeout: {e}"
+            continue
+        if r.status_code == 200:
+            return r.json()["choices"][0]["message"]["content"].strip().strip("<>").strip()
+        last = f"{r.status_code} {r.text[:200]}"
+        if r.status_code in (400, 404) and "model" in r.text.lower() and attempt == 0:
+            _OAI_MODEL = _oai_pick()
+            print(f"[openai] đổi sang model: {_OAI_MODEL}")
+            continue
+        if r.status_code in (401, 403):
+            break  # sai key / chưa nạp tiền -> khỏi thử lại
+    raise RuntimeError(f"ChatGPT lỗi: {last}")
+
+
+def call_ai(prompt: str) -> str:
+    """Thử lần lượt các AI theo AI_ORDER; AI nào chưa có key thì bỏ qua."""
+    errors = []
+    for name in config.AI_ORDER:
+        fn, key = {"openai": (call_openai, config.OPENAI_API_KEY),
+                   "gemini": (call_gemini, config.GEMINI_API_KEY)}.get(name, (None, None))
+        if not fn or not key:
+            continue
+        try:
+            out = fn(prompt)
+            print(f"[ai] dùng {name}")
+            return out
+        except Exception as e:
+            print(f"[ai] {name} lỗi: {e}")
+            errors.append(f"{name}: {str(e)[:120]}")
+    raise RuntimeError(" | ".join(errors) or "Chưa khai báo key AI nào")
+
+
+def rewrite(original: str, llm=None, tries=3):
     """Trả về (nội_dung, dùng_AI: bool, ghi_chú)."""
     if not original.strip():
         return "", False, "Bài gốc không có chữ."
+    llm = llm or call_ai
     masked, protected = mask(original)
     prompt = PROMPT.format(masked=masked)
     err = None
