@@ -29,48 +29,76 @@ def find_vinfast_logo(rgb: np.ndarray):
     k = max(31, (min(rh, rw) // 3) | 1)
     bg = cv2.medianBlur(rgb[:rh, :rw], min(k, 255) if min(k, 255) % 2 else min(k, 255) - 1).astype(np.int16)
     diff = np.abs(roi - bg).max(axis=2)
-    fg = (diff > 45).astype(np.uint8)
+    fg = (diff > 32).astype(np.uint8)
     # nối các chữ cái thành 1 khối theo chiều ngang
     kx = max(3, int(W * 0.018))
     blob = cv2.dilate(fg, cv2.getStructuringElement(cv2.MORPH_RECT, (kx, max(3, kx // 3))))
     n, lab, stats, _ = cv2.connectedComponentsWithStats(blob, 8)
+    comps = [i for i in range(1, n)
+             if stats[i][4] >= 4 and stats[i][0] > 1 and stats[i][1] > 1
+             and stats[i][1] < H * 0.11 and stats[i][3] < H * 0.09]
+    # gộp các mảnh (chữ V + từng chữ cái giãn cách) cùng hàng, đứng gần nhau thành nhóm
+    parent = {i: i for i in comps}
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a in comps:
+        ax, ay, aw, ah, _ = stats[a]
+        for b in comps:
+            if b <= a:
+                continue
+            bx, by, bw, bh, _ = stats[b]
+            overlap = min(ay + ah, by + bh) - max(ay, by)
+            gap = max(bx - (ax + aw), ax - (bx + bw))
+            if overlap > 0.3 * min(ah, bh) and gap < 2.5 * max(ah, bh):
+                parent[root(a)] = root(b)
+    groups = {}
+    for i in comps:
+        groups.setdefault(root(i), []).append(i)
     best = None
-    for i in range(1, n):
-        x, y, w, h, area = stats[i]
-        if x <= 1 or y <= 1:
+    for members in groups.values():
+        x = min(stats[i][0] for i in members)
+        y = min(stats[i][1] for i in members)
+        w = max(stats[i][0] + stats[i][2] for i in members) - x
+        h = max(stats[i][1] + stats[i][3] for i in members) - y
+        if w < W * 0.06 or w > W * 0.45 or h < H * 0.008 or h > H * 0.09:
             continue
-        if w < W * 0.06 or w > W * 0.42 or h < H * 0.008 or h > H * 0.09:
+        if w / max(h, 1) < 2.2:          # logo VinFast nằm ngang
             continue
-        if w / max(h, 1) < 2.2:          # logo VinFast nằm ngang: rộng gấp nhiều lần cao
+        if x > W * 0.15 or y > H * 0.10:  # sát góc trên trái
             continue
-        if x > W * 0.15 or y > H * 0.10:  # phải nằm sát góc trên trái
-            continue
-        score = x + y
-        if best is None or score < best[0]:
-            best = (score, x, y, w, h, i)
+        if best is None or x + y < best[0]:
+            best = (x + y, x, y, w, h, members)
     if not best:
         return None
-    _, x, y, w, h, i = best
-    keep = [i]
-    # gộp biểu tượng chữ V (và các mảnh khác) nằm cùng hàng, sát bên trái/phải khối chữ
-    changed = True
-    while changed:
-        changed = False
-        for j in range(1, n):
-            if j in keep:
-                continue
-            jx, jy, jw, jh, ja = stats[j]
-            if ja < 4 or jh > H * 0.1 or jx <= 1 or jy <= 1:   # bỏ mảnh dính mép ảnh
-                continue
-            overlap = min(y + h, jy + jh) - max(y, jy)
-            gap = max(jx - (x + w), x - (jx + jw))
-            if overlap > -0.3 * h and gap < 2.5 * max(h, jh) and jy < H * 0.11:
-                keep.append(j)
-                nx, ny = min(x, jx), min(y, jy)
-                w, h = max(x + w, jx + jw) - nx, max(y + h, jy + jh) - ny
-                x, y = nx, ny
-                changed = True
-    mask = (np.isin(lab, keep) & (fg > 0)).astype(np.uint8)
+    _, x, y, w, h, keep = best
+    # quét tiếp theo hàng chữ: logo VinFast có chữ giãn cách rộng, có thể bị tách khối
+    y0b, y1b = max(0, y - h // 4), min(rh, y + h + h // 4)
+    cols = fg[y0b:y1b].any(axis=0)
+    max_gap = int(2.5 * h)
+    end, gap, cx = x + w, 0, x + w
+    while cx < rw and gap <= max_gap:
+        if cols[cx]:
+            end, gap = cx + 1, 0
+        else:
+            gap += 1
+        cx += 1
+    start, gap, cx = x, 0, x - 1
+    while cx > 1 and gap <= max_gap:
+        if cols[cx]:
+            start, gap = cx, 0
+        else:
+            gap += 1
+        cx -= 1
+    if end - start <= W * 0.45:
+        x, w = start, end - start
+    mask = np.zeros_like(fg)
+    mask[y0b:y1b, x:x + w] = fg[y0b:y1b, x:x + w]
+    mask |= (np.isin(lab, keep) & (fg > 0)).astype(np.uint8)
     full = np.zeros((H, W), np.uint8)
     full[:rh, :rw] = mask
     return x, y, w, h, full
