@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # 30 phút chạy 1 lần (GitHub có thể trễ vài phút)
   workflow_dispatch:
+    inputs:
+      force_fetch:
+        description: "Quét page VinFast ngay (bỏ qua giờ hẹn)"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [zalo]
 
@@ -34,6 +39,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_ADMIN_CHAT_IDS: ${{ secrets.ZALO_ADMIN_CHAT_IDS }}
+          FORCE_FETCH: ${{ github.event.inputs.force_fetch == 'true' && '1' || '0' }}
           ZALO_INBOX_URL: ${{ secrets.ZALO_INBOX_URL }}
           ZALO_INBOX_SECRET: ${{ secrets.ZALO_INBOX_SECRET }}
           SOURCE_PAGE_URL: ${{ vars.SOURCE_PAGE_URL }}
