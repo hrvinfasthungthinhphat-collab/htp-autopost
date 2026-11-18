@@ -112,8 +112,9 @@ def make_draft(st, post):
     photo_ids, preview_urls, logo_note = {}, [], ""
     if post["images"]:
         files, replaced = imaging.process(post["images"], config.WORK_DIR, f"p{code}")
+        logo_note = "\n🖼 Ảnh gốc: " + ", ".join(getattr(imaging.process, "last_sizes", []))
         if replaced < len(files):
-            logo_note = f"\n⚠️ {len(files) - replaced}/{len(files)} ảnh không tìm thấy logo VinFast gốc → logo đặt ở góc trên trái, anh kiểm tra kỹ ảnh."
+            logo_note += f"\n⚠️ {len(files) - replaced}/{len(files)} ảnh không tìm thấy logo VinFast gốc → logo đặt ở góc trên trái, anh kiểm tra kỹ ảnh."
         for n, page in enumerate(config.FB_PAGES):
             photo_ids[page["id"]] = []
             for f in files:

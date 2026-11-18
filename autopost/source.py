@@ -28,19 +28,47 @@ def _is_img_url(s):
     return "fbcdn" in low or any(ext in low.split("?")[0] for ext in (".jpg", ".jpeg", ".png", ".webp"))
 
 
-def _img_from_media(m):
-    """Lấy URL ảnh lớn nhất từ 1 phần tử media (cấu trúc mỗi actor hơi khác nhau)."""
+def _candidates(m, out):
+    """Gom mọi URL ảnh (kèm kích thước nếu có) trong 1 phần tử media."""
     if isinstance(m, str):
-        return m if _is_img_url(m) else None
+        if _is_img_url(m):
+            out.append((0, m))
+        return
+    if isinstance(m, list):
+        for v in m:
+            _candidates(v, out)
+        return
     if not isinstance(m, dict):
+        return
+    uri = m.get("uri") or m.get("url") or m.get("src")
+    if _is_img_url(uri):
+        size = int(m.get("width") or 0) * int(m.get("height") or 0) or int(m.get("width") or 0)
+        out.append((size, uri))
+    for k, v in m.items():
+        if k in ("uri", "url", "src"):
+            continue
+        if "profile" in k.lower() or "avatar" in k.lower():
+            continue
+        if isinstance(v, (dict, list)) or (isinstance(v, str) and _is_img_url(v)):
+            _candidates(v, out)
+
+
+def _img_from_media(m):
+    """Lấy URL ảnh ĐỘ PHÂN GIẢI CAO NHẤT của 1 phần tử media."""
+    found = []
+    _candidates(m, found)
+    if not found:
         return None
-    for k in IMG_KEYS:
-        v = m.get(k)
-        if isinstance(v, dict):
-            v = v.get("uri") or v.get("url") or v.get("src")
+    # ưu tiên ảnh có kích thước lớn nhất; nếu không có kích thước thì ưu tiên photo_image/image
+    found.sort(key=lambda t: t[0], reverse=True)
+    if found[0][0] > 0:
+        return found[0][1]
+    for k in ("photo_image", "image", "full_picture"):
+        v = m.get(k) if isinstance(m, dict) else None
+        v = (v.get("uri") or v.get("url")) if isinstance(v, dict) else v
         if _is_img_url(v):
             return v
-    return None
+    return found[0][1]
 
 
 def _is_video(item, media):

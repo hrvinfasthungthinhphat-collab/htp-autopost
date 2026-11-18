@@ -12,7 +12,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import requests
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from . import config
 
@@ -174,17 +174,36 @@ def replace_logo(img: Image.Image, logos=None):
     return out, bool(found)
 
 
+TARGET = 2048  # Facebook giữ chất lượng tốt nhất với ảnh cạnh dài 2048px
+
+
+def upscale(img: Image.Image) -> Image.Image:
+    """Phóng ảnh nhỏ lên 2048px + làm nét nhẹ để Facebook nén ít vỡ hơn."""
+    img = img.convert("RGB")
+    long_side = max(img.size)
+    if long_side >= TARGET:
+        return img
+    k = TARGET / long_side
+    big = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    return big.filter(ImageFilter.UnsharpMask(radius=1.6, percent=70, threshold=2))
+
+
 def process(urls, out_dir: Path, tag: str):
     """Trả về (danh_sách_file, số_ảnh_đã_thay_được_logo_gốc)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     logos = _load_logos()
-    paths, replaced = [], 0
+    paths, replaced, sizes = [], 0, []
     for i, u in enumerate(urls):
         r = requests.get(u, headers=UA, timeout=60)
         r.raise_for_status()
-        img, ok = replace_logo(Image.open(BytesIO(r.content)), logos)
+        src = Image.open(BytesIO(r.content))
+        sizes.append(f"{src.width}×{src.height}")
+        print(f"[ảnh] {i + 1}: {src.width}×{src.height}px")
+        img, ok = replace_logo(upscale(src), logos)
         replaced += ok
         p = out_dir / f"{tag}_{i + 1}.jpg"
-        img.save(p, "JPEG", quality=93)
+        # chất lượng cao nhất, giữ trọn màu (4:4:4) để chữ trên poster không nhòe
+        img.save(p, "JPEG", quality=97, subsampling=0, optimize=True)
         paths.append(p)
+    process.last_sizes = sizes
     return paths, replaced
