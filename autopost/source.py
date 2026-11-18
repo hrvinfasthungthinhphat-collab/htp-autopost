@@ -1,10 +1,14 @@
 """Lấy bài mới từ fanpage VinFast qua Apify."""
 import json
+import re
+
 import requests
 
 from . import config
 
-IMG_KEYS = ("photo_image", "image", "full_picture", "thumbnail", "photo", "uri", "url", "src")
+IMG_KEYS = ("viewer_image", "viewer_image_uri", "imageUrl", "image", "photo_image", "full_picture",
+            "photo", "uri", "url", "src", "thumbnail")
+ID_RE = re.compile(r"(?:fbid=|/photos?/(?:[^/?]+/)*?|story_fbid=|/p/)(\d{8,})")
 
 
 def fetch_raw():
@@ -63,12 +67,69 @@ def _img_from_media(m):
     found.sort(key=lambda t: t[0], reverse=True)
     if found[0][0] > 0:
         return found[0][1]
-    for k in ("photo_image", "image", "full_picture"):
+    for k in ("viewer_image_uri", "viewer_image", "imageUrl", "image", "photo_image", "full_picture"):
         v = m.get(k) if isinstance(m, dict) else None
         v = (v.get("uri") or v.get("url")) if isinstance(v, dict) else v
         if _is_img_url(v):
             return v
     return found[0][1]
+
+
+def _photo_id(m):
+    """Mã ảnh Facebook (fbid) của 1 phần tử media hoặc 1 dòng kết quả lấy ảnh."""
+    if not isinstance(m, dict):
+        return ""
+    for k in ("photo_id", "photoId", "id", "fbid"):
+        v = str(m.get(k) or "")
+        if v.isdigit() and len(v) >= 8:
+            return v
+    for k in ("url", "photoUrl", "facebookUrl", "link", "permalink"):
+        mm = ID_RE.search(str(m.get(k) or ""))
+        if mm:
+            return mm.group(1)
+    return ""
+
+
+def fetch_hd_map():
+    """Lấy ảnh mới nhất của page bằng công cụ lấy ảnh -> {mã_ảnh: url_độ_phân_giải_cao}."""
+    url = (f"https://api.apify.com/v2/acts/{config.PHOTO_ACTOR}/run-sync-get-dataset-items"
+           f"?token={config.APIFY_TOKEN}&timeout=280")
+    if config.PHOTO_INPUT_JSON:
+        payload = json.loads(config.PHOTO_INPUT_JSON.replace("{URL}", config.SOURCE_PAGE_URL)
+                             .replace("{LIMIT}", str(config.PHOTO_LIMIT)))
+    else:
+        payload = {"startUrls": [{"url": config.SOURCE_PAGE_URL}], "resultsLimit": config.PHOTO_LIMIT}
+    r = requests.post(url, json=payload, timeout=320)
+    r.raise_for_status()
+    hd = {}
+    for it in r.json() or []:
+        if not isinstance(it, dict) or it.get("error"):
+            continue
+        pid, img = _photo_id(it), _img_from_media(it)
+        if pid and img:
+            hd[pid] = img
+    print(f"[ảnh HD] lấy được {len(hd)} ảnh gốc")
+    return hd
+
+
+def upgrade_images(posts):
+    """Thay ảnh thu nhỏ bằng ảnh gốc độ phân giải cao (nếu tìm được)."""
+    need = [p for p in posts if p["images"] and not p["is_video"]]
+    if not need:
+        return
+    try:
+        hd = fetch_hd_map()
+    except Exception as e:
+        print("[ảnh HD] lỗi, dùng ảnh thường:", e)
+        return
+    for p in need:
+        n = 0
+        for i, pid in enumerate(p.get("photo_ids", [])):
+            if pid and pid in hd:
+                p["images"][i] = hd[pid]
+                n += 1
+        p["hd"] = f"{n}/{len(p['images'])}"
+        print(f"[ảnh HD] bài {p['id']}: đổi được {p['hd']} ảnh")
 
 
 def _is_video(item, media):
@@ -86,11 +147,12 @@ def parse(item):
     media = item.get("media") or item.get("attachments") or item.get("images") or []
     if isinstance(media, dict):
         media = [media]
-    images = []
+    images, photo_ids = [], []
     for m in media:
         u = _img_from_media(m)
         if u and u not in images:
             images.append(u)
+            photo_ids.append(_photo_id(m))
     if not images:
         u = _img_from_media({"full_picture": item.get("full_picture"), "image": item.get("image")})
         if u:
@@ -102,6 +164,7 @@ def parse(item):
         "text": (item.get("text") or item.get("message") or item.get("postText") or "").strip(),
         "time": str(item.get("time") or item.get("timestamp") or item.get("date") or ""),
         "images": images[:10],
+        "photo_ids": photo_ids[:10],
         "is_video": _is_video(item, media),
     }
 

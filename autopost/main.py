@@ -113,6 +113,8 @@ def make_draft(st, post):
     if post["images"]:
         files, replaced = imaging.process(post["images"], config.WORK_DIR, f"p{code}")
         logo_note = "\n🖼 Ảnh gốc: " + ", ".join(getattr(imaging.process, "last_sizes", []))
+        if post.get("hd"):
+            logo_note += f" (ảnh HD: {post['hd']})"
         if replaced < len(files):
             logo_note += f"\n⚠️ {len(files) - replaced}/{len(files)} ảnh không tìm thấy logo VinFast gốc → logo đặt ở góc trên trái, anh kiểm tra kỹ ảnh."
         for n, page in enumerate(config.FB_PAGES):
@@ -151,7 +153,9 @@ def fetch_new(st):
         zalo.broadcast(f"🚀 Hệ thống đã khởi động. Bỏ qua {len(posts)} bài cũ, từ giờ bài mới của VinFast "
                        f"sẽ được gửi về đây để duyệt.\nGõ HELP để xem lệnh.")
         return
-    for post in [p for p in posts if p["id"] not in seen]:
+    new_posts = [p for p in posts if p["id"] not in seen]
+    source.upgrade_images(new_posts)
+    for post in new_posts:
         try:
             if post["is_video"]:
                 zalo.broadcast(f"🎬 VinFast vừa đăng bài VIDEO (chưa hỗ trợ tự động):\n{post['url']}")
