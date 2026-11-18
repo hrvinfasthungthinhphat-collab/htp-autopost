@@ -1,14 +1,16 @@
 {
   "pending": {},
   "zalo_done": [
-    "row2"
+    "row2",
+    "row3",
+    "row4"
   ],
   "seen": [
     "1458042346544015",
     "1458068149874768",
     "1458085279873055"
   ],
-  "inbox_since": 2,
+  "inbox_since": 4,
   "last_fetch": "2026-11-18T00:55:34.321999+00:00",
   "fails": {},
   "bootstrapped": true
