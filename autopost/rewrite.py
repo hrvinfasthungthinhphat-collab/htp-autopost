@@ -7,6 +7,8 @@ Cơ chế:
 4. Code chèn lại NGUYÊN VĂN các dòng gốc. Sai -> thử lại; vẫn sai -> dùng nguyên văn bài gốc.
 """
 import re
+import time
+
 import requests
 
 from . import config
@@ -84,13 +86,62 @@ BÀI GỐC:
 >>>"""
 
 
+_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def _list_models():
+    r = requests.get(f"{_BASE}/models", headers={"x-goog-api-key": config.GEMINI_API_KEY},
+                     params={"pageSize": 200}, timeout=60)
+    names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    bad = ("image", "tts", "live", "audio", "embedding", "robotics", "preview", "exp", "learnlm", "gemma")
+    flash = [n for n in names if "flash" in n and not any(b in n for b in bad)]
+    # ưu tiên: flash-latest -> flash-lite-latest -> các bản flash mới nhất
+    order = [n for n in ("gemini-flash-latest", "gemini-flash-lite-latest") if n in names]
+    order += sorted([n for n in flash if n not in order], reverse=True)
+    return order or names
+
+
+_MODEL = None
+_RETRY = (429, 500, 502, 503, 504)
+
+
+def _post(model, body):
+    return requests.post(f"{_BASE}/models/{model}:generateContent", json=body,
+                         headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=120)
+
+
 def call_gemini(prompt: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
-    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8}}
-    r = requests.post(url, json=body, timeout=120, headers={"x-goog-api-key": config.GEMINI_API_KEY})
-    r.raise_for_status()
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts).strip().strip("<>").strip()
+    """Gọi Gemini; quá tải thì chờ & thử lại, sau đó đổi sang model dự phòng."""
+    global _MODEL
+    _MODEL = _MODEL or config.GEMINI_MODEL
+    body = {"contents": [{"parts": [{"text": prompt}]}]}
+    tried, candidates = [], [_MODEL]
+    last_err = None
+    while candidates:
+        model = candidates.pop(0)
+        if model in tried:
+            continue
+        tried.append(model)
+        for wait in (0, 8, 20, 40):
+            if wait:
+                print(f"[gemini] {model} quá tải, chờ {wait}s rồi thử lại...")
+                time.sleep(wait)
+            r = _post(model, body)
+            if r.status_code == 200:
+                _MODEL = model
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip().strip("<>").strip()
+            last_err = f"{r.status_code} {r.text[:200]}"
+            if r.status_code not in _RETRY:
+                break
+        print(f"[gemini] {model} lỗi: {last_err}")
+        if len(tried) == 1:          # lần đầu lỗi -> nạp danh sách model dự phòng
+            try:
+                candidates += [m for m in _list_models() if m not in tried][:3]
+            except Exception as e:
+                print("[gemini] không lấy được danh sách model:", e)
+    raise RuntimeError(f"Gemini lỗi: {last_err}")
 
 
 def rewrite(original: str, llm=call_gemini, tries=3):
