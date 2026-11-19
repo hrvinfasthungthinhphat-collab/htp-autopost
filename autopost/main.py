@@ -53,9 +53,11 @@ def handle_zalo(st):
             elif text.lower() in ("chiphi", "chi phi", "chi phí", "cost"):
                 u = _usage(st)
                 d = _drafts_today(st)
+                pd = _posts_today(st)
                 zalo.send_text(cid, f"💰 Apify tháng {u['month']}: ~{u['usd']:.2f}/{config.APIFY_BUDGET_USD:.2f} USD "
                                     f"({u['posts']} bài, {u['photos']} ảnh HD)\n"
-                                    f"📝 Bản nháp hôm nay: {d['count']}/{config.MAX_DRAFTS_PER_DAY}")
+                                    f"📝 Bản nháp hôm nay: {d['count']}/{config.MAX_DRAFTS_PER_DAY}\n"
+                                    f"📤 Bài đã đăng hôm nay: {pd['count']}/{config.MAX_POSTS_PER_DAY}")
             elif text.lower() in ("list", "ds", "danh sach", "danh sách"):
                 zalo.send_text(cid, "Bài chờ duyệt: " + (", ".join(f"#{k}" for k in pending) or "không có"))
             continue
@@ -69,6 +71,11 @@ def handle_zalo(st):
                 pending.pop(code)
                 zalo.broadcast(f"🗑 Đã hủy bài #{code}.")
             else:
+                pd = _posts_today(st)
+                if not item.get("done_pages") and pd["count"] >= config.MAX_POSTS_PER_DAY:
+                    zalo.send_text(cid, f"⛔ Hôm nay đã đăng đủ {config.MAX_POSTS_PER_DAY} bài. Bài #{code} vẫn được giữ, "
+                                        f"anh nhắn lại OK {code} vào ngày mai (bài chờ tối đa {config.PENDING_EXPIRE_HOURS}h).")
+                    continue
                 msg = item["message"]
                 use_ids = item.get("photo_ids", {})
                 if act in ("anhgoc", "ảnhgốc", "anh goc", "ảnh gốc"):
@@ -102,6 +109,9 @@ def handle_zalo(st):
                     except Exception as e:
                         left.append(page["name"])
                         lines.append(f"❌ {page['name']}: {e}")
+                if len(lines) > len(left) and not item.get("counted"):
+                    pd["count"] += 1
+                    item["counted"] = True
                 if left:
                     item["message"] = msg
                     lines.append(f"→ Nhắn lại OK {code} để thử đăng lại cho: {', '.join(left)}")
@@ -178,6 +188,15 @@ def _usage(st):
         u.clear()
         u.update({"month": month, "usd": 0.0, "posts": 0, "photos": 0, "warned": False})
     return u
+
+
+def _posts_today(st):
+    day = (NOW + timedelta(hours=7)).strftime("%Y-%m-%d")   # theo giờ Việt Nam
+    d = st.setdefault("posts_day", {})
+    if d.get("day") != day:
+        d.clear()
+        d.update({"day": day, "count": 0})
+    return d
 
 
 def _drafts_today(st):

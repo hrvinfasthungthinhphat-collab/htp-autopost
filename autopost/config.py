@@ -52,7 +52,8 @@ LOGO_WIDTH_RATIO = float(env("LOGO_WIDTH_RATIO", "0.26"))
 FILTER_MODE = env("FILTER_MODE", "uu_tien")   # uu_tien: chỉ bài xe + ưu đãi/thông số | tat_ca
 
 # --- Giới hạn chi phí ---
-MAX_DRAFTS_PER_DAY = int(env("MAX_DRAFTS_PER_DAY", "5"))      # số bản nháp tối đa / ngày
+MAX_DRAFTS_PER_DAY = int(env("MAX_DRAFTS_PER_DAY", "10"))     # số bản nháp tối đa / ngày
+MAX_POSTS_PER_DAY = int(env("MAX_POSTS_PER_DAY", "5"))        # số bài ĐĂNG lên page tối đa / ngày
 APIFY_BUDGET_USD = float(env("APIFY_BUDGET_USD", "4.5"))      # ngân sách Apify ước tính / tháng
 PRICE_POST = float(env("PRICE_POST", "0.005"))                # USD / bài (công cụ lấy bài, gói Free)
 PRICE_PHOTO = float(env("PRICE_PHOTO", "0.003"))              # USD / ảnh (công cụ lấy ảnh HD)
