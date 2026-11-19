@@ -109,19 +109,21 @@ def fetch_hd_map():
         if pid and img:
             hd[pid] = img
     print(f"[ảnh HD] lấy được {len(hd)} ảnh gốc")
+    fetch_hd_map.last_count = len(r.json() or [])
     return hd
 
 
 def upgrade_images(posts):
+    """Trả về số ảnh đã gọi công cụ lấy ảnh (để tính chi phí)."""
     """Thay ảnh thu nhỏ bằng ảnh gốc độ phân giải cao (nếu tìm được)."""
     need = [p for p in posts if p["images"] and not p["is_video"]]
     if not need:
-        return
+        return 0
     try:
         hd = fetch_hd_map()
     except Exception as e:
         print("[ảnh HD] lỗi, dùng ảnh thường:", e)
-        return
+        return config.PHOTO_LIMIT
     for p in need:
         n = 0
         for i, pid in enumerate(p.get("photo_ids", [])):
@@ -130,6 +132,7 @@ def upgrade_images(posts):
                 n += 1
         p["hd"] = f"{n}/{len(p['images'])}"
         print(f"[ảnh HD] bài {p['id']}: đổi được {p['hd']} ảnh")
+    return getattr(fetch_hd_map, "last_count", config.PHOTO_LIMIT)
 
 
 def _is_video(item, media):

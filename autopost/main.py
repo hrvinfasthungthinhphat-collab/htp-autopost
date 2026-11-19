@@ -208,7 +208,7 @@ def fetch_new(st):
     if over:
         zalo.broadcast(f"⏸ Đã đủ {config.MAX_DRAFTS_PER_DAY} bản nháp hôm nay, bỏ qua {len(over)} bài mới "
                        f"(anh tự xem nếu cần):\n" + "\n".join(p["url"] for p in over))
-    photos = source.upgrade_images(todo)
+    photos = source.upgrade_images(todo) or 0
     u["photos"] += photos
     u["usd"] = round(u["usd"] + photos * config.PRICE_PHOTO, 4)
     print(f"[ngân sách] tháng {u['month']}: ~{u['usd']:.2f}/{config.APIFY_BUDGET_USD:.2f} USD")
