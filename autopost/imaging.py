@@ -26,6 +26,48 @@ def _load_logos():
     return dark, light
 
 
+_TPL = None
+
+
+def _templates():
+    """Mẫu logo VinFast (bản đồ tương phản, không phụ thuộc màu chữ trắng/đen)."""
+    global _TPL
+    if _TPL is None:
+        _TPL = []
+        for p in sorted(ASSETS.glob("vf_tpl_*.png")):
+            _TPL.append(np.asarray(Image.open(p).convert("L")).astype(np.float32))
+    return _TPL
+
+
+def _contrast(rgb):
+    k = min(255, (min(rgb.shape[:2]) // 2) | 1)
+    bg = cv2.medianBlur(np.ascontiguousarray(rgb), k).astype(np.int16)
+    return np.abs(rgb.astype(np.int16) - bg).max(axis=2).astype(np.float32)
+
+
+def match_vinfast(rgb, min_score=0.6):
+    """So khớp đa tỉ lệ logo 'V  VINFAST' ở góc trên trái. Trả về dict hoặc None."""
+    H, W = rgb.shape[:2]
+    top = rgb[:int(H * 0.22), :int(W * 0.6)]
+    c = cv2.GaussianBlur(_contrast(top), (3, 3), 0)
+    best = (0.0, None)
+    for t in _templates():
+        for tw in np.linspace(W * 0.10, W * 0.42, 40):
+            k = tw / t.shape[1]
+            th, tw = int(t.shape[0] * k), int(tw)
+            if th < 8 or th >= c.shape[0] or tw >= c.shape[1]:
+                continue
+            tt = cv2.resize(t, (tw, th), interpolation=cv2.INTER_AREA)
+            r = cv2.matchTemplate(c, tt, cv2.TM_CCOEFF_NORMED)
+            _, mv, _, ml = cv2.minMaxLoc(r)
+            if mv > best[0]:
+                best = (float(mv), (ml[0], ml[1], tw, th))
+    if best[0] < min_score:
+        return None
+    x, y, w, h = best[1]
+    return {"x": x, "y": y, "w": w, "h": h, "score": best[0], "kind": "mau"}
+
+
 def _foreground(rgb, rows):
     """Mặt nạ các điểm nổi bật (chữ/biểu tượng) so với nền ở vùng phía trên ảnh."""
     top = rgb[:rows]
@@ -125,53 +167,171 @@ def find_vinfast_logo(rgb: np.ndarray, fg=None):
     return {"x": x, "y": y, "w": w, "h": h, "kind": kind, "mask": mask}
 
 
-def _free_width(fg, ax, ay, lh, W, ignore):
-    """Bề rộng trống từ ax sang phải (không đụng chữ/hình khác) trong dải [ay, ay+lh]."""
-    band = fg[max(0, ay):ay + lh].copy()
-    if ignore is not None:
-        band &= (1 - ignore[max(0, ay):ay + lh])
-    cols = band[:, ax:].any(axis=0)
-    hit = np.argmax(cols) if cols.any() else len(cols)
-    return int(hit - W * 0.015)
+def _logo_box(rgb, box):
+    """Khung bao trọn logo VinFast (có lề cho viền mờ / bóng đổ)."""
+    H, W = rgb.shape[:2]
+    x, y, w, h = box
+    px, py = int(h * 0.35) + 4, int(h * 0.35) + 4
+    return max(0, x - px), max(0, y - py), min(W, x + w + px), min(H, y + h + py)
+
+
+def _logo_mask(rgb, box):
+    x0, y0, x1, y1 = _logo_box(rgb, box)
+    m = np.zeros(rgb.shape[:2], np.uint8)
+    m[y0:y1, x0:x1] = 1
+    return m, (x0, y0, x1, y1)
+
+
+def _coons_fill(rgb, x0, y0, x1, y1):
+    """Lấp khung bằng nội suy 4 cạnh (giữ đúng màu & chuyển màu của nền xung quanh)."""
+    H, W = rgb.shape[:2]
+    b = 6
+    f = rgb.astype(np.float32)
+    top = np.median(f[max(0, y0 - b):max(1, y0), x0:x1], axis=0) if y0 > 0 else None
+    bot = np.median(f[y1:min(H, y1 + b), x0:x1], axis=0) if y1 < H else None
+    lef = np.median(f[y0:y1, max(0, x0 - b):max(1, x0)], axis=1) if x0 > 0 else None
+    rig = np.median(f[y0:y1, x1:min(W, x1 + b)], axis=1) if x1 < W else None
+    top = top if top is not None else bot
+    bot = bot if bot is not None else top
+    lef = lef if lef is not None else rig
+    rig = rig if rig is not None else lef
+    h, w = y1 - y0, x1 - x0
+    v = np.linspace(0, 1, h)[:, None, None]
+    u = np.linspace(0, 1, w)[None, :, None]
+    horiz = lef[:, None, :] * (1 - u) + rig[:, None, :] * u
+    vert = top[None, :, :] * (1 - v) + bot[None, :, :] * v
+    c00, c01 = (top[0] + lef[0]) / 2, (top[-1] + rig[0]) / 2
+    c10, c11 = (bot[0] + lef[-1]) / 2, (bot[-1] + rig[-1]) / 2
+    bil = (c00 * (1 - u) * (1 - v) + c01 * u * (1 - v) + c10 * (1 - u) * v + c11 * u * v)
+    return (horiz + vert - bil).clip(0, 255)
+
+
+def _smooth_fill(rgb, x0, y0, x1, y1):
+    """Lấp khung bằng nền mượt nối liền mọi điểm viền (bỏ qua chữ nằm sát viền để không kéo vệt)."""
+    H, W = rgb.shape[:2]
+    bh, bw = y1 - y0, x1 - x0
+    pad = max(12, int(bh * 0.6))
+    X0, Y0, X1, Y1 = max(0, x0 - pad), max(0, y0 - pad), min(W, x1 + pad), min(H, y1 + pad)
+    reg = np.ascontiguousarray(rgb[Y0:Y1, X0:X1])
+    m = np.zeros(reg.shape[:2], np.uint8)
+    m[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = 1
+    txt = (_contrast(reg) > 50).astype(np.uint8) & (1 - m)
+    M = m | cv2.dilate(txt, np.ones((7, 7), np.uint8))
+    k = max(1.0, bw / 140.0)                        # làm nhỏ để nội suy mượt & nhanh
+    sw, sh = max(8, int(reg.shape[1] / k)), max(8, int(reg.shape[0] / k))
+    small = cv2.resize(reg, (sw, sh), interpolation=cv2.INTER_AREA)
+    sm = (cv2.resize(M * 255, (sw, sh), interpolation=cv2.INTER_NEAREST) > 0).astype(np.uint8)
+    sm = cv2.dilate(sm, np.ones((3, 3), np.uint8))
+    filled = cv2.inpaint(small, sm * 255, 7, cv2.INPAINT_NS)
+    filled = cv2.GaussianBlur(filled, (0, 0), 1.5)
+    big = cv2.resize(filled, (reg.shape[1], reg.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    return big[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
+
+
+def _erase(rgb, mask, h):
+    """Xóa logo VinFast.
+    - Nền phẳng / chuyển màu: lấp cả khung bằng nội suy 4 cạnh (sạch, không vệt).
+    - Nền nhiều chi tiết: chỉ vá các nét logo (giữ họa tiết nền xung quanh)."""
+    ys, xs = np.where(mask > 0)
+    if not len(ys):
+        return rgb
+    H, W = rgb.shape[:2]
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    bh, bw = y1 - y0, x1 - x0
+    # đo độ chi tiết của nền xung quanh khung (bỏ qua chính khung logo)
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    hp = np.abs(g - cv2.GaussianBlur(g, (0, 0), 3))
+    ring = (cv2.dilate(mask, np.ones((31, 31), np.uint8)) - mask) > 0
+    texture = float(np.percentile(hp[ring], 75)) if ring.any() else 0.0
+    out = rgb.copy()
+    f = np.zeros((bh, bw), np.float32)
+    e = max(3, int(min(bh, bw) * 0.04))
+    f[e:-e, e:-e] = 1
+    a = cv2.GaussianBlur(f, (0, 0), e / 1.5)[..., None]
+    reg = rgb[y0:y1, x0:x1].astype(np.float32)
+    coons = _smooth_fill(rgb, x0, y0, x1, y1)
+    fill = coons
+    if texture >= 1.0:
+        # nền nhiều chi tiết: mượn họa tiết từ dải bên dưới/bên trên — chỉ khi dải đó KHÔNG có chữ
+        cmap = _contrast(rgb)
+        best = None
+        for sy0 in (y1, y1 + bh // 2, y0 - bh, y0 - bh - bh // 2):
+            sy0 = int(sy0)
+            if sy0 < 0 or sy0 + bh > H:
+                continue
+            txt = float((cmap[sy0:sy0 + bh, x0:x1] > 60).mean())
+            if best is None or txt < best[0]:
+                best = (txt, sy0)
+        if best and best[0] < 0.01:
+            strip = rgb[best[1]:best[1] + bh, x0:x1][::-1].astype(np.float32)
+            fill = strip + (coons - cv2.GaussianBlur(strip, (0, 0), max(4, bh / 3)))
+    out[y0:y1, x0:x1] = (reg * (1 - a) + fill.clip(0, 255) * a).astype(np.uint8)
+    return out
+
+
+def _busy(fg, x0, y0, x1, y1, margin=0):
+    reg = fg[max(0, y0 - margin):y1 + margin, max(0, x0 - margin):x1 + margin]
+    return reg.size and reg.mean() > 0.002
 
 
 def replace_logo(img: Image.Image, logos=None):
-    """Trả về (ảnh_mới, đã_thay_logo_gốc: bool)."""
+    """Trả về (ảnh_mới, mức_tin_cậy): 'mau' | 'hinh' | 'khong_thay'.
+
+    Tầng 1: so khớp mẫu logo VinFast thật (chính xác nhất).
+    Tầng 2: dò theo hình dạng (dự phòng).
+    Tầng 3: không thấy -> đặt logo góc trên trái + cảnh báo.
+    Sau khi xóa: kiểm tra còn sót nét logo cũ không -> xóa lần 2.
+    """
     dark, light = logos or _load_logos()
     rgb = np.asarray(img.convert("RGB")).copy()
     H, W = rgb.shape[:2]
-    rows = int(H * 0.35)
-    fg_top = _foreground(rgb, rows)
-    fg = np.zeros((H, W), np.uint8)
-    fg[:rows] = fg_top
-    found = find_vinfast_logo(rgb, fg_top)
     ratio = dark.width / dark.height
-    logo_mask = None
+    found = match_vinfast(rgb)
+    if not found:
+        f2 = find_vinfast_logo(rgb)
+        if f2:
+            found = {**f2, "shape": f2["kind"], "kind": "hinh"}
     if found:
-        x, y, w, h, kind = found["x"], found["y"], found["w"], found["h"], found["kind"]
-        logo_mask = found["mask"]
-        pad = max(2, int(W * 0.004))
-        m = cv2.dilate(logo_mask * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (pad * 2 + 1, pad * 2 + 1)))
-        rgb = cv2.inpaint(rgb, m, max(3, pad * 2), cv2.INPAINT_TELEA)
-        logo_mask = (m > 0).astype(np.uint8)
-        lw = int(w * (1.0 if kind == "ngang" else 1.7))
-        ax = x
-        lh = int(lw / ratio)
-        ay = y if kind == "ngang" else max(int(H * 0.02), y + (h - lh) // 2)
+        x, y, w, h = found["x"], found["y"], found["w"], found["h"]
+        mask, (bx0, by0, bx1, by1) = _logo_mask(rgb, (x, y, w, h))
+        if found["kind"] == "hinh" and found.get("mask") is not None:
+            mask |= cv2.dilate(found["mask"], np.ones((5, 5), np.uint8))
+        clean = _erase(rgb, mask, h)
+        # kiểm tra sót: còn khớp logo VinFast ở gần chỗ cũ -> xóa thêm lần 2
+        again = match_vinfast(clean, min_score=0.55)
+        if again and abs(again["x"] - x) < w and abs(again["y"] - y) < 2 * h:
+            m2, _ = _logo_mask(clean, (again["x"], again["y"], again["w"], again["h"]))
+            clean = _erase(clean, m2, again["h"])
+            mask |= m2
+        rgb = clean
+        # cỡ logo mới: cao ~ 2 lần chiều cao logo VinFast, không vượt quá khoảng trống
+        if found["kind"] == "mau":
+            lh = int(h * 2.0)
+        else:
+            lh = int(w * (1.0 if found.get("shape") == "ngang" else 1.7) / ratio)
+        ax, ay = x, max(int(H * 0.015), y - int((lh - h) * 0.25))
     else:
-        lw = int(W * 0.20)
+        lh = int(W * 0.20 / ratio)
         ax = ay = int(min(W, H) * 0.04)
-        lh = int(lw / ratio)
-    # không lấn sang tiêu đề / nội dung bên phải
-    free = _free_width(fg, ax, ay, lh, W, logo_mask)
-    lw = max(int(W * 0.12), min(lw, free))
-    lh = int(lw / ratio)
+        mask = np.zeros((H, W), np.uint8)
+    # tránh đè nội dung khác (tiêu đề bên dưới / chữ bên phải)
+    fg = np.zeros((H, W), np.uint8)
+    rows = int(H * 0.45)
+    fg[:rows] = (_contrast(rgb[:rows]) > 60).astype(np.uint8)
+    fg &= (1 - mask)
+    min_h = int(H * 0.04)
+    while lh > min_h:
+        lw = int(lh * ratio)
+        if ax + lw < W and not _busy(fg, ax, ay, ax + lw, ay + lh, margin=int(W * 0.012)):
+            break
+        lh = int(lh * 0.92)
+    lw = int(lh * ratio)
     patch = rgb[ay:ay + lh, ax:ax + lw]
     bright = float(cv2.cvtColor(patch, cv2.COLOR_RGB2GRAY).mean()) if patch.size else 255
     lg = (dark if bright >= 140 else light).resize((lw, lh), Image.LANCZOS)
     out = Image.fromarray(rgb)
     out.paste(lg, (ax, ay), lg)
-    return out, bool(found)
+    return out, (found["kind"] if found else "khong_thay")
 
 
 TARGET = 2048  # Facebook giữ chất lượng tốt nhất với ảnh cạnh dài 2048px
@@ -192,18 +352,34 @@ def process(urls, out_dir: Path, tag: str):
     """Trả về (danh_sách_file, số_ảnh_đã_thay_được_logo_gốc)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     logos = _load_logos()
-    paths, replaced, sizes = [], 0, []
+    paths, replaced, sizes, kinds = [], 0, [], []
     for i, u in enumerate(urls):
         r = requests.get(u, headers=UA, timeout=60)
         r.raise_for_status()
         src = Image.open(BytesIO(r.content))
         sizes.append(f"{src.width}×{src.height}")
         print(f"[ảnh] {i + 1}: {src.width}×{src.height}px")
-        img, ok = replace_logo(upscale(src), logos)
-        replaced += ok
+        img, kind = replace_logo(upscale(src), logos)
+        print(f"[logo] ảnh {i + 1}: {kind}")
+        replaced += kind == "mau"
+        kinds.append(kind)
         p = out_dir / f"{tag}_{i + 1}.jpg"
         # chất lượng cao nhất, giữ trọn màu (4:4:4) để chữ trên poster không nhòe
         img.save(p, "JPEG", quality=97, subsampling=0, optimize=True)
         paths.append(p)
     process.last_sizes = sizes
+    process.last_kinds = kinds
     return paths, replaced
+
+
+def download_original(urls, out_dir: Path, tag: str):
+    """Tải ảnh gốc (chỉ phóng lên 2048px, KHÔNG thay logo) – phương án dự phòng ANHGOC."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for i, u in enumerate(urls):
+        r = requests.get(u, headers=UA, timeout=60)
+        r.raise_for_status()
+        p = out_dir / f"{tag}_{i + 1}.jpg"
+        upscale(Image.open(BytesIO(r.content))).save(p, "JPEG", quality=97, subsampling=0, optimize=True)
+        paths.append(p)
+    return paths

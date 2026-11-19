@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import config, facebook, filters, imaging, rewrite, source, zalo
 
-CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
+CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa|anhgoc|ảnhgốc|anh goc|ảnh gốc)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
 NOW = datetime.now(timezone.utc)
 
 
@@ -70,6 +70,21 @@ def handle_zalo(st):
                 zalo.broadcast(f"🗑 Đã hủy bài #{code}.")
             else:
                 msg = item["message"]
+                use_ids = item.get("photo_ids", {})
+                if act in ("anhgoc", "ảnhgốc", "anh goc", "ảnh gốc"):
+                    # phương án dự phòng: đăng ẢNH GỐC của VinFast (không thay logo)
+                    src = item.get("src_images", [])
+                    if not src:
+                        zalo.send_text(cid, f"Bài #{code} không có ảnh gốc để dùng.")
+                        continue
+                    files = imaging.download_original(src, config.WORK_DIR, f"g{code}")
+                    use_ids = {}
+                    for page in config.FB_PAGES:
+                        if page["id"] in item.get("done_pages", []):
+                            continue
+                        use_ids[page["id"]] = [facebook.upload_unpublished_photo(page, f)[0] for f in files]
+                    item["photo_ids"] = {**item.get("photo_ids", {}), **use_ids}
+                    use_ids = item["photo_ids"]
                 if act in ("sua", "sửa"):
                     if not extra:
                         zalo.send_text(cid, f"Cú pháp: SUA {code} <nội dung mới>")
@@ -80,7 +95,7 @@ def handle_zalo(st):
                     if page["id"] in item.get("done_pages", []):
                         continue
                     try:
-                        ids = item.get("photo_ids", {}).get(page["id"], [])
+                        ids = use_ids.get(page["id"], [])
                         _, link = facebook.publish(page, msg, ids)
                         item.setdefault("done_pages", []).append(page["id"])
                         lines.append(f"✅ {page['name']}: {link}")
@@ -121,8 +136,14 @@ def make_draft(st, post):
         logo_note = "\n🖼 Ảnh gốc: " + ", ".join(getattr(imaging.process, "last_sizes", []))
         if post.get("hd"):
             logo_note += f" (ảnh HD: {post['hd']})"
-        if replaced < len(files):
-            logo_note += f"\n⚠️ {len(files) - replaced}/{len(files)} ảnh không tìm thấy logo VinFast gốc → logo đặt ở góc trên trái, anh kiểm tra kỹ ảnh."
+        kinds = getattr(imaging.process, "last_kinds", [])
+        if kinds and all(k == "mau" for k in kinds):
+            logo_note += "\n✅ Logo: đã nhận đúng logo VinFast gốc và thay thế"
+        else:
+            bad = [str(i + 1) for i, k in enumerate(kinds) if k != "mau"]
+            logo_note += (f"\n⚠️ Logo ảnh {', '.join(bad)}: không khớp mẫu logo VinFast "
+                          f"({'dò theo hình dạng' if 'hinh' in kinds else 'không tìm thấy, đặt ở góc trên trái'})"
+                          f" – anh kiểm tra kỹ ảnh. Nếu lỗi: ANHGOC {code} để đăng ảnh gốc, hoặc HUY {code}.")
         for n, page in enumerate(config.FB_PAGES):
             photo_ids[page["id"]] = []
             for f in files:
@@ -138,7 +159,7 @@ def make_draft(st, post):
     message = rewrite.compose(body)
     st["pending"][code] = {
         "source_id": post["id"], "source_url": post["url"], "message": message,
-        "photo_ids": photo_ids, "created": NOW.isoformat(),
+        "photo_ids": photo_ids, "src_images": post.get("images", []), "created": NOW.isoformat(),
     }
     for cid in config.ZALO_ADMIN_CHAT_IDS:
         for i, url in enumerate(preview_urls):
@@ -146,7 +167,8 @@ def make_draft(st, post):
         zalo.send_text(cid, f"📝 BẢN NHÁP #{code}" + (f" ({post['why']})" if post.get('why') else "") + f"\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}{logo_note}\n"
                             f"━━━━━━━━━━━━\n{message}")
         zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
-                            f"SUA {code} <nội dung mới>  → đăng bản anh sửa")
+                            f"SUA {code} <nội dung mới>  → đăng bản anh sửa\n"
+                            f"ANHGOC {code}  → đăng với ẢNH GỐC VinFast (khi ảnh thay logo bị lỗi)")
 
 
 def _usage(st):
@@ -243,6 +265,7 @@ def fetch_new(st):
 def help_text():
     return ("📖 LỆNH:\nOK 12 → đăng bài #12\nHUY 12 → hủy bài #12\n"
             "SUA 12 <nội dung> → đăng với nội dung anh viết (tự thêm chân trang nếu thiếu)\n"
+            "ANHGOC 12 → đăng bài #12 với ảnh gốc VinFast (dùng khi ảnh thay logo bị lỗi)\n"
             "LIST → xem các bài đang chờ duyệt\n"
             "CHIPHI → xem chi phí Apify tháng này & số bản nháp hôm nay")
 
