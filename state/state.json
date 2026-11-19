@@ -64,18 +64,22 @@
     "1458572819824301"
   ],
   "inbox_since": 17,
-  "last_fetch": "2026-11-18T18:17:17.993746+00:00",
-  "fails": {},
+  "last_fetch": "2026-11-19T00:35:46.565606+00:00",
+  "fails": {
+    "1458834899798093": 1,
+    "1458845756463674": 1,
+    "1458994806448769": 1
+  },
   "bootstrapped": true,
-  "next_code": 16,
+  "next_code": 19,
   "recent_hooks": [
     "Sáng nay kẹt xe cứng ngắc ở đoạn ngã tư, nhìn sang chiếc xe máy đang hít đầy khói bụi, tự dưng mình lại thấy thở phào vì quyết định đổi sang xe điện d"
   ],
   "usage": {
     "month": "2026-11",
-    "usd": 0.03,
-    "posts": 6,
-    "photos": 0,
+    "usd": 0.069,
+    "posts": 9,
+    "photos": 8,
     "warned": false
   },
   "drafts_day": {
