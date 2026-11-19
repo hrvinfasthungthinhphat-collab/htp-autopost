@@ -9,10 +9,19 @@ def _g(path):
     return f"https://graph.facebook.com/{config.GRAPH_VERSION}/{path}"
 
 
+class TokenError(RuntimeError):
+    """Token Facebook hết hạn / mất quyền -> cần cấp lại, KHÔNG phải lỗi của bài."""
+
+
 def _check(r):
     data = r.json()
     if "error" in data:
-        raise RuntimeError(f"Facebook API: {data['error'].get('message')}")
+        e = data["error"]
+        msg = f"Facebook API: {e.get('message')}"
+        low = msg.lower()
+        if e.get("code") in (10, 190, 200) or "permission" in low or "access token" in low or "impersonat" in low:
+            raise TokenError(msg)
+        raise RuntimeError(msg)
     return data
 
 

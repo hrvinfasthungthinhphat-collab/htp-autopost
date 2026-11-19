@@ -221,8 +221,16 @@ def fetch_new(st):
             else:
                 make_draft(st, post)
                 d["count"] += 1
+                st["token_warned"] = False
             seen.append(post["id"])
             fails.pop(post["id"], None)
+        except facebook.TokenError as e:
+            # lỗi token: giữ bài lại (không tính lần lỗi), báo 1 lần rồi dừng xử lý lượt này
+            if not st.get("token_warned"):
+                zalo.broadcast("🔑 Token Facebook đã mất quyền đăng bài nên chưa tạo được bản nháp.\n"
+                               f"Chi tiết: {e}\nAnh cấp lại token (FB_PAGES) – bài sẽ được xử lý lại tự động.")
+                st["token_warned"] = True
+            break
         except Exception as e:
             traceback.print_exc()
             fails[post["id"]] = fails.get(post["id"], 0) + 1
