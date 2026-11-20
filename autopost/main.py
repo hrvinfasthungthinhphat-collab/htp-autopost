@@ -7,8 +7,80 @@ from datetime import datetime, timedelta, timezone
 
 from . import config, facebook, filters, imaging, rewrite, source, zalo
 
-CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa|anhgoc|ảnhgốc|anh goc|ảnh gốc)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
+CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa|anhgoc|ảnhgốc|anh goc|ảnh gốc|hen|hẹn|xep|xếp)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
 NOW = datetime.now(timezone.utc)
+VN = timedelta(hours=7)
+
+
+def _vn_day(dt):
+    return (dt + VN).strftime("%Y-%m-%d")
+
+
+def _vn_str(dt):
+    return (dt + VN).strftime("%H:%M ngày %d/%m")
+
+
+def _day_count(st, day):
+    return st.setdefault("posts_by_day", {}).get(day, 0)
+
+
+def _day_inc(st, day):
+    d = st.setdefault("posts_by_day", {})
+    d[day] = d.get(day, 0) + 1
+    for k in sorted(d)[:-10]:
+        d.pop(k)
+
+
+def _post_times(st):
+    keep = [t for t in st.setdefault("post_times", [])
+            if datetime.fromisoformat(t) > NOW - timedelta(days=2)]
+    st["post_times"] = keep
+    return [datetime.fromisoformat(t) for t in keep]
+
+
+WHEN_RE = re.compile(r"(?:(\d{1,2})\s*/\s*(\d{1,2})\s+)?(\d{1,2})\s*(?:[:h]\s*(\d{2})?)?", re.I)
+
+
+def parse_when(text):
+    """'16:30' | '16h30' | '20h' | 'mai 8:00' | '21/11 9h' -> datetime UTC (None nếu không đọc được)."""
+    t = text.lower().strip()
+    tomorrow = t.startswith("mai") or "ngày mai" in t
+    t = t.replace("ngày mai", "").replace("mai", "").strip()
+    m = WHEN_RE.search(t)
+    if not m:
+        return None
+    dd, mm, hh, mi = m.group(1), m.group(2), int(m.group(3)), int(m.group(4) or 0)
+    if hh > 23 or mi > 59:
+        return None
+    now_vn = NOW + VN
+    if dd and mm:
+        base = now_vn.replace(month=int(mm), day=int(dd))
+        if base.date() < now_vn.date():
+            base = base.replace(year=base.year + 1)
+    else:
+        base = now_vn + (timedelta(days=1) if tomorrow else timedelta())
+    when_vn = base.replace(hour=hh, minute=mi, second=0, microsecond=0)
+    if not (dd and mm) and not tomorrow and when_vn <= now_vn + timedelta(minutes=12):
+        when_vn += timedelta(days=1)          # giờ đã qua hôm nay -> sang ngày mai
+    return when_vn - VN
+
+
+def next_slot(st):
+    """Khung giờ vàng trống gần nhất: cách mọi bài khác >= MIN_GAP_MIN và chưa đủ hạn mức ngày."""
+    taken = _post_times(st)
+    gap = timedelta(minutes=config.MIN_GAP_MIN)
+    now_vn = NOW + VN
+    for day in range(0, 4):
+        for sl in config.POST_SLOTS:
+            hh, mi = [int(x) for x in sl.split(":")]
+            when = (now_vn + timedelta(days=day)).replace(hour=hh, minute=mi, second=0, microsecond=0) - VN
+            if when < NOW + timedelta(minutes=15):
+                continue
+            if _day_count(st, _vn_day(when)) >= config.MAX_POSTS_PER_DAY:
+                continue
+            if all(abs(when - t) >= gap for t in taken):
+                return when
+    return None
 
 
 def load_state():
@@ -53,11 +125,11 @@ def handle_zalo(st):
             elif text.lower() in ("chiphi", "chi phi", "chi phí", "cost"):
                 u = _usage(st)
                 d = _drafts_today(st)
-                pd = _posts_today(st)
                 zalo.send_text(cid, f"💰 Apify tháng {u['month']}: ~{u['usd']:.2f}/{config.APIFY_BUDGET_USD:.2f} USD "
                                     f"({u['posts']} bài, {u['photos']} ảnh HD)\n"
                                     f"📝 Bản nháp hôm nay: {d['count']}/{config.MAX_DRAFTS_PER_DAY}\n"
-                                    f"📤 Bài đã đăng hôm nay: {pd['count']}/{config.MAX_POSTS_PER_DAY}")
+                                    f"📤 Bài đăng hôm nay (kể cả đã hẹn): {_day_count(st, _vn_day(NOW))}/{config.MAX_POSTS_PER_DAY}\n"
+                                    f"🕒 Đã hẹn: " + (", ".join(_vn_str(t) for t in sorted(_post_times(st)) if t > NOW) or "không có"))
             elif text.lower() in ("list", "ds", "danh sach", "danh sách"):
                 zalo.send_text(cid, "Bài chờ duyệt: " + (", ".join(f"#{k}" for k in pending) or "không có"))
             continue
@@ -71,10 +143,25 @@ def handle_zalo(st):
                 pending.pop(code)
                 zalo.broadcast(f"🗑 Đã hủy bài #{code}.")
             else:
-                pd = _posts_today(st)
-                if not item.get("done_pages") and pd["count"] >= config.MAX_POSTS_PER_DAY:
-                    zalo.send_text(cid, f"⛔ Hôm nay đã đăng đủ {config.MAX_POSTS_PER_DAY} bài. Bài #{code} vẫn được giữ, "
-                                        f"anh nhắn lại OK {code} vào ngày mai (bài chờ tối đa {config.PENDING_EXPIRE_HOURS}h).")
+                when = None
+                if act in ("hen", "hẹn"):
+                    when = parse_when(extra)
+                    if not when:
+                        zalo.send_text(cid, f"Không đọc được giờ. Ví dụ: HEN {code} 16:30 | HEN {code} 20h | "
+                                            f"HEN {code} mai 8:00 | HEN {code} 21/11 9h")
+                        continue
+                    if when > NOW + timedelta(days=29):
+                        zalo.send_text(cid, "Facebook chỉ cho hẹn trong vòng 30 ngày.")
+                        continue
+                elif act in ("xep", "xếp"):
+                    when = next_slot(st)
+                    if not when:
+                        zalo.send_text(cid, "Không còn khung giờ trống trong 3 ngày tới. Anh dùng HEN để chọn giờ cụ thể.")
+                        continue
+                day = _vn_day(when or NOW)
+                if not item.get("done_pages") and _day_count(st, day) >= config.MAX_POSTS_PER_DAY:
+                    zalo.send_text(cid, f"⛔ Ngày {day[8:]}/{day[5:7]} đã đủ {config.MAX_POSTS_PER_DAY} bài (kể cả bài đã hẹn). "
+                                        f"Bài #{code} vẫn được giữ – anh dùng XEP {code} hoặc HEN {code} <giờ ngày khác>.")
                     continue
                 msg = item["message"]
                 use_ids = item.get("photo_ids", {})
@@ -103,21 +190,28 @@ def handle_zalo(st):
                         continue
                     try:
                         ids = use_ids.get(page["id"], [])
-                        _, link = facebook.publish(page, msg, ids)
+                        _, link = facebook.publish(page, msg, ids, when=when)
                         item.setdefault("done_pages", []).append(page["id"])
                         lines.append(f"✅ {page['name']}: {link}")
                     except Exception as e:
                         left.append(page["name"])
                         lines.append(f"❌ {page['name']}: {e}")
                 if len(lines) > len(left) and not item.get("counted"):
-                    pd["count"] += 1
+                    _day_inc(st, day)
+                    st.setdefault("post_times", []).append((when or NOW).isoformat())
                     item["counted"] = True
                 if left:
                     item["message"] = msg
                     lines.append(f"→ Nhắn lại OK {code} để thử đăng lại cho: {', '.join(left)}")
                 else:
                     pending.pop(code)
-                zalo.broadcast(f"Bài #{code}:\n" + "\n".join(lines))
+                head = (f"🕒 Bài #{code} đã HẸN đăng lúc {_vn_str(when)} (Facebook tự đăng, xem ở mục Đã lên lịch của page):"
+                        if when else f"Bài #{code}:")
+                if not when:
+                    recent = [t for t in _post_times(st) if NOW - timedelta(minutes=config.MIN_GAP_MIN) < t < NOW - timedelta(seconds=30)]
+                    if recent:
+                        head += f"\n(Bài trước đăng cách đây {int((NOW - max(recent)).total_seconds() // 60)} phút – lần sau có thể dùng XEP để giãn lịch)"
+                zalo.broadcast(head + "\n" + "\n".join(lines))
         except Exception as e:
             zalo.send_text(cid, f"❌ Lỗi khi đăng #{code}: {e}")
 
@@ -178,7 +272,9 @@ def make_draft(st, post):
                             f"━━━━━━━━━━━━\n{message}")
         zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
                             f"SUA {code} <nội dung mới>  → đăng bản anh sửa\n"
-                            f"ANHGOC {code}  → đăng với ẢNH GỐC VinFast (khi ảnh thay logo bị lỗi)")
+                            f"ANHGOC {code}  → đăng với ẢNH GỐC VinFast (khi ảnh thay logo bị lỗi)\n"
+                            f"HEN {code} 16:30  → hẹn giờ đăng (vd: HEN {code} 20h | HEN {code} mai 8:00)\n"
+                            f"XEP {code}  → tự xếp vào khung giờ vàng còn trống ({', '.join(config.POST_SLOTS)})")
 
 
 def _usage(st):
@@ -285,6 +381,8 @@ def help_text():
     return ("📖 LỆNH:\nOK 12 → đăng bài #12\nHUY 12 → hủy bài #12\n"
             "SUA 12 <nội dung> → đăng với nội dung anh viết (tự thêm chân trang nếu thiếu)\n"
             "ANHGOC 12 → đăng bài #12 với ảnh gốc VinFast (dùng khi ảnh thay logo bị lỗi)\n"
+            "HEN 12 16:30 → hẹn giờ đăng bài #12 (HEN 12 20h | HEN 12 mai 8:00 | HEN 12 21/11 9h)\n"
+            "XEP 12 → tự xếp bài #12 vào khung giờ vàng trống gần nhất\n"
             "LIST → xem các bài đang chờ duyệt\n"
             "CHIPHI → xem chi phí Apify tháng này & số bản nháp hôm nay")
 
@@ -292,6 +390,9 @@ def help_text():
 def main():
     st = load_state()
     st.setdefault("pending", {})
+    old = st.get("posts_day")              # chuyển bộ đếm cũ sang bộ đếm theo ngày
+    if old and old.get("day") and old["day"] not in st.setdefault("posts_by_day", {}):
+        st["posts_by_day"][old["day"]] = old.get("count", 0)
     try:
         handle_zalo(st)
         expire_pending(st)

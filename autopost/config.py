@@ -57,6 +57,9 @@ MAX_POSTS_PER_DAY = int(env("MAX_POSTS_PER_DAY", "5"))        # số bài ĐĂNG
 APIFY_BUDGET_USD = float(env("APIFY_BUDGET_USD", "4.5"))      # ngân sách Apify ước tính / tháng
 PRICE_POST = float(env("PRICE_POST", "0.005"))                # USD / bài (công cụ lấy bài, gói Free)
 PRICE_PHOTO = float(env("PRICE_PHOTO", "0.003"))              # USD / ảnh (công cụ lấy ảnh HD)
+# --- Hẹn giờ đăng ---
+POST_SLOTS = [x.strip() for x in env("POST_SLOTS", "07:30,11:30,17:00,20:30").split(",") if x.strip()]  # khung giờ vàng (giờ VN)
+MIN_GAP_MIN = int(env("MIN_GAP_MIN", "120"))   # 2 bài cách nhau tối thiểu (phút) khi tự xếp lịch
 PENDING_EXPIRE_HOURS = int(env("PENDING_EXPIRE_HOURS", "72"))
 
 LOGO_PATH = ROOT / "assets" / "logo.png"

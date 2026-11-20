@@ -37,8 +37,12 @@ def upload_unpublished_photo(page, path):
     return pid, (imgs[0]["source"] if imgs else "")
 
 
-def publish(page, message, photo_ids):
+def publish(page, message, photo_ids, when=None):
+    """Đăng ngay, hoặc hẹn giờ (when = datetime UTC, cách hiện tại 10 phút – 30 ngày) bằng lịch của Facebook."""
     data = {"message": message, "access_token": page["token"]}
+    if when is not None:
+        data["published"] = "false"
+        data["scheduled_publish_time"] = str(int(when.timestamp()))
     for i, pid in enumerate(photo_ids):
         data[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
     post_id = _check(requests.post(_g(f"{page['id']}/feed"), data=data, timeout=120))["id"]
