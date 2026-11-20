@@ -50,26 +50,6 @@
         ]
       },
       "created": "2026-11-19T04:35:59.605698+00:00"
-    },
-    "37": {
-      "source_id": "1460468842968032",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0XeqCqTi8Wq7Txr6gDXzeP94kfDB9ZFNMgaYykpo9v3HN9do7iPBgwxMkTmEBemg2l",
-      "message": "SỞ HỮU VF 3 - ƯU ĐÃI 3%\n\nNhững ngày thời tiết thất thường hay mưa gió bất chợt, điều khiến ta thấy an tâm nhất đơn giản là cả nhà được che chở an toàn trong một khoang xe ấm áp, khô ráo. \n\nVinFast VF 3 chính là mảnh ghép vừa vặn cho tổ ấm nhỏ: thân hình mi nhon giúp bố mẹ thảnh thơi luồn lách qua từng con phố đông, không gian bên trong lại thoáng đãng ngoài mong đợi cùng bộ sưu tập sắc màu cực kỳ bắt mắt để cả gia đình tự tin xuống phố mỗi ngày. 🚗✨\n\n🔥 Ưu đãi 3% – Sở hữu VF 3 với giá chỉ từ 276,45 triệu đồng* chương trình \"Vì tương lai xanh\" đến hết ngày 19.12.2026.\n\n(*) Chương trình áp dụng điều kiện và điều khoản.\n(**) Hình ảnh mang tính chất minh họa, được tạo bởi AI.\n\nNhắn tin cho VinFast Hưng Thịnh Phát để cùng người thân ghé trải nghiệm thực tế không gian bất ngờ của chiếc xe này nhé! \n\n#VinFast #VF3 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104459832539288"
-        ],
-        "1043219388877425": [
-          "122143975472809607"
-        ],
-        "1050617144799590": [
-          "122137725890984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-lax7-1.xx.fbcdn.net/v/t39.99422-6/911722330_1216665581025952_8582927955889284216_n.png?stp=dst-jpg_tt6&cstp=mx1536x1024&ctp=s1536x1024&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Vk3aK51GIk0Q7kNvwHeHayh&_nc_oc=Adoj9bWsl_uXOF3223IdbDfXImU3K3Q94muuqP9xNldc3iJcs9aECDpK6jCODAhFuTwowrmLimdkustZ2Po8tocv&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=0RnC63VzRXsQcTdfJpC5EA&_nc_ss=70289&oh=00_AQSBag77MQwOSAY2gSHOX1srxGOsxY6CmkrTX5pRbpYwGA&oe=6B055893"
-      ],
-      "created": "2026-11-20T01:05:47.893033+00:00"
     }
   },
   "zalo_done": [
@@ -99,7 +79,8 @@
     "row25",
     "row26",
     "row27",
-    "row28"
+    "row28",
+    "row29"
   ],
   "seen": [
     "1458042346544015",
@@ -125,7 +106,7 @@
     "1459996833015233",
     "1460468842968032"
   ],
-  "inbox_since": 28,
+  "inbox_since": 29,
   "last_fetch": "2026-11-20T01:05:47.893033+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -157,7 +138,7 @@
   },
   "token_warned": false,
   "posts_day": {
-    "day": "2026-11-19",
-    "count": 5
+    "day": "2026-11-20",
+    "count": 1
   }
 }
