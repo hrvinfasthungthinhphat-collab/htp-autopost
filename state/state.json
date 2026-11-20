@@ -111,26 +111,6 @@
       ],
       "created": "2026-11-20T06:43:15.960158+00:00"
     },
-    "44": {
-      "source_id": "1460799349601648",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0XmvuHQ8P27R6x4MQHvo1JYAeCT12YuMfe5WDzNvAXYmBi8rEqYNWNFkBcR6FyDpQl",
-      "message": "Chở theo cả thế giới cho chuyến dã ngoại cuối tuần chưa bao giờ là bài toán khó nếu bạn biết cách chọn \"bạn đồng hành\".\n\nNhiều anh chị khách hàng hay chia sẻ với em rằng mỗi lần lên kế hoạch đi chơi xa là đau đầu vì khoản xếp đồ: lều trại, bếp nướng, đồ ăn thức uống cứ gọi là chất kín xe. Nhưng với một chiếc bán tải thuần điện có khoảng chứa đồ rộng rãi phía sau, mọi thứ lại trở nên gọn gàng đến lạ. Khoang cabin nhờ thế mà thoáng đãng hơn hẳn, không gian để chân rộng rãi giúp cả gia đình ngồi nghỉ ngơi thoải mái suốt dọc đường dài mà không chút mệt mỏi.\n\nĐiểm khiến em ấn tượng nhất ở mẫu bán tải này chính là khả năng chuyên chở thực tế cực kỳ đáng nể:\n• Thùng chở hàng thiết kế tối ưu với kích thước 1.574 × 1.512 × 509 mm\n• Sức chịu tải lên đến 750 kg, tha hồ mang theo mọi dụng cụ cồng kềnh cho những chuyến thám hiểm địa hình\n\nVF WILD có giá chỉ từ 817 triệu đồng sau ưu đãi Vì tương lai xanh 2.*\n\nBản lĩnh của người dẫn đầu đôi khi nằm ở sự thấu hiểu trọn vẹn những nhu cầu thiết thực nhất của người cầm lái. \n\n(*) Giá áp dụng cho VF WILD Comfort màu tiêu chuẩn, với khách hàng đủ điều kiện hưởng ưu đãi 5% theo chương trình Vì tương lai xanh 2 đến hết ngày 19/12/2026. \nGiá niêm yết từ 860 triệu đồng.\nHình ảnh chỉ mang tính chất minh họa, được tạo bởi AI.\n\n#VinFast #VFWILD #ChatCuaNguoiDanDau #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104470290539288"
-        ],
-        "1043219388877425": [
-          "122144040092809607"
-        ],
-        "1050617144799590": [
-          "122137760930984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/914268959_988636747192626_5366206445803467427_n.png?stp=dst-jpg_tt6&cstp=mx1200x1500&ctp=s1200x1500&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bt_h88mrTdcQ7kNvwFPUB_D&_nc_oc=Adpo-Lk8ns35vRQ7n-rNPFrhy94Aaj2Db2lXzqGhpR--Addp_Zk_8aizLjD6URzMXeY&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=BNP76ApYcq-xLVRemunm2g&_nc_ss=70289&oh=00_AQRVfB3cqNsVeH1_-5Ff7b-ZMhsyiyJCqPhRivtw4IsfJA&oe=6B05E6D2"
-      ],
-      "created": "2026-11-20T09:35:49.045012+00:00"
-    },
     "45": {
       "source_id": "1460822996265950",
       "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02bsF45ouamxAs3Mfq5FzUHTEoE2m57A6M1MSy5xDZpcFcQh4Cj9T7f7XDdt359DjPl",
@@ -188,7 +168,8 @@
     "row34",
     "row35",
     "row36",
-    "row37"
+    "row37",
+    "row38"
   ],
   "seen": [
     "1458042346544015",
@@ -221,7 +202,7 @@
     "1460799349601648",
     "1460822996265950"
   ],
-  "inbox_since": 37,
+  "inbox_since": 38,
   "last_fetch": "2026-11-20T09:35:49.045012+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -257,11 +238,12 @@
     "count": 2
   },
   "posts_by_day": {
-    "2026-11-20": 3,
+    "2026-11-20": 4,
     "2026-11-21": 1
   },
   "post_times": [
     "2026-11-21T07:00:00+00:00",
-    "2026-11-20T06:51:46.045951+00:00"
+    "2026-11-20T06:51:46.045951+00:00",
+    "2026-11-20T09:39:41.721801+00:00"
   ]
 }
