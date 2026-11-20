@@ -110,26 +110,6 @@
         "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/913918886_29161146273547011_2853133532710967913_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ebDYg8xBiq4Q7kNvwFG9TpG&_nc_oc=AdrMd-MB8_rK62-pVJ4P0fXaXSEqMMBZa78eVwvMbQCkea_41SZRCK0_BWP5Wt0qO2COeFdweN8uOmrToKxG38zD&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=eLFycVl-lgdf7Ssfq-rzPA&_nc_ss=70289&oh=00_AQTse3CG3eJZZcUtHj6ECgT-cb4QTr_-VNlEeJmGLJObbA&oe=6B05A51C"
       ],
       "created": "2026-11-20T06:43:15.960158+00:00"
-    },
-    "46": {
-      "source_id": "1460845669597016",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid032Dz7V5f2Cm7nbQqKSvQuNmtUaxMeNpiSyJa4qMfjoRVDZNFFeZu8MCCyBL2Kij3nl",
-      "message": "Tính toán chi li từng khoản tiền đổ xăng, thay dầu, bảo dưỡng định kỳ đôi khi khiến việc nuôi xe vô tình trở thành một gánh nặng mỗi tháng. Đổi sang xe điện VinFast VF 7 chính là bước đi thông minh để tối ưu hóa chi phí, giúp bạn cầm lái thảnh thơi và nuôi xe nhẹ ví hơn hẳn nhờ chi phí vận hành cực kỳ tiết kiệm về lâu dài.\n\nKhoác lên mình nước sơn trắng tinh khôi, VF 7 khéo léo tôn lên trọn vẹn từng đường nét thể thao khỏe khoắn cùng mảng khối sắc sảo. Điểm nhấn dải đèn LED hình cánh chim đặc trưng càng làm tôn lên vẻ ngoài thanh lịch nhưng vẫn đầy cá tính và chất riêng trên mọi cung đường.\n\n✅ Trải nghiệm trực tiếp và đăng ký lái thử VF 7 ngay hôm nay tại VinFast Hưng Thịnh Phát.\n🎁 Đặc biệt, mua VF 7 trong tháng 11, nhận ngay ưu đãi 9% từ chương trình “Vì tương lai xanh”.\n\n(*) Hình ảnh chỉ mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF7 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104474976539288"
-        ],
-        "1043219388877425": [
-          "122144061542809607"
-        ],
-        "1050617144799590": [
-          "122137779104984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/914924513_1478705120864099_1841772214356365864_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Fr1V8cMzYDIQ7kNvwEVKmQO&_nc_oc=Adq1_MCIKD3hacxTG7nDp0qiput-WjBlIu0UkyyUL0AL2wZ78i-D8lHotmSnBwfrIAnfZOitFKiHuwHfQ7tVQemQ&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=QNwIuNgrA_-Z1u74jEPXbw&_nc_ss=70289&oh=00_AQQRR56Qga-Y7ANeSNs_5IRRzwFcHvNsf_jSWTwSRyAEzA&oe=6B061514"
-      ],
-      "created": "2026-11-20T12:35:47.657202+00:00"
     }
   },
   "zalo_done": [
@@ -170,7 +150,8 @@
     "row36",
     "row37",
     "row38",
-    "row39"
+    "row39",
+    "row40"
   ],
   "seen": [
     "1458042346544015",
@@ -206,7 +187,7 @@
     "1460852662929650",
     "1460845669597016"
   ],
-  "inbox_since": 39,
+  "inbox_since": 40,
   "last_fetch": "2026-11-20T12:35:47.657202+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -243,12 +224,13 @@
   },
   "posts_by_day": {
     "2026-11-20": 5,
-    "2026-11-21": 1
+    "2026-11-21": 2
   },
   "post_times": [
     "2026-11-21T07:00:00+00:00",
     "2026-11-20T06:51:46.045951+00:00",
     "2026-11-20T09:39:41.721801+00:00",
-    "2026-11-20T11:00:00+00:00"
+    "2026-11-20T11:00:00+00:00",
+    "2026-11-21T01:00:00+00:00"
   ]
 }
