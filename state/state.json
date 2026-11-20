@@ -91,26 +91,6 @@
       ],
       "created": "2026-11-20T04:05:48.574544+00:00"
     },
-    "41": {
-      "source_id": "1460596382955278",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0M2n4SDFTaoycph2E38E6YfLU2mUhYEmSNGkbk744jVyNaM51QC7KsdeMcReJ7YA6l",
-      "message": "XE HỢP Ý, GIÁ HỢP VÍ 💙\n \nMỗi chiều tan tầm, khoảnh khắc đón người thương rồi thong thả ghé qua góc phố quen luôn mang lại cảm giác bình yên lạ thường. Nhờ thiết kế linh hoạt cùng phối màu thời trang, VinFast VF 5 biến mọi hành trình dạo phố ngẫu hứng trở nên nhẹ nhàng, dễ chịu mà không cần bận tâm tìm chỗ đỗ hay xoay sở trong ngõ hẹp.\n\nSở hữu VF 5 chỉ từ 451 triệu đồng*, cùng ba ưu đãi giúp bạn nhẹ gánh chi phí từ lúc lăn bánh đến những chuyến đi hằng ngày.\n \n🛡️ Tặng 2 năm bảo hiểm vật chất\n⚡ 0 đồng nhiên liệu*\n📄 0 đồng phí trước bạ*\n👉 Đăng ký lái thử VF 5 tại showroom VinFast gần bạn để tự mình cầm lái và tìm hiểu ưu đãi.\n\n(*) Giá và ưu đãi áp dụng theo điều kiện, điều khoản của chương trình.\nHình ảnh chỉ mang tính minh hoạ, được tạo bởi AI.\n#VinFast #VF5 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104465802539288"
-        ],
-        "1043219388877425": [
-          "122144024240809607"
-        ],
-        "1050617144799590": [
-          "122137747802984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-iad3-2.xx.fbcdn.net/v/t39.99422-6/916058358_2237415593651201_3768373367408868850_n.png?stp=dst-jpg_tt6&cstp=mx1350x1080&ctp=s1350x1080&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=PNXgm2asZkgQ7kNvwGERXlT&_nc_oc=AdqzQOLaTu6z55snpE4a1byFjIYt8rJWMQAvZcsBrv8xMDUKVm_TSTtLzr34wjbRR7gvcfKzhuP3hq8qK9IjVZFF&_nc_zt=14&_nc_ht=scontent-iad3-2.xx&_nc_gid=eLFycVl-lgdf7Ssfq-rzPA&_nc_ss=70289&oh=00_AQRxv512Ol5SRffMXjqQHKL6nqXJcj_JQ5kRgQcO9Ycpqg&oe=6B05ADAA"
-      ],
-      "created": "2026-11-20T06:43:15.960158+00:00"
-    },
     "43": {
       "source_id": "1460695126278737",
       "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02foAUZYQ8Sgsqx3KfhCcnVoXqv75aE4N8CEZxHqZi8fUD2iPkcjYhZ8X5aoTtYSkkl",
@@ -163,7 +143,8 @@
     "row29",
     "row30",
     "row31",
-    "row32"
+    "row32",
+    "row33"
   ],
   "seen": [
     "1458042346544015",
@@ -193,7 +174,7 @@
     "1460617919619791",
     "1460695126278737"
   ],
-  "inbox_since": 32,
+  "inbox_since": 33,
   "last_fetch": "2026-11-20T06:43:15.960158+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -229,10 +210,11 @@
     "count": 2
   },
   "posts_by_day": {
-    "2026-11-20": 2,
+    "2026-11-20": 3,
     "2026-11-21": 1
   },
   "post_times": [
-    "2026-11-21T07:00:00+00:00"
+    "2026-11-21T07:00:00+00:00",
+    "2026-11-20T06:51:46.045951+00:00"
   ]
 }
