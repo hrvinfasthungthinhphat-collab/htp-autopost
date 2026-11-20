@@ -110,26 +110,6 @@
         "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/913918886_29161146273547011_2853133532710967913_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ebDYg8xBiq4Q7kNvwFG9TpG&_nc_oc=AdrMd-MB8_rK62-pVJ4P0fXaXSEqMMBZa78eVwvMbQCkea_41SZRCK0_BWP5Wt0qO2COeFdweN8uOmrToKxG38zD&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=eLFycVl-lgdf7Ssfq-rzPA&_nc_ss=70289&oh=00_AQTse3CG3eJZZcUtHj6ECgT-cb4QTr_-VNlEeJmGLJObbA&oe=6B05A51C"
       ],
       "created": "2026-11-20T06:43:15.960158+00:00"
-    },
-    "45": {
-      "source_id": "1460822996265950",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02bsF45ouamxAs3Mfq5FzUHTEoE2m57A6M1MSy5xDZpcFcQh4Cj9T7f7XDdt359DjPl",
-      "message": "Liệu cảm giác lái phấn khích và sự an tâm tuyệt đối có thể cùng tồn tại trong một mẫu SUV điện? \n\nNgồi sau vô-lăng VF 8 Thế hệ mới, bạn sẽ thấy câu trả lời rất rõ ràng. Xe mang đến những nhịp tăng tốc mượt mà, ôm trọn mọi khúc cua nhờ công suất 170 kW và mô-men xoắn cực đại 330 Nm. Chưa kể, 3 chế độ lái Eco, Normal và Sport linh hoạt chuyển đổi giúp bạn dễ dàng làm chủ tay lái trên mọi địa hình, từ phố thị đông đúc đến những cung đường trường thênh thang. \n\nHệ thống giảm chấn FSD trên cả trục trước và sau hỗ trợ kiểm soát dao động thân xe, mang lại cảm giác lái đầm chắc và sự êm ái cho người đồng hành.\nTrải nghiệm thực tế chính là cách tốt nhất để cảm nhận trọn vẹn sức mạnh và sự tinh tế của dòng xe này.\n\n👉 Nhắn trực tiếp cho VinFast Hưng Thịnh Phát để đặt lịch cầm lái chiếc SUV đẳng cấp này ngay hôm nay.\n\n(*) Hình ảnh mang tính minh họa, được tạo bởi AI.\n#VinFast #VF8 #VF8TheHeMoi #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104470374539288"
-        ],
-        "1043219388877425": [
-          "122144040572809607"
-        ],
-        "1050617144799590": [
-          "122137761338984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/916222784_1180023051380366_7524351175451198676_n.png?stp=dst-jpg_tt6&cstp=mx1160x1440&ctp=s1160x1440&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=4BaA6TiGwmgQ7kNvwERRaaQ&_nc_oc=AdrZuDa_0yyO1tqUAsMMxK3B_FL8wzeX9ueh3xpXXnFttEu6bLd4rYzu0adqyFv-rYE&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=BNP76ApYcq-xLVRemunm2g&_nc_ss=70289&oh=00_AQTMf_3Kgk2LixN9xfEfnPBYH4zCYLpGv_3V8Y-gjyIlYA&oe=6B05F67C"
-      ],
-      "created": "2026-11-20T09:35:49.045012+00:00"
     }
   },
   "zalo_done": [
@@ -169,7 +149,8 @@
     "row35",
     "row36",
     "row37",
-    "row38"
+    "row38",
+    "row39"
   ],
   "seen": [
     "1458042346544015",
@@ -202,7 +183,7 @@
     "1460799349601648",
     "1460822996265950"
   ],
-  "inbox_since": 38,
+  "inbox_since": 39,
   "last_fetch": "2026-11-20T09:35:49.045012+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -238,12 +219,13 @@
     "count": 2
   },
   "posts_by_day": {
-    "2026-11-20": 4,
+    "2026-11-20": 5,
     "2026-11-21": 1
   },
   "post_times": [
     "2026-11-21T07:00:00+00:00",
     "2026-11-20T06:51:46.045951+00:00",
-    "2026-11-20T09:39:41.721801+00:00"
+    "2026-11-20T09:39:41.721801+00:00",
+    "2026-11-20T11:00:00+00:00"
   ]
 }
