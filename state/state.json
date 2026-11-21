@@ -168,26 +168,6 @@
         "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/922545384_1725912205806189_1348348005044267939_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=8DafTVsLPEwQ7kNvwEMcPUa&_nc_oc=AdoMNgPaa0neh6SBcjtNRfeD-Inl1xnokYF0BmGcK4hZlT--G04wnxdJDEC5S-XgLYI&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=gRcQK0lmEsnlysOQq-UvYg&_nc_ss=70289&oh=00_AQSyso9_iIDGoHMny77y5i30jLyrMIGOlmziIGN9XXXXDQ&oe=6B072E75"
       ],
       "created": "2026-11-21T09:35:48.307926+00:00"
-    },
-    "53": {
-      "source_id": "1461928146155435",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0226znTLFcDtV4Mzc1BMs68W98McGrpYQLDsnXyed772gyzPfRAzUoU4CZnnFwpaw9l",
-      "message": "VINFAST LIMO GREEN ƯU ĐÃI 9% & TẶNG 2 NĂM BẢO HIỂM VẬT CHẤT\n\nChuyển đổi xanh, thêm thuận lợi cho kế hoạch kinh doanh với ưu đãi 9%* và 2 năm bảo hiểm vật chất* dành riêng VinFast Limo Green.\n\nƯu đãi 9% áp dụng đến hết ngày 19.12.2026. Chương trình tặng 2 năm bảo hiểm vật chất, tương đương 15 triệu đồng, áp dụng đến hết ngày 31.12.2026.\n\n*Áp dụng theo điều kiện và điều khoản.\n*Hình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #LimoGreen #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104498490539288"
-        ],
-        "1043219388877425": [
-          "122144210480809607"
-        ],
-        "1050617144799590": [
-          "122137860908984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent.fsac1-1.fna.fbcdn.net/v/t39.99422-6/920414239_1857477282343556_1583356149979961746_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=IK_gtvYFtfMQ7kNvwE0tAGA&_nc_oc=AdoHk_S_ycDvbQHtpmW330390xrr0EOa85vX0TSft7ZIQPwSL9DLuNmsFutRo0T9-xhhvlvrdjgSMkG9uZ5aEdWR&_nc_zt=14&_nc_ht=scontent.fsac1-1.fna&_nc_gid=rT2-XZbYP5QdRJxIrx0PIA&_nc_ss=70289&oh=00_AQRmHL07BA-aLYrEw0ztVR5v77nsPjpq1kDLm6brtfji0A&oe=6B074C47"
-      ],
-      "created": "2026-11-21T12:35:44.714682+00:00"
     }
   },
   "zalo_done": [
@@ -232,7 +212,8 @@
     "row40",
     "row41",
     "row42",
-    "row43"
+    "row43",
+    "row44"
   ],
   "seen": [
     "1458042346544015",
@@ -279,7 +260,7 @@
     "1462043252810591",
     "1461928146155435"
   ],
-  "inbox_since": 43,
+  "inbox_since": 44,
   "last_fetch": "2026-11-21T12:35:44.714682+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -316,7 +297,7 @@
   },
   "posts_by_day": {
     "2026-11-20": 5,
-    "2026-11-21": 3
+    "2026-11-21": 4
   },
   "post_times": [
     "2026-11-21T07:00:00+00:00",
@@ -324,6 +305,7 @@
     "2026-11-20T09:39:41.721801+00:00",
     "2026-11-20T11:00:00+00:00",
     "2026-11-21T01:00:00+00:00",
-    "2026-11-21T03:43:25.563041+00:00"
+    "2026-11-21T03:43:25.563041+00:00",
+    "2026-11-21T12:43:55.176354+00:00"
   ]
 }
