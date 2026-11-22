@@ -171,26 +171,6 @@
         "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/913556703_29474281215565821_473713243928606999_n.png?stp=dst-jpg_tt6&cstp=mx640x800&ctp=s640x800&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=LTywdn6PD0cQ7kNvwEMHIOx&_nc_oc=AdptKDf6wzo4nnJTF-SwjFk52mVPxvq0Z26WIf-kr6uy9W_e7tUu6hyOj1-LEi1ZujcPR2X6ssHgV_y1Fz-Os_zD&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=n8iB9yzIER73JPfNAqsMvA&_nc_ss=70289&oh=00_AQSRO_0UvYL21jFC-A7GCX9fkMg0U-xrglb2sMlR11SqXw&oe=6B0897EE"
       ],
       "created": "2026-11-22T09:35:45.378375+00:00"
-    },
-    "57": {
-      "source_id": "1463016409379942",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid038GSZmut12Fy2Bc1uyRCXYFBX5dh5hNejRwQ1zthK8fVsLkeRuBZRsvsv3xHjRdR7l",
-      "message": "THU XĂNG ĐỔI ĐIỆN – ƯU ĐÃI TỚI 9% GIÁ TRỊ XE. ⚡*\n\nNhiều người hay hỏi nhau lái xe trong phố hằng ngày sao cho nhàn, vừa dễ luồn lách qua mấy đoạn kẹt xe giờ cao điểm lại vừa không phải xót ruột nhìn kim xăng nhích từng vạch mỗi dịp cuối tháng. Câu trả lời gọn gàng nhất nằm ngay sau vô-lăng của mẫu gầm cao đô thị VinFast VF 5 – chiếc xe sinh ra để giải quyết trọn vẹn mọi bài toán di chuyển ngổn ngang của phố thị.\n\nVới chương trình Thu xăng đổi điện, khách hàng có cơ hội nhận ưu đãi tới 9% giá trị xe*, giúp việc chuyển đổi sang xe điện trở nên dễ dàng và hấp dẫn hơn bao giờ hết.\n\n👉 Trải nghiệm ngay không gian thông minh và năng động cùng dòng xe quốc dân VinFast VF 5 tại đại lý.\n\n(*) Chương trình áp dụng kèm điều kiện, điều khoản. Vui lòng liên hệ ĐLPP VinFast gần nhất để biết thêm chi tiết.\n\n#VinFast #VF5 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104521920539288"
-        ],
-        "1043219388877425": [
-          "122144365148809607"
-        ],
-        "1050617144799590": [
-          "122137949144984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-yyz1-1.xx.fbcdn.net/v/t39.99422-6/926501289_1483648463704641_5667175701941471442_n.png?stp=dst-jpg_tt6&cstp=mx1638x2048&ctp=s1638x2048&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=wTWu7IOgv1IQ7kNvwHHfUU6&_nc_oc=AdoSfcZ4ZsooKlEtYB_I3Vm3JvLrjkSK1AzFO0RqBzDXPyNZ-K-7Qp856YP-vvGd2DQ&_nc_zt=14&_nc_ht=scontent-yyz1-1.xx&_nc_gid=e2tRlsjbcUpYhwY0jLvzZw&_nc_ss=70289&oh=00_AQRR9Xkq5yHrpzsGB7ROlxarfN6zfDHHkJKQZ_ZlgaSLdQ&oe=6B08C73E"
-      ],
-      "created": "2026-11-22T12:35:49.804818+00:00"
     }
   },
   "zalo_done": [
@@ -238,7 +218,8 @@
     "row43",
     "row44",
     "row45",
-    "row46"
+    "row46",
+    "row47"
   ],
   "seen": [
     "1458042346544015",
@@ -291,7 +272,7 @@
     "1462926182722298",
     "1463016409379942"
   ],
-  "inbox_since": 46,
+  "inbox_since": 47,
   "last_fetch": "2026-11-22T12:35:49.804818+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -329,7 +310,8 @@
   "posts_by_day": {
     "2026-11-20": 5,
     "2026-11-21": 4,
-    "2026-11-22": 2
+    "2026-11-22": 2,
+    "2026-11-23": 1
   },
   "post_times": [
     "2026-11-21T07:00:00+00:00",
@@ -338,6 +320,7 @@
     "2026-11-21T03:43:25.563041+00:00",
     "2026-11-21T12:43:55.176354+00:00",
     "2026-11-22T03:41:42.336842+00:00",
-    "2026-11-22T09:47:07.297140+00:00"
+    "2026-11-22T09:47:07.297140+00:00",
+    "2026-11-23T01:00:00+00:00"
   ]
 }
