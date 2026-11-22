@@ -171,26 +171,6 @@
         "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/913556703_29474281215565821_473713243928606999_n.png?stp=dst-jpg_tt6&cstp=mx640x800&ctp=s640x800&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=LTywdn6PD0cQ7kNvwEMHIOx&_nc_oc=AdptKDf6wzo4nnJTF-SwjFk52mVPxvq0Z26WIf-kr6uy9W_e7tUu6hyOj1-LEi1ZujcPR2X6ssHgV_y1Fz-Os_zD&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=n8iB9yzIER73JPfNAqsMvA&_nc_ss=70289&oh=00_AQSRO_0UvYL21jFC-A7GCX9fkMg0U-xrglb2sMlR11SqXw&oe=6B0897EE"
       ],
       "created": "2026-11-22T09:35:45.378375+00:00"
-    },
-    "56": {
-      "source_id": "1462926182722298",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02D7SVCbiH9adiekWCMG2c5zm2m3kE1MKPvLFSPdLMEED2aQC4FcfbxWmAzrHaqERyl",
-      "message": "Chỉ vỏn vẹn 35 phút cắm sạc từ 10% lên 70% – khoảng thời gian vừa đủ để thưởng thức xong một ly cà phê buổi sáng, VinFast VF 9 đã sẵn sàng năng lượng cho những cung đường dài. Sự nhanh chóng này mang lại cho bạn sự chủ động tuyệt đối, loại bỏ hoàn toàn cảm giác chờ đợi mệt mỏi trong mỗi chuyến đi.\n\nBước lên chiếc SUV điện đầu bảng của VinFast, bạn sẽ cảm nhận ngay một không gian di động đẳng cấp, nơi mọi chi tiết đều được chăm chút để tôn lên vị thế của chủ nhân:\n\n🔋 Chinh phục mọi hành trình xa xôi liền mạch với quãng đường di chuyển tới 602 km/lần sạc (WLTP)\n⚡ Nạp đầy năng lượng siêu tốc, tiết kiệm tối đa thời gian chờ đợi\n✨ Bảo hành lên tới 10 năm hoặc 200.000 km  \nTrải nghiệm ngay đỉnh cao công nghệ và không gian hạng sang cùng VinFast VF 9 tại đại lý của chúng tôi.\n\n(*) Hình ảnh chỉ mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF9 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104518008539288"
-        ],
-        "1043219388877425": [
-          "122144342336809607"
-        ],
-        "1050617144799590": [
-          "122137934612984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-mia5-2.xx.fbcdn.net/v/t39.99422-6/926563628_1849206736504959_7492549761439515647_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=aE6SwkoB-w0Q7kNvwEyIu5l&_nc_oc=AdqgxbmZ85M_G2lfIODpLCCjefrgF9QshoDt278wL5_sfCvwSH0APyaEblO7rlPD-ut99r39yjZqgLBOFJnMlq8K&_nc_zt=14&_nc_ht=scontent-mia5-2.xx&_nc_gid=n8iB9yzIER73JPfNAqsMvA&_nc_ss=70289&oh=00_AQQeP_YVg0LyBuTn4A97YyThSjHDPPTx-mSwO_cZgAhA1A&oe=6B0878BD"
-      ],
-      "created": "2026-11-22T09:35:45.378375+00:00"
     }
   },
   "zalo_done": [
@@ -237,7 +217,8 @@
     "row42",
     "row43",
     "row44",
-    "row45"
+    "row45",
+    "row46"
   ],
   "seen": [
     "1458042346544015",
@@ -289,7 +270,7 @@
     "1462858836062366",
     "1462926182722298"
   ],
-  "inbox_since": 45,
+  "inbox_since": 46,
   "last_fetch": "2026-11-22T09:35:45.378375+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -327,16 +308,15 @@
   "posts_by_day": {
     "2026-11-20": 5,
     "2026-11-21": 4,
-    "2026-11-22": 1
+    "2026-11-22": 2
   },
   "post_times": [
     "2026-11-21T07:00:00+00:00",
-    "2026-11-20T06:51:46.045951+00:00",
-    "2026-11-20T09:39:41.721801+00:00",
     "2026-11-20T11:00:00+00:00",
     "2026-11-21T01:00:00+00:00",
     "2026-11-21T03:43:25.563041+00:00",
     "2026-11-21T12:43:55.176354+00:00",
-    "2026-11-22T03:41:42.336842+00:00"
+    "2026-11-22T03:41:42.336842+00:00",
+    "2026-11-22T09:47:07.297140+00:00"
   ]
 }
