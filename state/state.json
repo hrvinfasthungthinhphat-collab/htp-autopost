@@ -111,26 +111,6 @@
         "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/913556703_29474281215565821_473713243928606999_n.png?stp=dst-jpg_tt6&cstp=mx640x800&ctp=s640x800&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=LTywdn6PD0cQ7kNvwEMHIOx&_nc_oc=AdptKDf6wzo4nnJTF-SwjFk52mVPxvq0Z26WIf-kr6uy9W_e7tUu6hyOj1-LEi1ZujcPR2X6ssHgV_y1Fz-Os_zD&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=n8iB9yzIER73JPfNAqsMvA&_nc_ss=70289&oh=00_AQSRO_0UvYL21jFC-A7GCX9fkMg0U-xrglb2sMlR11SqXw&oe=6B0897EE"
       ],
       "created": "2026-11-22T09:35:45.378375+00:00"
-    },
-    "61": {
-      "source_id": "1463958442619072",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02vGtA8McW5GHKPTkrMJaSXQQVeiR3qMR3f93DtfEGqPg69GLBjg9H2f63zP12GW3Yl",
-      "message": "Chỉ cần tính nhẹ khoản tiền nhiên liệu và chi phí bảo dưỡng bớt đi mỗi tháng sau khi đổi sang xe điện, bạn sẽ thấy quyết định này \"nhẹ ví\" và thông minh đến thế nào.\n\nKhông chỉ giải quyết trọn vẹn bài toán kinh tế cho gia đình nhỏ với khoản tiết kiệm trực tiếp tới 63 triệu đồng*, mẫu gầm cao đô thị nhà VinFast còn mang lại trải nghiệm cầm lái hoàn toàn khác biệt: không tiếng ồn, không mùi khói và cực kỳ bứt tốc. Từ lịch trình đi làm hằng ngày, những bận rộn đưa đón con đến trường, cho đến các cung đường dã ngoại thảnh thơi cuối tuần, chiếc xe đều đáp ứng gọn gàng trong không gian khoáng đạt và thiết kế vô cùng thời thượng. \n\nĐầu tư một lần cho giá trị bền vững và sự an tâm trên mọi dặm đường chưa bao giờ dễ dàng đến thế.\n\n(*) Chương trình áp dụng kèm điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n\nMời anh chị ghé showroom của chúng mình để trực tiếp cầm lái và cảm nhận trọn vẹn sự khác biệt nhé!\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104542248539288"
-        ],
-        "1043219388877425": [
-          "122144471876809607"
-        ],
-        "1050617144799590": [
-          "122138029712984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-hou1-1.xx.fbcdn.net/v/t39.99422-6/921473830_1121644044110765_6923452697557651590_n.png?stp=dst-jpg_tt6&cstp=mx1638x2048&ctp=s1638x2048&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=GCTmQF0WSR0Q7kNvwHOYluL&_nc_oc=AdoBasLKKw256DNaxNHzMa7FwfFj5EGVg9LGSEH3YkbENE3pkIWNSZDK5tr5y-3JtowWEV8RVu78A24iWlfDJBWA&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=T1SnmD6AcusLv0g_co1K4Q&_nc_ss=70289&oh=00_AQTaSff4PyWe0eqttfBD5LKPleI1HnuPH5DEFE2R0ZnmUg&oe=6B09EBC0"
-      ],
-      "created": "2026-11-23T09:35:46.935808+00:00"
     }
   },
   "zalo_done": [
@@ -182,7 +162,8 @@
     "row47",
     "row48",
     "row49",
-    "row50"
+    "row50",
+    "row51"
   ],
   "seen": [
     "1458042346544015",
@@ -239,7 +220,7 @@
     "1463753679306215",
     "1463958442619072"
   ],
-  "inbox_since": 50,
+  "inbox_since": 51,
   "last_fetch": "2026-11-23T09:35:46.935808+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -278,16 +259,16 @@
     "2026-11-20": 5,
     "2026-11-21": 4,
     "2026-11-22": 2,
-    "2026-11-23": 4
+    "2026-11-23": 5
   },
   "post_times": [
-    "2026-11-21T07:00:00+00:00",
     "2026-11-21T12:43:55.176354+00:00",
     "2026-11-22T03:41:42.336842+00:00",
     "2026-11-22T09:47:07.297140+00:00",
     "2026-11-23T01:00:00+00:00",
     "2026-11-23T00:00:00+00:00",
     "2026-11-23T03:59:25.787681+00:00",
-    "2026-11-23T06:50:17.249318+00:00"
+    "2026-11-23T06:50:17.249318+00:00",
+    "2026-11-23T09:47:23.997373+00:00"
   ]
 }
