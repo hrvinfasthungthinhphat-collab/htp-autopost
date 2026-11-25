@@ -19,26 +19,6 @@
         "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/929801868_29191383603875184_7066520029091470010_n.png?stp=dst-jpg_tt6&cstp=mx1638x2048&ctp=s1638x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=t50J-n5lrHMQ7kNvwFleoBb&_nc_oc=AdqNPr9pZbVMdWPlU2EyzNRmrcQ4_YejAO9nzEye0YVMU5gChWk-Mhhd_wRaD-aSQi4&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=UheX2e3sT6ezDDFP7cnseQ&_nc_ss=70389&oh=00_AQR_0pyhe5Tvl4rTQafLzlFwiyfSgL69z_cC1TcfaNIYEA&oe=6B0C817B"
       ],
       "created": "2026-11-25T09:35:49.882115+00:00"
-    },
-    "65": {
-      "source_id": "1466099045738345",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid024zrZ11UiKobGMYmFeZS5HcaWKj1MqCW1jRyrCnmddKTkn8txRyuHY8VM3khyQgeTl",
-      "message": "Một chiếc xe đáng giá nhất là chiếc xe phản ánh chính xác bản sắc của người cầm lái.\n\nTrong suốt thời gian đồng hành cùng khách hàng, điều khiến tôi tâm đắc nhất là chứng kiến mỗi người tìm thấy \"chân ái\" phù hợp trọn vẹn với chất riêng của mình:\n\n- Nếu bạn tìm kiếm sự phá cách, linh hoạt luồn lách phố thị với nguồn năng lượng trẻ trung: Thiết kế vuông vức, đậm dấu ấn cá nhân của VF 3 sinh ra là dành cho bạn.\n- Nếu bạn say mê phong thái thời thượng, những đường cắt xẻ thể thao đầy cuốn hút và trải nghiệm lái đỉnh cao: VF 7 chính là tuyên ngôn hoàn hảo cho đẳng cấp tiên phong.\n\nDù lựa chọn của bạn là gì, cảm giác tự tin cầm lái một chiếc ô tô điện thông minh luôn mang lại niềm hứng khởi rất khác biệt trên mọi cung đường.\n\nNhắn tin ngay cho fanpage hoặc bước lên xe trải nghiệm thực tế để cảm nhận mẫu xe nào thực sự đồng điệu với phong cách của bạn!\n\n(*) Hình ảnh chỉ mang tính chất minh họa, được tạo bởi AI.\n\n#VinFast #VF3 #VF7 #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104591640539288"
-        ],
-        "1043219388877425": [
-          "122144766542809607"
-        ],
-        "1050617144799590": [
-          "122138233250984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/920194522_1445072007273142_9037559950652861696_n.png?stp=dst-jpg_tt6&cstp=mx1639x2048&ctp=s1639x2048&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=kqGk9SY0KOsQ7kNvwGydTxP&_nc_oc=Adrkttg7KTc836QAD6xipFfwir-uOOJ4E8vu2Jg_2MMgKeFzQ3dPYaUwengWvBS2UWY&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=UheX2e3sT6ezDDFP7cnseQ&_nc_ss=70389&oh=00_AQSGaBtkRrr3tDFmnJ8AVK4PtDsVpagMTEWKShBxHC8dtg&oe=6B0C6C43"
-      ],
-      "created": "2026-11-25T09:35:49.882115+00:00"
     }
   },
   "zalo_done": [
@@ -95,7 +75,8 @@
     "row52",
     "row53",
     "row54",
-    "row55"
+    "row55",
+    "row56"
   ],
   "seen": [
     "1458042346544015",
@@ -160,7 +141,7 @@
     "1466058102409106",
     "1466099045738345"
   ],
-  "inbox_since": 55,
+  "inbox_since": 56,
   "last_fetch": "2026-11-25T09:35:49.882115+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -201,12 +182,12 @@
     "2026-11-22": 2,
     "2026-11-23": 5,
     "2026-11-24": 1,
-    "2026-11-25": 1
+    "2026-11-25": 2
   },
   "post_times": [
-    "2026-11-23T06:50:17.249318+00:00",
     "2026-11-23T09:47:23.997373+00:00",
     "2026-11-24T01:00:00+00:00",
-    "2026-11-25T06:43:54.082873+00:00"
+    "2026-11-25T06:43:54.082873+00:00",
+    "2026-11-25T09:41:16.194537+00:00"
   ]
 }
