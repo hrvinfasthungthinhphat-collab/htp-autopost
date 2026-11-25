@@ -1,26 +1,5 @@
 {
-  "pending": {
-    "68": {
-      "source_id": "1466304065717843",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02DXU7A8K6kLiQdCvff6nQ6v2drfQ3aSc5bQ1e8BRKr4eLHeuDz5WujvKSpPSy1wePl",
-      "message": "🎄 GIÁNG SINH XANH. MỞ HÀNH TRÌNH MỚI.\n\nMón quà ý nghĩa cho cả nhà có thể là khởi đầu của những chuyến đi cùng nhau.\nGiáng sinh này, cùng VinFast VF 8 lên đường cho kỳ nghỉ mong đợi và lưu thêm những kỷ niệm bên người thương. Để niềm vui mở quà nối dài thành niềm vui bất tận trên mỗi hành trình.\n\n🎁 Đặt lịch lái thử VF 8 ngay hôm nay, chọn món quà cho cả gia đình mùa lễ hội này!\n\n(*) Hình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF8 #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104598522539288"
-        ],
-        "1043219388877425": [
-          "122144806526809607"
-        ],
-        "1050617144799590": [
-          "122138264846984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-lga3-3.xx.fbcdn.net/v/t39.99422-6/916065791_1562057919278411_5264508301816019612_n.png?stp=dst-jpg_tt6&cstp=mx2048x1639&ctp=s2048x1639&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=GyMPnkGB1SYQ7kNvwHaUL7H&_nc_oc=Adppbue-fc3pLW5WKxTA1IoNCYeA3t5tT_okP63BHmBJtZ7USBqwTUCFr4--fD4rA26UQG3H7XVDuQMhf_aZbnLg&_nc_zt=14&_nc_ht=scontent-lga3-3.xx&_nc_gid=PCYx2IlZTibrofRoitQ5Rg&_nc_ss=70389&oh=00_AQTM5w9xx9cW_RXRHBJNoq5IqpoDar0mQJRHIlhtjoJN4w&oe=6B0CDD67"
-      ],
-      "created": "2026-11-25T15:35:50.370318+00:00"
-    }
-  },
+  "pending": {},
   "zalo_done": [
     "row2",
     "row3",
@@ -79,7 +58,8 @@
     "row56",
     "row57",
     "row58",
-    "row59"
+    "row59",
+    "row60"
   ],
   "seen": [
     "1458042346544015",
@@ -148,7 +128,7 @@
     "1466250872389829",
     "1466304065717843"
   ],
-  "inbox_since": 59,
+  "inbox_since": 60,
   "last_fetch": "2026-11-25T15:35:50.370318+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -190,7 +170,7 @@
     "2026-11-23": 5,
     "2026-11-24": 1,
     "2026-11-25": 3,
-    "2026-11-26": 2
+    "2026-11-26": 3
   },
   "post_times": [
     "2026-11-23T09:47:23.997373+00:00",
@@ -199,6 +179,7 @@
     "2026-11-25T09:41:16.194537+00:00",
     "2026-11-25T11:00:00+00:00",
     "2026-11-26T01:00:00+00:00",
-    "2026-11-26T03:00:00+00:00"
+    "2026-11-26T03:00:00+00:00",
+    "2026-11-26T05:00:00+00:00"
   ]
 }
