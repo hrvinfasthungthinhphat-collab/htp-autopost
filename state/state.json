@@ -1,26 +1,5 @@
 {
-  "pending": {
-    "64": {
-      "source_id": "1466058102409106",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0TrLda1bXNnNXFJ344D517XPZwqZaSqWfTeqUjxDBSxq25bz6rJ7sdw4Grkxn1EMDl",
-      "message": "Đầu tư vào một phương tiện di chuyển thông minh chính là cách tốt nhất để cắt giảm những khoản chi phí vô hình trong sinh hoạt hằng ngày. \n\nChọn đồng hành cùng VinFast VF 7, bạn không chỉ sở hữu một mẫu xe mang lại cảm giác lái đầy phấn khích với mức chi phí sử dụng cực kỳ kinh tế, mà còn đang tự tay tạo ra giá trị bền vững cho môi trường sống quanh mình. 🌱\n\nCùng VF 7, mỗi chuyến đi làm, đưa đón gia đình hay đổi gió cuối tuần đều bắt đầu bằng lựa chọn lái điện. Giữ phong cách riêng, tận hưởng cảm giác cầm lái và mang tinh thần sống xanh vào những hành trình quen thuộc.\n\n📍 Ghé Vincom cuối tuần này, lái thử VF 7 và tìm hiểu ưu đãi Vì Tương Lai Xanh.\n\n(*) Hình ảnh chỉ mang tính chất minh họa, được tạo bởi AI.\n\nNhắn tin ngay cho chúng mình để sắp xếp lịch hẹn trải nghiệm thực tế và cảm nhận sự khác biệt trên từng cung đường nhé! 🚗✨\n\n#VinFast #VF7 #ViTuongLaiXanh #HenGapTaiVincom #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104591544539288"
-        ],
-        "1043219388877425": [
-          "122144766200809607"
-        ],
-        "1050617144799590": [
-          "122138232536984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/929801868_29191383603875184_7066520029091470010_n.png?stp=dst-jpg_tt6&cstp=mx1638x2048&ctp=s1638x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=t50J-n5lrHMQ7kNvwFleoBb&_nc_oc=AdqNPr9pZbVMdWPlU2EyzNRmrcQ4_YejAO9nzEye0YVMU5gChWk-Mhhd_wRaD-aSQi4&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=UheX2e3sT6ezDDFP7cnseQ&_nc_ss=70389&oh=00_AQR_0pyhe5Tvl4rTQafLzlFwiyfSgL69z_cC1TcfaNIYEA&oe=6B0C817B"
-      ],
-      "created": "2026-11-25T09:35:49.882115+00:00"
-    }
-  },
+  "pending": {},
   "zalo_done": [
     "row2",
     "row3",
@@ -76,7 +55,8 @@
     "row53",
     "row54",
     "row55",
-    "row56"
+    "row56",
+    "row57"
   ],
   "seen": [
     "1458042346544015",
@@ -141,7 +121,7 @@
     "1466058102409106",
     "1466099045738345"
   ],
-  "inbox_since": 56,
+  "inbox_since": 57,
   "last_fetch": "2026-11-25T09:35:49.882115+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -182,12 +162,13 @@
     "2026-11-22": 2,
     "2026-11-23": 5,
     "2026-11-24": 1,
-    "2026-11-25": 2
+    "2026-11-25": 3
   },
   "post_times": [
     "2026-11-23T09:47:23.997373+00:00",
     "2026-11-24T01:00:00+00:00",
     "2026-11-25T06:43:54.082873+00:00",
-    "2026-11-25T09:41:16.194537+00:00"
+    "2026-11-25T09:41:16.194537+00:00",
+    "2026-11-25T11:00:00+00:00"
   ]
 }
