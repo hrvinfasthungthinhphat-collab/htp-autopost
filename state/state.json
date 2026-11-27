@@ -79,26 +79,6 @@
         "https://scontent.fmem1-1.fna.fbcdn.net/v/t39.99422-6/931938100_2597366964101422_4251742637084478091_n.png?stp=dst-jpg_tt6&cstp=mx1152x1152&ctp=s1152x1152&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=hBknBhfzy0cQ7kNvwFT9rdQ&_nc_oc=AdofaLI-DxOerX0Ld5tEn1YGhOPDpqlpBAS2Pk1sydgbCKJaFX6h3UDMn8uk2mwH5uOYbMPCD9WbFA9-oWRwFu-o&_nc_zt=14&_nc_ht=scontent.fmem1-1.fna&_nc_gid=aP3cZWc_bZAxiFa_HasOQQ&_nc_ss=70389&oh=00_AQVzycrYw6b-Lf2XcWuy2Uif3tUtRtOssiwRIPVfXjiw-Q&oe=6B0EE0C2"
       ],
       "created": "2026-11-27T06:35:44.831477+00:00"
-    },
-    "80": {
-      "source_id": "1468231238858459",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0R4bmwZkbynjKTWvbZGLAkmfvrKADVoKzCNYctpBA63i2jsNotTMYELg2qKyd1UzJl",
-      "message": "CÒN 22 NGÀY — VF 7 GIÁ CHỈ TỪ 674 TRIỆU ĐỒNG ⏳*\n\nĐã chọn VF 7, đừng bỏ lỡ mức giá để chốt xe. Chỉ từ 674 triệu đồng* trong chương trình Vì Tương Lai Xanh, kế hoạch sở hữu chiếc SUV điện với thiết kế thể thao, nội thất hiện đại và cảm giác lái đầy hứng khởi đang gần hơn.\n\n📅 Ưu đãi kết thúc ngày 19/12/2026. Chọn màu xe yêu thích, tìm hiểu phiên bản phù hợp và nhận báo giá trước khi chương trình khép lại.\n\n(*) Hình ảnh mang tính chất minh hoạ, được tạo bởi AI.\n#VinFast #VF7 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104641506539288"
-        ],
-        "1043219388877425": [
-          "122145060002809607"
-        ],
-        "1050617144799590": [
-          "122138428430984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/927345230_2029543191071568_4511773293355608343_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=GL2yeLe8t_QQ7kNvwHnbQ5U&_nc_oc=Ado9NXWvEy8zU1DSJnDPNVN0ktKn6NIi0ZP8FmZKiz1hwW9cxYi9I4Va-gdvQo_th4UR_op6lHd0B_vpdLufs33w&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=C58gp1EaQ5cQkD6D5j1PFw&_nc_ss=70389&oh=00_AQVnEvJRrJIYAPUIl5CsEjAF4U-4ppVwklxG_9BeOIfDBA&oe=6B0F169B"
-      ],
-      "created": "2026-11-27T09:35:48.001676+00:00"
     }
   },
   "zalo_done": [
@@ -174,7 +154,8 @@
     "row71",
     "row72",
     "row73",
-    "row74"
+    "row74",
+    "row75"
   ],
   "seen": [
     "1458042346544015",
@@ -265,7 +246,7 @@
     "1468233315524918",
     "1468244372190479"
   ],
-  "inbox_since": 74,
+  "inbox_since": 75,
   "last_fetch": "2026-11-27T09:35:48.001676+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -308,12 +289,10 @@
     "2026-11-24": 1,
     "2026-11-25": 3,
     "2026-11-26": 5,
-    "2026-11-27": 7,
+    "2026-11-27": 8,
     "2026-11-28": 1
   },
   "post_times": [
-    "2026-11-25T06:43:54.082873+00:00",
-    "2026-11-25T09:41:16.194537+00:00",
     "2026-11-25T11:00:00+00:00",
     "2026-11-26T01:00:00+00:00",
     "2026-11-26T03:00:00+00:00",
@@ -327,7 +306,8 @@
     "2026-11-27T07:00:00+00:00",
     "2026-11-27T03:54:59.395894+00:00",
     "2026-11-27T03:54:59.395894+00:00",
-    "2026-11-28T01:00:00+00:00"
+    "2026-11-28T01:00:00+00:00",
+    "2026-11-27T09:46:50.803836+00:00"
   ],
   "scheduled": {
     "81": {
