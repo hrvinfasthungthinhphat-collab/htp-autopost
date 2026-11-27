@@ -25,12 +25,14 @@ def _check(r):
     return data
 
 
-def upload_unpublished_photo(page, path):
-    """Upload ảnh ẩn (chưa đăng) lên 1 page. Trả về (photo_id, url_xem_trước)."""
+def upload_unpublished_photo(page, path, temporary=False):
+    """Upload ảnh ẩn (chưa đăng) lên 1 page. Trả về (photo_id, url_xem_trước).
+    temporary=True: bắt buộc khi ảnh dùng cho bài HẸN GIỜ (theo tài liệu Meta)."""
+    data = {"published": "false", "access_token": page["token"]}
+    if temporary:
+        data["temporary"] = "true"
     with open(path, "rb") as f:
-        r = requests.post(_g(f"{page['id']}/photos"),
-                          data={"published": "false", "access_token": page["token"]},
-                          files={"source": f}, timeout=120)
+        r = requests.post(_g(f"{page['id']}/photos"), data=data, files={"source": f}, timeout=120)
     pid = _check(r)["id"]
     info = _check(requests.get(_g(pid), params={"fields": "images", "access_token": page["token"]}, timeout=60))
     imgs = sorted(info.get("images", []), key=lambda x: x.get("width", 0), reverse=True)
@@ -43,7 +45,15 @@ def publish(page, message, photo_ids, when=None):
     if when is not None:
         data["published"] = "false"
         data["scheduled_publish_time"] = str(int(when.timestamp()))
+        data["unpublished_content_type"] = "SCHEDULED"
     for i, pid in enumerate(photo_ids):
         data[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
     post_id = _check(requests.post(_g(f"{page['id']}/feed"), data=data, timeout=120))["id"]
     return post_id, f"https://www.facebook.com/{post_id}"
+
+
+def post_status(page, post_id):
+    """Trạng thái 1 bài: {'is_published': bool} – dùng để kiểm tra bài hẹn giờ đã lên chưa."""
+    r = requests.get(_g(post_id), params={"fields": "is_published,scheduled_publish_time",
+                                          "access_token": page["token"]}, timeout=60)
+    return _check(r)

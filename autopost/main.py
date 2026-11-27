@@ -165,20 +165,26 @@ def handle_zalo(st):
                     continue
                 msg = item["message"]
                 use_ids = item.get("photo_ids", {})
-                if act in ("anhgoc", "ảnhgốc", "anh goc", "ảnh gốc"):
-                    # phương án dự phòng: đăng ẢNH GỐC của VinFast (không thay logo)
-                    src = item.get("src_images", [])
-                    if not src:
-                        zalo.send_text(cid, f"Bài #{code} không có ảnh gốc để dùng.")
-                        continue
-                    files = imaging.download_original(src, config.WORK_DIR, f"g{code}")
-                    use_ids = {}
+                src = item.get("src_images", [])
+                is_goc = act in ("anhgoc", "ảnhgốc", "anh goc", "ảnh gốc")
+                age_h = (NOW - datetime.fromisoformat(item["created"])).total_seconds() / 3600
+                # Ảnh ẩn trên Facebook bị xóa sau ~24h, và bài HẸN GIỜ bắt buộc ảnh temporary=true
+                # -> hẹn giờ / ảnh gốc / bản nháp cũ: tải & xử lý lại ảnh ngay lúc đăng
+                fresh = is_goc or when is not None or age_h > 20 or not any(use_ids.values())
+                if fresh and src:
+                    if is_goc:
+                        files = imaging.download_original(src, config.WORK_DIR, f"g{code}")
+                    else:
+                        files, _ = imaging.process(src, config.WORK_DIR, f"r{code}")
+                    use_ids = dict(use_ids)
                     for page in config.FB_PAGES:
                         if page["id"] in item.get("done_pages", []):
                             continue
-                        use_ids[page["id"]] = [facebook.upload_unpublished_photo(page, f)[0] for f in files]
-                    item["photo_ids"] = {**item.get("photo_ids", {}), **use_ids}
-                    use_ids = item["photo_ids"]
+                        use_ids[page["id"]] = [facebook.upload_unpublished_photo(page, f, temporary=when is not None)[0]
+                                               for f in files]
+                elif is_goc:
+                    zalo.send_text(cid, f"Bài #{code} không có ảnh gốc để dùng.")
+                    continue
                 if act in ("sua", "sửa"):
                     if not extra:
                         zalo.send_text(cid, f"Cú pháp: SUA {code} <nội dung mới>")
@@ -190,8 +196,9 @@ def handle_zalo(st):
                         continue
                     try:
                         ids = use_ids.get(page["id"], [])
-                        _, link = facebook.publish(page, msg, ids, when=when)
+                        post_id, link = facebook.publish(page, msg, ids, when=when)
                         item.setdefault("done_pages", []).append(page["id"])
+                        item.setdefault("post_ids", {})[page["id"]] = post_id
                         lines.append(f"✅ {page['name']}: {link}")
                     except Exception as e:
                         left.append(page["name"])
@@ -204,7 +211,11 @@ def handle_zalo(st):
                     item["message"] = msg
                     lines.append(f"→ Nhắn lại OK {code} để thử đăng lại cho: {', '.join(left)}")
                 else:
-                    pending.pop(code)
+                    done_item = pending.pop(code)
+                    if when:   # ghi lại để kiểm tra sau giờ hẹn bài có thực sự lên không
+                        st.setdefault("scheduled", {})[code] = {
+                            "when": when.isoformat(), "post_ids": done_item.get("post_ids", {}),
+                            "message": msg, "src_images": src, "source_url": item.get("source_url", "")}
                 head = (f"🕒 Bài #{code} đã HẸN đăng lúc {_vn_str(when)} (Facebook tự đăng, xem ở mục Đã lên lịch của page):"
                         if when else f"Bài #{code}:")
                 if not when:
@@ -214,6 +225,73 @@ def handle_zalo(st):
                 zalo.broadcast(head + "\n" + "\n".join(lines))
         except Exception as e:
             zalo.send_text(cid, f"❌ Lỗi khi đăng #{code}: {e}")
+
+
+def check_scheduled(st):
+    """Sau giờ hẹn 20 phút: hỏi Facebook bài đã lên chưa. Không lên -> báo & đưa bài về chờ duyệt."""
+    sched = st.setdefault("scheduled", {})
+    pages = {p["id"]: p for p in config.FB_PAGES}
+    for code in list(sched):
+        it = sched[code]
+        when = datetime.fromisoformat(it["when"])
+        if NOW < when + timedelta(minutes=20):
+            continue
+        ok, bad = [], []
+        for pid, post_id in it.get("post_ids", {}).items():
+            page = pages.get(pid)
+            if not page:
+                continue
+            try:
+                ok_pub = facebook.post_status(page, post_id).get("is_published")
+            except Exception as e:
+                ok_pub = False
+                print(f"[hẹn giờ] #{code} {page['name']}: {e}")
+            (ok if ok_pub else bad).append(page["name"])
+        sched.pop(code)
+        if bad:
+            st.setdefault("pending", {})[code] = {
+                "message": it["message"], "src_images": it.get("src_images", []),
+                "source_url": it.get("source_url", ""), "photo_ids": {}, "created": NOW.isoformat(),
+                "done_pages": [p["id"] for p in config.FB_PAGES if p["name"] in ok]}
+            zalo.broadcast(f"⚠️ Bài #{code} hẹn lúc {_vn_str(when)} KHÔNG lên được trên: {', '.join(bad)}.\n"
+                           f"Bài đã được đưa lại vào danh sách chờ duyệt – anh nhắn OK {code} để đăng ngay "
+                           f"hoặc HEN/XEP {code} để hẹn lại.")
+        else:
+            zalo.broadcast(f"✅ Bài #{code} hẹn lúc {_vn_str(when)} đã lên đủ {len(ok)} page.")
+
+
+def restore_drafts(st, codes):
+    """Khôi phục bản nháp đã bị lấy ra (vd bài hẹn giờ lỗi) từ lịch sử file state.json trên GitHub."""
+    import subprocess
+    want = {c.strip().lstrip("#") for c in codes.split(",") if c.strip()}
+    found = {}
+    try:
+        revs = subprocess.run(["git", "rev-list", "-n", "400", "HEAD", "--", "state/state.json"],
+                              capture_output=True, text=True, check=True).stdout.split()
+    except Exception as e:
+        print("[khôi phục] không đọc được lịch sử:", e)
+        revs = []
+    for rev in revs:
+        if want <= set(found):
+            break
+        try:
+            old = json.loads(subprocess.run(["git", "show", f"{rev}:state/state.json"],
+                                            capture_output=True, text=True, check=True).stdout)
+        except Exception:
+            continue
+        for c in want - set(found):
+            if c in old.get("pending", {}):
+                found[c] = old["pending"][c]
+    for c, it in found.items():
+        st.setdefault("pending", {})[c] = {
+            "message": it.get("message", ""), "src_images": it.get("src_images", []),
+            "source_url": it.get("source_url", ""), "source_id": it.get("source_id", ""),
+            "photo_ids": {}, "created": NOW.isoformat()}
+        st.get("scheduled", {}).pop(c, None)
+    miss = sorted(want - set(found))
+    zalo.broadcast("♻️ Đã khôi phục bản nháp: " + (", ".join(f"#{c}" for c in sorted(found)) or "không có")
+                   + (f"\nKhông tìm thấy: {', '.join('#' + c for c in miss)}" if miss else "")
+                   + ("\nAnh nhắn OK / HEN / XEP <số> để đăng." if found else ""))
 
 
 def expire_pending(st):
@@ -394,7 +472,10 @@ def main():
     if old and old.get("day") and old["day"] not in st.setdefault("posts_by_day", {}):
         st["posts_by_day"][old["day"]] = old.get("count", 0)
     try:
+        if os.environ.get("REDO_CODES", "").strip():
+            restore_drafts(st, os.environ["REDO_CODES"])
         handle_zalo(st)
+        check_scheduled(st)
         expire_pending(st)
         if config.ZALO_ADMIN_CHAT_IDS and (due_for_fetch(st) or os.environ.get("FORCE_FETCH") == "1"):
             fetch_new(st)
