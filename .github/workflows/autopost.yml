@@ -61,6 +61,9 @@ jobs:
           FETCH_INTERVAL_MIN: ${{ vars.FETCH_INTERVAL_MIN }}
           MAX_DRAFTS_PER_DAY: ${{ vars.MAX_DRAFTS_PER_DAY }}
           MAX_POSTS_PER_DAY: ${{ vars.MAX_POSTS_PER_DAY }}
+          POST_SLOTS: ${{ vars.POST_SLOTS }}
+          MIN_GAP_MIN: ${{ vars.MIN_GAP_MIN }}
+          PHOTO_LIMIT: ${{ vars.PHOTO_LIMIT }}
           FILTER_MODE: ${{ vars.FILTER_MODE }}
           APIFY_BUDGET_USD: ${{ vars.APIFY_BUDGET_USD }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
