@@ -9,6 +9,10 @@ on:
         description: "Quét page VinFast ngay (bỏ qua giờ hẹn)"
         type: boolean
         default: false
+      redo_codes:
+        description: "Khôi phục bản nháp đã xử lý (vd: 73,74)"
+        type: string
+        default: ""
   repository_dispatch:
     types: [zalo]
 
@@ -25,6 +29,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Lay trang thai moi nhat
         run: git pull --ff-only origin ${{ github.ref_name }} || true
       - uses: actions/setup-python@v5
@@ -42,6 +48,7 @@ jobs:
           AI_ORDER: ${{ vars.AI_ORDER }}
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_ADMIN_CHAT_IDS: ${{ secrets.ZALO_ADMIN_CHAT_IDS }}
+          REDO_CODES: ${{ github.event.inputs.redo_codes }}
           FORCE_FETCH: ${{ github.event.inputs.force_fetch == 'true' && '1' || '0' }}
           ZALO_INBOX_URL: ${{ secrets.ZALO_INBOX_URL }}
           ZALO_INBOX_SECRET: ${{ secrets.ZALO_INBOX_SECRET }}
@@ -53,6 +60,7 @@ jobs:
           FETCH_LIMIT: ${{ vars.FETCH_LIMIT }}
           FETCH_INTERVAL_MIN: ${{ vars.FETCH_INTERVAL_MIN }}
           MAX_DRAFTS_PER_DAY: ${{ vars.MAX_DRAFTS_PER_DAY }}
+          MAX_POSTS_PER_DAY: ${{ vars.MAX_POSTS_PER_DAY }}
           FILTER_MODE: ${{ vars.FILTER_MODE }}
           APIFY_BUDGET_USD: ${{ vars.APIFY_BUDGET_USD }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
