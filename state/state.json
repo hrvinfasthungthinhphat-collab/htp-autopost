@@ -119,26 +119,6 @@
         "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932045065_1759641885666207_5187511533719362341_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=cSi_F4u3g6gQ7kNvwFLAFqd&_nc_oc=AdoOFj5fM9QYyN_HXqf7ZzhEVKFVE45s3jUCq4fKV3bgKOJBMIeVj7TUXXJ52yNaPKWZ5C5DRdlvXDru_E8cgSNS&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=C58gp1EaQ5cQkD6D5j1PFw&_nc_ss=70389&oh=00_AQVU3JFX2_403p8PuaJ78QZydvpChtB7Kr_2fRf0WXTzzg&oe=6B0F111E"
       ],
       "created": "2026-11-27T09:35:48.001676+00:00"
-    },
-    "82": {
-      "source_id": "1468244372190479",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0365m5mTs8zJobdxR6kHqEEiHDfJ1kvB3HEV5dQkqUWT4RCtqD4LfbUoiKVQRikqLGl",
-      "message": "SỞ HỮU VF 5 HÔM NAY, NHẬN ƯU ĐÃI LÊN TỚI 9%*\n\nĐi siêu thị sắm đồ cả tuần, liệu chiếc xe nhỏ xinh của bạn có đủ chỗ chứa hay lại phải lỉnh kỉnh xách tay lục cục? Chẳng cần phải đau đầu vì chuyện đó mỗi khi chiều về tan tầm nữa, bởi chiếc VF 5 thừa sức nuốt trọn mọi túi lớn túi bé vào khoang hành lý phía sau, trong khi khoảng để chân cho người ngồi sau vẫn cực kỳ thoải mái. \n\nKhông chỉ rộng rãi bất ngờ bên trong, ngoại hình gọn gàng của mẫu xe này còn là \"vũ khí\" lợi hại giúp bạn len lỏi mượt mà qua những bãi đỗ chật chội hay phố xá đông đúc giờ cao điểm mà chẳng hề mướt mồ hôi.\n\nTrải nghiệm ngay cảm giác lái thực tế và tự mình kiểm chứng không gian tối ưu này bằng một lịch hẹn nhỏ tại đại lý chúng tôi nhé.\n\n*Ưu đãi áp dụng theo điều kiện của chương trình.\n#VinFast #VF5 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104641620539288"
-        ],
-        "1043219388877425": [
-          "122145060470809607"
-        ],
-        "1050617144799590": [
-          "122138428802984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/935698858_2723998304681541_8911709082010417792_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1uyoav0jBnUQ7kNvwEi0GDe&_nc_oc=Ado3VQy28ZihSo_UviRKRhwnd9ehtQ-wL1uy4g-_Z23lrvvWGoSukjWPl7I9-1_9Z6VDUXXjQxupduhDleCDnzUP&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=C58gp1EaQ5cQkD6D5j1PFw&_nc_ss=70389&oh=00_AQWtlGLfqeiJxyyhmQmCLsNH1v4JhYyQJUWB32JPGil9TQ&oe=6B0F3CC2"
-      ],
-      "created": "2026-11-27T09:35:48.001676+00:00"
     }
   },
   "zalo_done": [
@@ -211,7 +191,8 @@
     "row68",
     "row69",
     "row70",
-    "row71"
+    "row71",
+    "row72"
   ],
   "seen": [
     "1458042346544015",
@@ -302,7 +283,7 @@
     "1468233315524918",
     "1468244372190479"
   ],
-  "inbox_since": 71,
+  "inbox_since": 72,
   "last_fetch": "2026-11-27T09:35:48.001676+00:00",
   "fails": {
     "1458834899798093": 2,
