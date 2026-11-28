@@ -207,26 +207,6 @@
         "https://scontent-iad3-1.xx.fbcdn.net/v/t39.99422-6/928602159_2228946441303315_5842396996610976802_n.png?stp=dst-jpg_tt6&cstp=mx932x932&ctp=s932x932&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=1uZfAlSRJOIQ7kNvwF6aIbl&_nc_oc=AdoZMzWMUTgy6-dGM6mMMu06zz-Rj2fRpCpGo-P5vP146m-R42sobeLTQ9DJ_qf4rgIWRfmd-bNceVaTavxtv5iq&_nc_zt=14&_nc_ht=scontent-iad3-1.xx&_nc_gid=9iDdZbsPzo6GX9lJttNbxQ&_nc_ss=70389&oh=00_AQWu5_FoiwTSZmWeE7DWeUQ2xDmg-Nsh1XUMv1VkkNEheA&oe=6B108128"
       ],
       "created": "2026-11-28T09:35:33.415639+00:00"
-    },
-    "93": {
-      "source_id": "1469319948749588",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0VCD1FTHEfP3tz2Q1K9LF2vnyPvuv6rcJncbFz2vUEXy7FAK6qXHJXNcbPkmRaDvul",
-      "message": "VF MPV 7 - ƯU ĐÃI CUỐI NĂM, AN TÂM ĐÓN XE MỚI\n\nSắm xe rộng rãi cho cả nhà, thêm nhẹ gánh chi phí với ưu đãi “Vì tương lai xanh” cùng quà tặng 2 năm bảo hiểm vật chất. Tiết kiệm ngay khi mua, thêm an tâm trên mỗi hành trình.\n\n⏳ Chương trình “Vì tương lai xanh” kết thúc ngày 19/12. Đặt mua VF MPV 7 ngay hôm nay để không bỏ lỡ!\n👉 Liên hệ Đại lý VinFast gần nhất để được tư vấn chi tiết ưu đãi.\n\n(*) Hình ảnh mang tính minh họa, được tạo bởi AI.\n#VinFast #VFMPV7 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104665188539288"
-        ],
-        "1043219388877425": [
-          "122145204848809607"
-        ],
-        "1050617144799590": [
-          "122138546708984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-iad3-2.xx.fbcdn.net/v/t39.99422-6/930082964_3088633841497513_1190483549486285729_n.png?stp=dst-jpg_tt6&cstp=mx1200x1500&ctp=s1200x1500&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=MnMdFyc6KcEQ7kNvwHT7cLY&_nc_oc=AdpR5CZJpCKLhBSngykPbwvz07kZP1DFn0S0WC4uNzGgvUN7DWsFWVZsep272sneMpavxQBoLD7lPAUa6HKAET62&_nc_zt=14&_nc_ht=scontent-iad3-2.xx&_nc_gid=9iDdZbsPzo6GX9lJttNbxQ&_nc_ss=70389&oh=00_AQX6mG9GJGE-sbGEaJaB3OLQs9kBCL0v48dhP5HX0V1jJQ&oe=6B10777D"
-      ],
-      "created": "2026-11-28T09:35:33.415639+00:00"
     }
   },
   "zalo_done": [
@@ -308,7 +288,8 @@
     "row77",
     "row78",
     "row79",
-    "row80"
+    "row80",
+    "row81"
   ],
   "seen": [
     "1458042346544015",
@@ -412,7 +393,7 @@
     "1469307552084161",
     "1469319948749588"
   ],
-  "inbox_since": 80,
+  "inbox_since": 81,
   "last_fetch": "2026-11-28T09:35:33.415639+00:00",
   "fails": {
     "1458834899798093": 2,
