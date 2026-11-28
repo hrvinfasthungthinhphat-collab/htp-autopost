@@ -386,19 +386,5 @@
     "2026-11-28T06:00:00+00:00",
     "2026-11-28T07:30:00+00:00"
   ],
-  "scheduled": {
-    "88": {
-      "when": "2026-11-28T07:30:00+00:00",
-      "post_ids": {
-        "1095519086975480": "1095519086975480_122104660064539288",
-        "1043219388877425": "1043219388877425_122145168734809607",
-        "1050617144799590": "1050617144799590_122138509400984098"
-      },
-      "message": "Đằng sau mỗi chuyến xe lăn bánh mưu sinh luôn là sự trông ngóng bình an từ gia đình nhỏ, nơi ai cũng mong người thân của mình đi đường an toàn và công việc bớt phần vất vả.\n\nĐồng hành cùng kinh tế gia đình, VinFast EC Van mang đến sự an tâm tuyệt đối nhờ sự bền bỉ, chở che nắng mưa và hiệu quả kinh tế rõ rệt:\n\n📦 Thể tích chứa đồ lên tới 2.600 lít, rộng rãi chứa trọn vẹn mọi kiện hàng cồng kềnh mà không lo chật chội.\n🚙 Vóc dáng thon gọn, luồn lách êm ru qua từng ngõ phố đông đúc để giao nhận nhanh chóng.\n⚡ Khoản chi phí nuôi xe mỗi ngày cực kỳ tiết kiệm, giúp gia tăng nguồn tích lũy để chăm lo trọn vẹn hơn cho tổ ấm.\n\nGhé Hưng Thịnh Phát để tận tay cầm lái và trải nghiệm sự tiện nghi của người bạn đồng hành này ngay hôm nay!\n\n(*) Hình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #ECVan #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [
-        "https://scontent.xx.fbcdn.net/v/t39.99422-6/927871255_1864120214772868_5560590645080630252_n.png?stp=dst-jpg_tt6&cstp=mx1440x1024&ctp=s1440x1024&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=JT-BPsn0xZcQ7kNvwF3Sptj&_nc_oc=AdphZ7XhpGBwWRG_xwBZMZy_PumZDsFAARgHfqrZbNQ_SLCRZ2j-XQVNVWXOIZ9n-1k&_nc_zt=14&_nc_ht=scontent.flas1-1.fna&_nc_gid=2tNeuI1LkZKoikA0ky6fdg&_nc_ss=70389&oh=00_AQVfQone48Fji6u9la_bkl15THmatkLKmyd1wMH0Q3xaNg&oe=6B101D11"
-      ],
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02FpGaPWdT1AqFXvY7EYL2Xs7HTqLFocpWgiimk92sk35wvwXz9WdG4S9m87CspgGpl"
-    }
-  }
+  "scheduled": {}
 }
