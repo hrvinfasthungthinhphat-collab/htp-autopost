@@ -449,19 +449,5 @@
     "2026-11-29T03:00:00+00:00",
     "2026-11-29T04:00:00+00:00"
   ],
-  "scheduled": {
-    "96": {
-      "when": "2026-11-29T04:00:00+00:00",
-      "post_ids": {
-        "1095519086975480": "1095519086975480_122104672808539288",
-        "1043219388877425": "1043219388877425_122145245750809607",
-        "1050617144799590": "1050617144799590_122138569928984098"
-      },
-      "message": "Chỉ vỏn vẹn 21 ngày nữa để anh chị nắm trọn cơ hội sở hữu mẫu SUV điện thông minh với những đặc quyền vô cùng giá trị.\n\n⚡ Sở hữu VF 8 Thế hệ mới với giá chỉ từ 854,05 triệu đồng sau ưu đãi Vì tương lai xanh. Thêm tiện nghi cho những chuyến đi hằng ngày, thêm hứng khởi cho cả gia đình trong những hành trình cuối năm.\n\n⏳ Ưu đãi kết thúc ngày 19/12/2026. Đừng bỏ lỡ thời điểm lên đời chiếc SUV dành cho gia đình bạn!\nTrải nghiệm ngay sức mạnh và sự êm ái của dòng xe này bằng cách đăng ký cầm vô lăng thực tế ngay hôm nay.\n\n(*) Chương trình áp dụng theo điều kiện, điều khoản. \nHình ảnh mang tính minh họa, được tạo bởi AI.\n#VinFast #VF8TheHeMoi #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [
-        "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/923232792_2347446296056165_2773204154763501022_n.png?stp=dst-jpg_tt6&cstp=mx1600x2000&ctp=s1600x2000&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=xPeSqSAup0MQ7kNvwFn7fA8&_nc_oc=AdrmbIfYnRBfYt2jPWJz4uZYPD8XVbR1p5Roujo88YsLIYv-rsY1CrWrYgAhKL_AbVi6LPxu6ZgBQoSyBRG1915Q&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=W2K2R4kH1zmGxMCTFiZ1TQ&_nc_ss=70389&oh=00_AQUpcszmWJ8kx4DQ5-VOvKG4euxchU9i1XI6ghLshIH1vA&oe=6B10CB6F"
-      ],
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0KVmyEx31Q6WBkH8vcyUDdXGTnK93dvhJsNPzdanVAtrTbog4SpvBkyGaPNdJGSN9l"
-    }
-  }
+  "scheduled": {}
 }
