@@ -159,26 +159,6 @@
         "https://scontent-iad3-2.xx.fbcdn.net/v/t39.99422-6/935784198_2666683403771315_2218092262503094181_n.png?stp=dst-jpg_tt6&cstp=mx1120x1400&ctp=s640x640&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ngalwguYdjsQ7kNvwGww3au&_nc_oc=AdpTmkbazGOfzHcF01-lInWHTwbLo18e7fhy3QVZ9qzCL2PciIVPnHIOVONJn8PtzW06MgkMlI4KyH2u1VqYxorR&_nc_zt=14&_nc_ht=scontent-iad3-2.xx&_nc_gid=GlT-30CGYwJgOI5RtKonSg&_nc_ss=70389&oh=00_AQVOVIKPx_SdWgxoFeBVVRgSRBagoDnFjPn_6QTP6ApmUQ&oe=6B1177C4"
       ],
       "created": "2026-11-29T03:35:48.047041+00:00"
-    },
-    "100": {
-      "source_id": "1470125032002413",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02F6YvA6KYNJrqNPoMHeeuMW6FLV43FGrMu7XaCr8pz4ufAecjDPcXHqWMaftPPnPNl",
-      "message": "LÊN ĐỜI VF 9 — ƯU ĐÃI LÊN ĐẾN 76 TRIỆU ĐỒNG ✨*\n\nThêm không gian cho cả gia đình, thêm sự thoải mái trên những chuyến đi. Kế hoạch nâng cấp lên VF 9 đáng cân nhắc hơn với ưu đãi lên đến 76 triệu đồng* trong chương trình Vì Tương Lai Xanh.\n\nCòn 20 ngày trước khi ưu đãi kết thúc vào 19/12/2026. Đây là lúc trực tiếp khám phá xe, lựa chọn phiên bản và tính toán phương án tài chính phù hợp.\n📍 Cuối tuần này, gặp VF 9 tại Vincom! Trải nghiệm không gian nội thất, đăng ký lái thử và nhận tư vấn ưu đãi áp dụng.\n📩 Nhắn tin để nhận địa điểm và lịch trải nghiệm.\n\n(*) Ưu đãi áp dụng kèm điều kiện, điều khoản chương trình.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF9 #ViTuongLaiXanh #HenGapTaiVincom #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104686470539288"
-        ],
-        "1043219388877425": [
-          "122145309200809607"
-        ],
-        "1050617144799590": [
-          "122138609138984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-mia3-2.xx.fbcdn.net/v/t39.99422-6/927854808_2233364090946980_3398686706253634972_n.png?stp=dst-jpg_tt6&cstp=mx1200x1500&ctp=s1200x1500&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=TRQJqlT8Gf8Q7kNvwHfUC-M&_nc_oc=AdphqZk0hhB_BBWc_9GiUtMhpd2pmnLfFq81mrLQpMDv_jem6jolAUCv1T9k0oLU-WQ&_nc_zt=14&_nc_ht=scontent-mia3-2.xx&_nc_gid=qGNS4zhuvPpqNSv6QvnljQ&_nc_ss=70389&oh=00_AQVsj3D8FebXXqWXxVTN00I_Lk_uGC5EfUqJg8fjvLpLPA&oe=6B1171A2"
-      ],
-      "created": "2026-11-29T03:35:48.047041+00:00"
     }
   },
   "zalo_done": [
@@ -268,7 +248,8 @@
     "row85",
     "row86",
     "row87",
-    "row88"
+    "row88",
+    "row89"
   ],
   "seen": [
     "1458042346544015",
@@ -381,7 +362,7 @@
     "1470125032002413",
     "1469158188765764"
   ],
-  "inbox_since": 88,
+  "inbox_since": 89,
   "last_fetch": "2026-11-29T06:35:44.359585+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -426,11 +407,9 @@
     "2026-11-26": 5,
     "2026-11-27": 8,
     "2026-11-28": 6,
-    "2026-11-29": 5
+    "2026-11-29": 6
   },
   "post_times": [
-    "2026-11-27T07:00:00+00:00",
-    "2026-11-27T07:00:00+00:00",
     "2026-11-28T01:00:00+00:00",
     "2026-11-27T09:46:50.803836+00:00",
     "2026-11-28T02:00:00+00:00",
@@ -442,7 +421,22 @@
     "2026-11-29T02:00:00+00:00",
     "2026-11-29T03:00:00+00:00",
     "2026-11-29T04:00:00+00:00",
-    "2026-11-29T06:40:43.622273+00:00"
+    "2026-11-29T06:40:43.622273+00:00",
+    "2026-11-29T09:00:00+00:00"
   ],
-  "scheduled": {}
+  "scheduled": {
+    "100": {
+      "when": "2026-11-29T09:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1095519086975480_122104689296539288",
+        "1043219388877425": "1043219388877425_122145327410809607",
+        "1050617144799590": "1050617144799590_122138625692984098"
+      },
+      "message": "LÊN ĐỜI VF 9 — ƯU ĐÃI LÊN ĐẾN 76 TRIỆU ĐỒNG ✨*\n\nThêm không gian cho cả gia đình, thêm sự thoải mái trên những chuyến đi. Kế hoạch nâng cấp lên VF 9 đáng cân nhắc hơn với ưu đãi lên đến 76 triệu đồng* trong chương trình Vì Tương Lai Xanh.\n\nCòn 20 ngày trước khi ưu đãi kết thúc vào 19/12/2026. Đây là lúc trực tiếp khám phá xe, lựa chọn phiên bản và tính toán phương án tài chính phù hợp.\n📍 Cuối tuần này, gặp VF 9 tại Vincom! Trải nghiệm không gian nội thất, đăng ký lái thử và nhận tư vấn ưu đãi áp dụng.\n📩 Nhắn tin để nhận địa điểm và lịch trải nghiệm.\n\n(*) Ưu đãi áp dụng kèm điều kiện, điều khoản chương trình.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF9 #ViTuongLaiXanh #HenGapTaiVincom #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [
+        "https://scontent-mia3-2.xx.fbcdn.net/v/t39.99422-6/927854808_2233364090946980_3398686706253634972_n.png?stp=dst-jpg_tt6&cstp=mx1200x1500&ctp=s1200x1500&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=TRQJqlT8Gf8Q7kNvwHfUC-M&_nc_oc=AdphqZk0hhB_BBWc_9GiUtMhpd2pmnLfFq81mrLQpMDv_jem6jolAUCv1T9k0oLU-WQ&_nc_zt=14&_nc_ht=scontent-mia3-2.xx&_nc_gid=qGNS4zhuvPpqNSv6QvnljQ&_nc_ss=70389&oh=00_AQVsj3D8FebXXqWXxVTN00I_Lk_uGC5EfUqJg8fjvLpLPA&oe=6B1171A2"
+      ],
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02F6YvA6KYNJrqNPoMHeeuMW6FLV43FGrMu7XaCr8pz4ufAecjDPcXHqWMaftPPnPNl"
+    }
+  }
 }
