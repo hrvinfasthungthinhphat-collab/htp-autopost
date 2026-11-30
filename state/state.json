@@ -151,6 +151,18 @@
       "photo_ids": {},
       "src_images": [],
       "created": "2026-11-30T04:17:33.889971+00:00"
+    },
+    "105": {
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 811115395,
+      "asset_goc": 811115464,
+      "source_id": "https://www.facebook.com/reel/986329334199033",
+      "source_url": "https://www.facebook.com/reel/986329334199033",
+      "message": "Mỗi khoảnh khắc cầm lái chiếc gầm cao cỡ B này đều mang lại cảm giác phóng khoáng và an toàn tuyệt đối cho cả nhà. Không chỉ sở hữu thiết kế năng động và không gian rộng rãi cho mọi lịch trình quen thuộc hay những chuyến đi xa, mẫu xe này còn giúp bạn gạt bỏ hoàn toàn nỗi lo về tài chính nhờ khả năng tối ưu chi phí cực tốt.\n\nĐặc biệt, sở hữu VF 6 trong thời gian này, khách hàng nhận ngay:\n\n✨ Ưu đãi tới 9% giá trị xe*\n🛡️ Tặng 2 năm bảo hiểm vật chất*\nGiảm nhẹ gánh nặng mua xe ban đầu, để gia đình mình vững vàng tận hưởng trọn vẹn những hành trình dài phía trước.\n\n(*) Chương trình áp dụng theo điều kiện và điều khoản hiện hành.\nHình ảnh mang tính chất minh hoạ, được tạo bởi AI.\n\nMời anh chị ghé trực tiếp showroom để tự mình cầm lái và trải nghiệm thực tế những ưu điểm tuyệt vời này nhé!\n\n#VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {},
+      "src_images": [],
+      "created": "2026-11-30T04:28:11.110147+00:00"
     }
   },
   "zalo_done": [
@@ -369,20 +381,20 @@
     "1458994806448769": 1
   },
   "bootstrapped": true,
-  "next_code": 105,
+  "next_code": 106,
   "recent_hooks": [
-    "CHỈ CÒN 2 NGÀY NHẬN QUÀ TẶNG CAMERA HÀNH TRÌNH KHI SỞ HỮU VINFAST MPV 7",
     "Chỉ với 674 triệu đồng cho một mẫu xe gầm cao đậm chất tương lai, bài toán chi phí nuôi xe mỗi tháng bỗng trở nên nhẹ gánh hơn bao giờ hết khi anh chị",
     "Nhiều chủ cửa hàng hay than phiền với tôi rằng việc tìm một chiếc xe vừa chở được nhiều hàng, lại vừa dễ len lỏi qua mấy con ngõ hẹp ở Thái Bình là bà",
     "LÊN ĐỜI VF 9 — ƯU ĐÃI LÊN ĐẾN 76 TRIỆU ĐỒNG ✨*",
     "Ưu đãi 5% cho VinFast EC Van đến hết ngày 19.12.2026",
     "Mưa phùn gió bấc thế này mà vẫn phải đội nón cọc cạch đưa con đến lớp rồi tất tả phóng thẳng đến văn phòng, mới thấy có bốn bánh che mưa chắn gió là m",
     "🔥 VÌ TƯƠNG LAI XANH – ƯU ĐÃI TỚI 9% GIÁ TRỊ XE(*)",
-    "Nỗi lo lớn nhất của nhiều gia đình khi mua ô tô chưa hẳn là tiền mua xe ban đầu, mà chính là khoản chi tiêu nuôi xe mỗi tháng sao cho hợp lý."
+    "Nỗi lo lớn nhất của nhiều gia đình khi mua ô tô chưa hẳn là tiền mua xe ban đầu, mà chính là khoản chi tiêu nuôi xe mỗi tháng sao cho hợp lý.",
+    "Mỗi khoảnh khắc cầm lái chiếc gầm cao cỡ B này đều mang lại cảm giác phóng khoáng và an toàn tuyệt đối cho cả nhà. Không chỉ sở hữu thiết kế năng động"
   ],
   "usage": {
     "month": "2026-11",
-    "usd": 2.597,
+    "usd": 2.602,
     "posts": 288,
     "photos": 384,
     "warned": false
