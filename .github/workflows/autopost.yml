@@ -26,7 +26,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,9 +38,16 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Cai ffmpeg (xu ly video)
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Chạy hệ thống
         env:
           FB_PAGES: ${{ secrets.FB_PAGES }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VIDEO_ENABLED: ${{ vars.VIDEO_ENABLED }}
+          VIDEO_ACTOR: ${{ vars.VIDEO_ACTOR }}
+          VIDEO_INPUT_JSON: ${{ vars.VIDEO_INPUT_JSON }}
+          VIDEO_MAX_SEC: ${{ vars.VIDEO_MAX_SEC }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
