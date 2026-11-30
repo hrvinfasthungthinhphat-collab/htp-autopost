@@ -396,10 +396,13 @@ def make_video_draft(st, post):
         zalo.broadcast(f"🎬 Bỏ qua video dài {int(info['dur'])} giây (giới hạn {config.VIDEO_MAX_SEC}s):\n{post['url']}")
         return False
     st["next_code"] = int(code) + 1
-    res = video.process(src, work / f"v{code}_out.mp4")
+    if config.VIDEO_REPLACE_LOGO:
+        res = video.process(src, work / f"v{code}_out.mp4")
+    else:
+        res = video.keep_original(src, work, f"v{code}")
     as_reel = res["info"]["out_h"] / res["info"]["out_w"] >= 1.7     # dọc 9:16 -> đăng Reels
     asset_id = store.put(res["path"], f"draft-{code}.mp4")
-    asset_goc = store.put(src, f"draft-{code}-goc.mp4")
+    asset_goc = store.put(src, f"draft-{code}-goc.mp4") if config.VIDEO_REPLACE_LOGO else asset_id
     page0 = config.FB_PAGES[0]
     previews = [facebook.upload_unpublished_photo(page0, p)[1] for p in res["previews"]]
     recent = st.setdefault("recent_hooks", [])
@@ -417,7 +420,9 @@ def make_video_draft(st, post):
         "photo_ids": {}, "src_images": [], "created": NOW.isoformat(),
     }
     inf = res["info"]
-    if res["kind"] == "mau" and res["presence"] >= 0.9:
+    if res["kind"] == "goc":
+        lnote = "🎞 Giữ nguyên video gốc VinFast (không thay logo)"
+    elif res["kind"] == "mau" and res["presence"] >= 0.9:
         lnote = f"✅ Logo: đã thay trên toàn bộ video ({int(res['presence'] * 100)}% khung hình có logo VinFast)"
     elif res["kind"] == "mau":
         lnote = (f"⚠️ Logo VinFast chỉ có ở {int(res['presence'] * 100)}% thời lượng – đã thay ở các đoạn đó, "
