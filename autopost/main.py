@@ -389,6 +389,8 @@ def make_video_draft(st, post):
     work = config.WORK_DIR
     work.mkdir(parents=True, exist_ok=True)
     src = video.get_video(post["url"], work, f"v{code}")
+    if not (post.get("text") or "").strip():
+        post["text"] = getattr(video.fetch_mp4_url, "caption", "") or ""
     info = video.probe(src)
     if info["dur"] > config.VIDEO_MAX_SEC:
         zalo.broadcast(f"🎬 Bỏ qua video dài {int(info['dur'])} giây (giới hạn {config.VIDEO_MAX_SEC}s):\n{post['url']}")
@@ -401,11 +403,14 @@ def make_video_draft(st, post):
     page0 = config.FB_PAGES[0]
     previews = [facebook.upload_unpublished_photo(page0, p)[1] for p in res["previews"]]
     recent = st.setdefault("recent_hooks", [])
-    body, used_ai, note = rewrite.rewrite(post["text"], recent_hooks=recent[-8:])
+    if (post.get("text") or "").strip():
+        body, used_ai, note = rewrite.rewrite(post["text"], recent_hooks=recent[-8:])
+    else:
+        body, used_ai, note = "", False, f"Không lấy được caption gốc – gõ SUA {code} <nội dung> để tự viết caption"
     if used_ai:
         recent.append(rewrite.first_line(body))
         st["recent_hooks"] = recent[-8:]
-    message = rewrite.compose(body)
+    message = rewrite.compose(body) if body else rewrite.compose("").strip()
     st["pending"][code] = {
         "type": "video", "as_reel": as_reel, "asset_id": asset_id, "asset_goc": asset_goc,
         "source_id": post["id"], "source_url": post["url"], "message": message,
@@ -547,6 +552,40 @@ def help_text():
             "CHIPHI → xem chi phí Apify tháng này & số bản nháp hôm nay")
 
 
+def fetch_link(st, link):
+    """Tạo bản nháp từ đúng 1 link bài (nhập ở ô 'post_url' khi Run workflow)."""
+    link = link.strip()
+    print(f"[link] tạo bản nháp từ: {link}")
+    post = source.fetch_single(link) or {}
+    is_video = post.get("is_video") or any(k in link for k in ("/reel/", "/videos/", "/watch", "fb.watch"))
+    post.setdefault("url", link)
+    post["url"] = post.get("url") or link
+    post.setdefault("text", "")
+    post.setdefault("images", [])
+    post["id"] = post.get("id") or link
+    post["why"] = "lấy theo link"
+    try:
+        if is_video:
+            ok = make_video_draft(st, post)
+            u = _usage(st)
+            u["usd"] = round(u["usd"] + config.PRICE_POST + config.PRICE_VIDEO, 4)
+        elif post.get("images"):
+            u = _usage(st)
+            u["usd"] = round(u["usd"] + config.PRICE_POST, 4)
+            make_draft(st, post)
+            ok = True
+        else:
+            ok = False
+            zalo.broadcast(f"❌ Link này không có ảnh/video để tạo bản nháp:\n{link}")
+        if ok and post["id"] not in st.setdefault("seen", []):
+            st["seen"].append(post["id"])
+    except facebook.TokenError as e:
+        zalo.broadcast(f"🔑 Token Facebook lỗi, chưa tạo được bản nháp: {e}")
+    except Exception as e:
+        print("[link] lỗi:", repr(e))
+        zalo.broadcast(f"❌ Lỗi tạo bản nháp từ link:\n{link}\n{str(e)[:400]}")
+
+
 def main():
     st = load_state()
     st.setdefault("pending", {})
@@ -557,6 +596,8 @@ def main():
         if os.environ.get("REDO_CODES", "").strip():
             restore_drafts(st, os.environ["REDO_CODES"])
         handle_zalo(st)
+        if os.environ.get("POST_URL", "").strip():
+            fetch_link(st, os.environ["POST_URL"])
         check_scheduled(st)
         expire_pending(st)
         if config.ZALO_ADMIN_CHAT_IDS and (due_for_fetch(st) or os.environ.get("FORCE_FETCH") == "1"):

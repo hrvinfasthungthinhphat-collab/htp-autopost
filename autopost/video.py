@@ -132,7 +132,14 @@ def fetch_mp4_url(post_url):
     r = requests.post(url, json=payload, timeout=300)
     r.raise_for_status()
     best = None
+    fetch_mp4_url.caption = ""
     for it in r.json() or []:
+        if isinstance(it, dict) and not fetch_mp4_url.caption:
+            for k in ("description", "caption", "text", "title"):
+                v = it.get(k)
+                if isinstance(v, str) and len(v.strip()) > 15:
+                    fetch_mp4_url.caption = v.strip()
+                    break
         for f in (it.get("formats") or []):
             u = f.get("url")
             if not u or str(f.get("ext", "mp4")) != "mp4":

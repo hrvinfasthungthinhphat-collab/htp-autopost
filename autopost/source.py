@@ -172,6 +172,24 @@ def parse(item):
     }
 
 
+def fetch_single(post_url):
+    """Lấy nội dung 1 bài cụ thể theo link (dùng khi chạy thủ công với ô post_url)."""
+    url = (f"https://api.apify.com/v2/acts/{config.APIFY_ACTOR}/run-sync-get-dataset-items"
+           f"?token={config.APIFY_TOKEN}&timeout=200")
+    try:
+        r = requests.post(url, json={"startUrls": [{"url": post_url}], "resultsLimit": 1}, timeout=240)
+        r.raise_for_status()
+        for it in r.json() or []:
+            if isinstance(it, dict) and not it.get("error"):
+                p = parse(it)
+                if not p["url"]:
+                    p["url"] = post_url
+                return p
+    except Exception as e:
+        print("[link] không đọc được nội dung bài:", e)
+    return None
+
+
 def fetch_posts():
     raw = fetch_raw()
     posts = [parse(it) for it in raw if isinstance(it, dict) and not it.get("error")]
