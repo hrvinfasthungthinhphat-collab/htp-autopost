@@ -124,41 +124,96 @@ def download(url, path: Path):
     return path
 
 
-def fetch_mp4_url(post_url):
-    """Lấy link MP4 (có tiếng, chất lượng cao nhất) của 1 bài video/Reels qua Apify."""
-    url = (f"https://api.apify.com/v2/acts/{config.VIDEO_ACTOR}/run-sync-get-dataset-items"
-           f"?token={config.APIFY_TOKEN}&timeout=240")
-    payload = json.loads(config.VIDEO_INPUT_JSON.replace("{URL}", post_url))
-    r = requests.post(url, json=payload, timeout=300)
-    r.raise_for_status()
-    best = None
-    fetch_mp4_url.caption = ""
-    for it in r.json() or []:
-        if isinstance(it, dict) and not fetch_mp4_url.caption:
+def _parse_actor_items(items):
+    """Đọc kết quả của nhiều loại actor tải video khác nhau -> (video_url, audio_url|None, caption)."""
+    best, cap = None, ""
+    for it in items or []:
+        if not isinstance(it, dict) or it.get("error"):
+            continue
+        if not cap:
             for k in ("description", "caption", "text", "title"):
                 v = it.get(k)
                 if isinstance(v, str) and len(v.strip()) > 15:
-                    fetch_mp4_url.caption = v.strip()
+                    cap = v.strip()
                     break
+        aud = it.get("audio_url") or it.get("audioUrl")
         for f in (it.get("formats") or []):
-            u = f.get("url")
-            if not u or str(f.get("ext", "mp4")) != "mp4":
+            if not isinstance(f, dict):
                 continue
-            score = (bool(f.get("has_audio")), int(f.get("height") or 0))
+            u = f.get("url")
+            if not u or str(f.get("ext") or "mp4") != "mp4":
+                continue
+            ha = f.get("has_audio", f.get("hasAudio"))
+            score = (bool(ha) if ha is not None else False, int(f.get("height") or 0))
             if best is None or score > best[0]:
-                best = (score, u, it.get("audio_url"))
-        for k in ("video_url", "videoUrl", "hd", "hd_url", "playable_url_quality_hd", "playable_url", "sd"):
+                best = (score, u, aud)
+        for k in ("downloadUrl", "download_url", "videoUrl", "video_url", "hd", "hd_url",
+                  "playable_url_quality_hd", "playable_url", "sd"):
             u = it.get(k)
             if isinstance(u, str) and u.startswith("http") and best is None:
-                best = ((True, 0), u, None)
+                ha = it.get("hasAudio", it.get("has_audio", True))
+                best = ((bool(ha), 0), u, aud)
     if not best:
-        raise RuntimeError("Không lấy được link MP4 của video")
-    return best[1], (None if best[0][0] else best[2])
+        return None
+    return best[1], (None if best[0][0] else best[2]), cap
+
+
+def _apify_video(actor, post_url):
+    url = (f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items"
+           f"?token={config.APIFY_TOKEN}&timeout=240")
+    payload = json.loads(config.VIDEO_INPUT_JSON.replace("{URL}", post_url))
+    r = requests.post(url, json=payload, timeout=300)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Apify {actor}: HTTP {r.status_code} {r.text[:200]}")
+    return _parse_actor_items(r.json())
+
+
+def fetch_mp4_url(post_url):
+    """Lấy link MP4 qua Apify, thử lần lượt các actor trong VIDEO_ACTOR (cách nhau dấu phẩy)."""
+    fetch_mp4_url.caption = ""
+    errs = []
+    for actor in [a.strip() for a in config.VIDEO_ACTOR.split(",") if a.strip()]:
+        try:
+            res = _apify_video(actor, post_url)
+            if res:
+                print(f"[video] lấy link bằng {actor}")
+                fetch_mp4_url.caption = res[2]
+                return res[0], res[1]
+            errs.append(f"{actor}: không có link MP4")
+        except Exception as e:
+            errs.append(str(e)[:200])
+        print("[video]", errs[-1])
+    raise RuntimeError("Không lấy được link MP4. " + " | ".join(errs))
+
+
+def _ytdlp(post_url, out_dir: Path, tag: str):
+    """Cách miễn phí: tải trực tiếp bằng yt-dlp (không tốn Apify)."""
+    import yt_dlp
+    opts = {"outtmpl": str(out_dir / f"{tag}_ytd.%(ext)s"), "format": "bv*[ext=mp4]+ba[ext=m4a]/bv*+ba/b",
+            "merge_output_format": "mp4", "quiet": True, "no_warnings": True, "noplaylist": True,
+            "socket_timeout": 30, "retries": 2}
+    with yt_dlp.YoutubeDL(opts) as y:
+        info = y.extract_info(post_url, download=True)
+    fetch_mp4_url.caption = (info.get("description") or info.get("title") or "").strip()
+    files = sorted(out_dir.glob(f"{tag}_ytd.*"))
+    mp4 = [f for f in files if f.suffix == ".mp4"] or files
+    if not mp4:
+        raise RuntimeError("yt-dlp không tạo ra file")
+    return mp4[0]
 
 
 def get_video(post_url, out_dir: Path, tag: str):
     """Tải video gốc về máy chạy (ghép tiếng nếu nguồn tách riêng hình/tiếng)."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    get_video.via = "apify"
+    try:
+        p = _ytdlp(post_url, out_dir, tag)
+        if probe(p)["dur"] > 0:
+            print("[video] tải bằng yt-dlp (miễn phí)")
+            get_video.via = "yt-dlp"
+            return p
+    except Exception as e:
+        print("[video] yt-dlp không tải được, chuyển sang Apify:", str(e)[:200])
     vurl, aurl = fetch_mp4_url(post_url)
     v = download(vurl, out_dir / f"{tag}_v.mp4")
     if not aurl:

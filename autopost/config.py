@@ -39,7 +39,7 @@ PHOTO_ACTOR = env("PHOTO_ACTOR", "apify~facebook-photos-scraper")  # lấy ảnh
 PHOTO_INPUT_JSON = env("PHOTO_INPUT_JSON")  # VD: {"startUrls":[{"url":"{URL}"}],"resultsLimit":{LIMIT}}
 PHOTO_LIMIT = int(env("PHOTO_LIMIT", "8"))
 VIDEO_ENABLED = env("VIDEO_ENABLED", "1") == "1"   # xử lý bài video/Reels
-VIDEO_ACTOR = env("VIDEO_ACTOR", "hasnainnisar67~facebook-downloader")
+VIDEO_ACTOR = env("VIDEO_ACTOR", "hasnainnisar67~facebook-downloader,lance_api~facebook-video-downloader-api,memo23~facebook-video-downloader")
 VIDEO_INPUT_JSON = env("VIDEO_INPUT_JSON", '{"videoUrls":["{URL}"]}')
 VIDEO_MAX_SEC = int(env("VIDEO_MAX_SEC", "180"))     # bỏ qua video dài hơn (giây)
 FETCH_LIMIT = int(env("FETCH_LIMIT", "3"))               # số bài mới nhất lấy mỗi lần

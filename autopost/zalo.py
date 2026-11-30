@@ -1,4 +1,6 @@
 """Zalo Bot Platform (bot.zaloplatforms.com) – gửi bản nháp & nhận lệnh duyệt."""
+import re
+
 import requests
 
 from . import config
@@ -14,8 +16,14 @@ def call(method, payload=None, timeout=60):
         return {"ok": False, "description": r.text[:300]}
 
 
+def _scrub(text):
+    """Che token/khóa bí mật trước khi gửi lên Zalo."""
+    text = re.sub(r"(token|key|access_token)=[^&\s]+", r"\1=***", text)
+    return re.sub(r"apify_api_[A-Za-z0-9]+", "apify_api_***", text)
+
+
 def send_text(chat_id, text):
-    text = text or "(trống)"
+    text = _scrub(text or "(trống)")
     chunks, buf = [], ""
     for line in text.split("\n"):
         while len(line) > 1900:

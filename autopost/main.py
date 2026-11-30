@@ -517,7 +517,7 @@ def fetch_new(st):
                     zalo.broadcast(f"🎬 VinFast vừa đăng bài VIDEO (chưa bật xử lý video):\n{post['url']}")
                 elif make_video_draft(st, post):
                     d["count"] += 1
-                    u["usd"] = round(u["usd"] + config.PRICE_VIDEO, 4)
+                    u["usd"] = round(u["usd"] + (0 if getattr(video.get_video, "via", "") == "yt-dlp" else config.PRICE_VIDEO), 4)
             elif not post["text"] and not post["images"]:
                 pass
             else:
@@ -568,7 +568,7 @@ def fetch_link(st, link):
         if is_video:
             ok = make_video_draft(st, post)
             u = _usage(st)
-            u["usd"] = round(u["usd"] + config.PRICE_POST + config.PRICE_VIDEO, 4)
+            u["usd"] = round(u["usd"] + config.PRICE_POST + (0 if getattr(video.get_video, "via", "") == "yt-dlp" else config.PRICE_VIDEO), 4)
         elif post.get("images"):
             u = _usage(st)
             u["usd"] = round(u["usd"] + config.PRICE_POST, 4)
