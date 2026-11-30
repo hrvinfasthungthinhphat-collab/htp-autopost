@@ -111,18 +111,6 @@
       "photo_ids": {},
       "src_images": [],
       "created": "2026-11-30T04:17:33.889971+00:00"
-    },
-    "105": {
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 811115395,
-      "asset_goc": 811115464,
-      "source_id": "https://www.facebook.com/reel/986329334199033",
-      "source_url": "https://www.facebook.com/reel/986329334199033",
-      "message": "Mỗi khoảnh khắc cầm lái chiếc gầm cao cỡ B này đều mang lại cảm giác phóng khoáng và an toàn tuyệt đối cho cả nhà. Không chỉ sở hữu thiết kế năng động và không gian rộng rãi cho mọi lịch trình quen thuộc hay những chuyến đi xa, mẫu xe này còn giúp bạn gạt bỏ hoàn toàn nỗi lo về tài chính nhờ khả năng tối ưu chi phí cực tốt.\n\nĐặc biệt, sở hữu VF 6 trong thời gian này, khách hàng nhận ngay:\n\n✨ Ưu đãi tới 9% giá trị xe*\n🛡️ Tặng 2 năm bảo hiểm vật chất*\nGiảm nhẹ gánh nặng mua xe ban đầu, để gia đình mình vững vàng tận hưởng trọn vẹn những hành trình dài phía trước.\n\n(*) Chương trình áp dụng theo điều kiện và điều khoản hiện hành.\nHình ảnh mang tính chất minh hoạ, được tạo bởi AI.\n\nMời anh chị ghé trực tiếp showroom để tự mình cầm lái và trải nghiệm thực tế những ưu điểm tuyệt vời này nhé!\n\n#VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-11-30T04:28:11.110147+00:00"
     }
   },
   "zalo_done": [
@@ -219,7 +207,8 @@
     "row92",
     "row93",
     "row94",
-    "row95"
+    "row95",
+    "row96"
   ],
   "seen": [
     "1458042346544015",
@@ -339,7 +328,7 @@
     "1471249508556632",
     "1471286211886295"
   ],
-  "inbox_since": 95,
+  "inbox_since": 96,
   "last_fetch": "2026-11-30T06:36:05.616452+00:00",
   "fails": {
     "1458834899798093": 2,
