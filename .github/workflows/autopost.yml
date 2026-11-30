@@ -13,6 +13,10 @@ on:
         description: "Khôi phục bản nháp đã xử lý (vd: 73,74)"
         type: string
         default: ""
+      post_url:
+        description: "Link bài cần lấy (ảnh hoặc video/Reels)"
+        type: string
+        default: ""
   repository_dispatch:
     types: [zalo]
 
@@ -56,6 +60,7 @@ jobs:
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_ADMIN_CHAT_IDS: ${{ secrets.ZALO_ADMIN_CHAT_IDS }}
           REDO_CODES: ${{ github.event.inputs.redo_codes }}
+          POST_URL: ${{ github.event.inputs.post_url }}
           FORCE_FETCH: ${{ github.event.inputs.force_fetch == 'true' && '1' || '0' }}
           ZALO_INBOX_URL: ${{ secrets.ZALO_INBOX_URL }}
           ZALO_INBOX_SECRET: ${{ secrets.ZALO_INBOX_SECRET }}
