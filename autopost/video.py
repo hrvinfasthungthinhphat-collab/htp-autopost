@@ -115,6 +115,22 @@ def process(src, out_path: Path):
             "info": {**info, "out_w": W, "out_h": H, "frames": i}}
 
 
+def keep_original(src, out_dir: Path, tag: str):
+    """Giữ nguyên video gốc (không xóa/thay logo), chỉ lấy 3 khung hình xem trước cho Zalo."""
+    info = probe(src)
+    previews = []
+    for k, frac in enumerate((0.15, 0.5, 0.85), 1):
+        try:
+            fr = _frame_at(src, max(0.0, info["dur"] * frac), min(info["w"], 1080) // 2 * 2)
+            pp = out_dir / f"{tag}_prev{k}.jpg"
+            Image.fromarray(fr).save(pp, quality=90)
+            previews.append(pp)
+        except Exception as e:
+            print("[video] không lấy được khung hình xem trước:", e)
+    return {"path": Path(src), "kind": "goc", "presence": 0.0, "previews": previews,
+            "info": {**info, "out_w": info["w"], "out_h": info["h"], "frames": 0}}
+
+
 def download(url, path: Path):
     with requests.get(url, headers=UA, stream=True, timeout=120) as r:
         r.raise_for_status()

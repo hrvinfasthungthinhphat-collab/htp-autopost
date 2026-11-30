@@ -41,6 +41,7 @@ PHOTO_LIMIT = int(env("PHOTO_LIMIT", "8"))
 VIDEO_ENABLED = env("VIDEO_ENABLED", "1") == "1"   # xử lý bài video/Reels
 VIDEO_ACTOR = env("VIDEO_ACTOR", "hasnainnisar67~facebook-downloader,lance_api~facebook-video-downloader-api,memo23~facebook-video-downloader")
 VIDEO_INPUT_JSON = env("VIDEO_INPUT_JSON", '{"videoUrls":["{URL}"]}')
+VIDEO_REPLACE_LOGO = env("VIDEO_REPLACE_LOGO", "0") == "1"   # 0 = giữ nguyên video & logo gốc
 VIDEO_MAX_SEC = int(env("VIDEO_MAX_SEC", "180"))     # bỏ qua video dài hơn (giây)
 FETCH_LIMIT = int(env("FETCH_LIMIT", "3"))               # số bài mới nhất lấy mỗi lần
 FETCH_INTERVAL_MIN = int(env("FETCH_INTERVAL_MIN", "180"))  # bao lâu quét page VinFast 1 lần
