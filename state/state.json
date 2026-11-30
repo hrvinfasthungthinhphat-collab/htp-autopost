@@ -131,26 +131,6 @@
         "https://scontent-bos5-1.xx.fbcdn.net/v/t39.99422-6/935720560_28651549057851965_116146606425325650_n.png?stp=dst-jpg_tt6&cstp=mx1638x2048&ctp=s1638x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=g9nMTMUWHV4Q7kNvwFCPKa3&_nc_oc=AdqqlWgo5uWKg4Mwc5x1WAXOs6TKZJ3kCXONa1Cv-koMoN9a68249BUg6C_HGaY37fMqYk9o0AErmUQTXO8PBgnp&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=aXt0Z_y7kIdM2Sq0Re9Buw&_nc_ss=70389&oh=00_AQXtSLohJUFjBrJ0T5UZ4LKJViDDsDxxwlPsxYp5PGtj5Q&oe=6B1324EB"
       ],
       "created": "2026-11-30T09:36:07.324082+00:00"
-    },
-    "111": {
-      "source_id": "1471402928541290",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid021MkmX8hAVxdXJ1RL7pm9GR7GN2ktzS8M9qvsFZoY4QrvLFJMtVW8pc64JByXqS3yl",
-      "message": "Nhiều người cứ nghĩ nuôi ô tô là gánh nặng tài chính, nhưng khi ngồi xuống cộng trừ chi phí nhiên liệu, bảo dưỡng và các khoản phát sinh, bạn sẽ thấy chiếc SUV coupé này lại là một bài toán kinh tế nhẹ đầu đến bất ngờ. \n\nTừ 07/11 – 31/12/2026, khi tham gia trải nghiệm và đặt cọc VF 7 tại chuỗi sự kiện trưng bày VinFast tại Vincom, khách hàng có cơ hội sở hữu thêm một chiếc VF 2 thông qua chương trình quay số trúng thưởng.\n\nThay vì loay hoay với những khoản chi tiêu hàng tháng cứ vơi đi trông thấy, việc chọn đồng hành cùng một dòng xe điện thời thượng không chỉ giúp bạn tối ưu hóa ngân sách cá nhân, mà còn mở ra cơ hội rinh thêm lộc lớn về nhà.\n\n📍 Đến Vincom tham gia lái thử và đặt cọc ngay!\n\n(*) Áp dụng theo thể lệ chương trình.\nHình ảnh mang tính minh họa, được tạo bởi AI.\n#VinFast #VF7 #VF2 #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104718294539288"
-        ],
-        "1043219388877425": [
-          "122145505688809607"
-        ],
-        "1050617144799590": [
-          "122138719490984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-bos5-1.xx.fbcdn.net/v/t39.99422-6/930026828_1478319967579787_7560053420562915440_n.png?stp=dst-jpg_tt6&cstp=mx1611x2000&ctp=s1611x2000&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=R9SdWxh5PmkQ7kNvwF_E2V2&_nc_oc=AdovySJwfqQWmtGGZWzzkasKcc2aV06SCcOypEd9nNc39x86DL3yAw9LMJ6-Zkm7k-Uz2E0b7HgvmJjNZ5aDpPy-&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=aXt0Z_y7kIdM2Sq0Re9Buw&_nc_ss=70389&oh=00_AQUgNFSKocRh88XlKVSyJkDYmJGGEsGHv8jUtjXI7pvxlg&oe=6B1313DF"
-      ],
-      "created": "2026-11-30T09:36:07.324082+00:00"
     }
   },
   "zalo_done": [
@@ -249,7 +229,8 @@
     "row94",
     "row95",
     "row96",
-    "row97"
+    "row97",
+    "row98"
   ],
   "seen": [
     "1458042346544015",
@@ -372,7 +353,7 @@
     "1471391521875764",
     "1471402928541290"
   ],
-  "inbox_since": 97,
+  "inbox_since": 98,
   "last_fetch": "2026-11-30T09:36:07.324082+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -417,8 +398,7 @@
     "2026-11-28": 6,
     "2026-11-29": 6,
     "2026-11-30": 5,
-    "2026-12-01": 1,
-    "2026-11-20": 2
+    "2026-12-01": 2
   },
   "post_times": [
     "2026-11-28T07:30:00+00:00",
@@ -433,7 +413,8 @@
     "2026-12-01T07:00:00+00:00",
     "2026-11-30T07:30:00+00:00",
     "2026-11-30T08:00:00+00:00",
-    "2026-11-30T07:13:14.029542+00:00"
+    "2026-11-30T07:13:14.029542+00:00",
+    "2026-12-01T01:00:00+00:00"
   ],
   "scheduled": {
     "107": {
@@ -448,6 +429,23 @@
         "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/939768664_3491122924382284_4885537004279630053_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=j4E2_K3ef3EQ7kNvwGRZkOg&_nc_oc=AdokINU9Zrt6G2-gNU4unvGr2ipMsqfcyQE9lvU0-N9Ki3ML4uj1nROliEP9_6U3-n8&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=U50em1lAgMqxUTKDVdRWkw&_nc_ss=70389&oh=00_AQUR5YYQOz-cQOxqDgB2ZKYIaySoIgx7c-wqeW5nD83ryg&oe=6B13032B"
       ],
       "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid028WKKDE2Ykb8AhUMapJQ3uhqkbMbLBjDuHjHr8ESst934NF29RrxSVM2Pw3gBCtc1l",
+      "type": "photo",
+      "as_reel": false,
+      "asset_id": null,
+      "asset_goc": null
+    },
+    "111": {
+      "when": "2026-12-01T01:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1095519086975480_122104718558539288",
+        "1043219388877425": "1043219388877425_122145506312809607",
+        "1050617144799590": "1050617144799590_122138720294984098"
+      },
+      "message": "Nhiều người cứ nghĩ nuôi ô tô là gánh nặng tài chính, nhưng khi ngồi xuống cộng trừ chi phí nhiên liệu, bảo dưỡng và các khoản phát sinh, bạn sẽ thấy chiếc SUV coupé này lại là một bài toán kinh tế nhẹ đầu đến bất ngờ. \n\nTừ 07/11 – 31/12/2026, khi tham gia trải nghiệm và đặt cọc VF 7 tại chuỗi sự kiện trưng bày VinFast tại Vincom, khách hàng có cơ hội sở hữu thêm một chiếc VF 2 thông qua chương trình quay số trúng thưởng.\n\nThay vì loay hoay với những khoản chi tiêu hàng tháng cứ vơi đi trông thấy, việc chọn đồng hành cùng một dòng xe điện thời thượng không chỉ giúp bạn tối ưu hóa ngân sách cá nhân, mà còn mở ra cơ hội rinh thêm lộc lớn về nhà.\n\n📍 Đến Vincom tham gia lái thử và đặt cọc ngay!\n\n(*) Áp dụng theo thể lệ chương trình.\nHình ảnh mang tính minh họa, được tạo bởi AI.\n#VinFast #VF7 #VF2 #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [
+        "https://scontent-bos5-1.xx.fbcdn.net/v/t39.99422-6/930026828_1478319967579787_7560053420562915440_n.png?stp=dst-jpg_tt6&cstp=mx1611x2000&ctp=s1611x2000&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=R9SdWxh5PmkQ7kNvwF_E2V2&_nc_oc=AdovySJwfqQWmtGGZWzzkasKcc2aV06SCcOypEd9nNc39x86DL3yAw9LMJ6-Zkm7k-Uz2E0b7HgvmJjNZ5aDpPy-&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=aXt0Z_y7kIdM2Sq0Re9Buw&_nc_ss=70389&oh=00_AQUgNFSKocRh88XlKVSyJkDYmJGGEsGHv8jUtjXI7pvxlg&oe=6B1313DF"
+      ],
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid021MkmX8hAVxdXJ1RL7pm9GR7GN2ktzS8M9qvsFZoY4QrvLFJMtVW8pc64JByXqS3yl",
       "type": "photo",
       "as_reel": false,
       "asset_id": null,
