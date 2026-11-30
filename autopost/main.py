@@ -5,7 +5,7 @@ import re
 import traceback
 from datetime import datetime, timedelta, timezone
 
-from . import config, facebook, filters, imaging, rewrite, source, zalo
+from . import config, facebook, filters, imaging, rewrite, source, store, video, zalo
 
 CMD_RE = re.compile(r"^\s*(ok|duyet|duyệt|huy|hủy|sua|sửa|anhgoc|ảnhgốc|anh goc|ảnh gốc|hen|hẹn|xep|xếp)\s*#?(\d+)\b\s*(.*)$", re.I | re.S)
 NOW = datetime.now(timezone.utc)
@@ -167,6 +167,12 @@ def handle_zalo(st):
                 use_ids = item.get("photo_ids", {})
                 src = item.get("src_images", [])
                 is_goc = act in ("anhgoc", "ảnhgốc", "anh goc", "ảnh gốc")
+                vfile = None
+                if item.get("type") == "video":
+                    src = []
+                    aid = item.get("asset_goc") if is_goc else item.get("asset_id")
+                    config.WORK_DIR.mkdir(parents=True, exist_ok=True)
+                    vfile = store.get(aid, config.WORK_DIR / f"pub{code}{'_goc' if is_goc else ''}.mp4")
                 age_h = (NOW - datetime.fromisoformat(item["created"])).total_seconds() / 3600
                 # Ảnh ẩn trên Facebook bị xóa sau ~24h, và bài HẸN GIỜ bắt buộc ảnh temporary=true
                 # -> hẹn giờ / ảnh gốc / bản nháp cũ: tải & xử lý lại ảnh ngay lúc đăng
@@ -182,7 +188,7 @@ def handle_zalo(st):
                             continue
                         use_ids[page["id"]] = [facebook.upload_unpublished_photo(page, f, temporary=when is not None)[0]
                                                for f in files]
-                elif is_goc:
+                elif is_goc and not vfile:
                     zalo.send_text(cid, f"Bài #{code} không có ảnh gốc để dùng.")
                     continue
                 if act in ("sua", "sửa"):
@@ -195,8 +201,12 @@ def handle_zalo(st):
                     if page["id"] in item.get("done_pages", []):
                         continue
                     try:
-                        ids = use_ids.get(page["id"], [])
-                        post_id, link = facebook.publish(page, msg, ids, when=when)
+                        if vfile:
+                            post_id, link, _ = facebook.publish_video(page, vfile, msg, when=when,
+                                                                      as_reel=item.get("as_reel", False))
+                        else:
+                            ids = use_ids.get(page["id"], [])
+                            post_id, link = facebook.publish(page, msg, ids, when=when)
                         item.setdefault("done_pages", []).append(page["id"])
                         item.setdefault("post_ids", {})[page["id"]] = post_id
                         lines.append(f"✅ {page['name']}: {link}")
@@ -215,7 +225,13 @@ def handle_zalo(st):
                     if when:   # ghi lại để kiểm tra sau giờ hẹn bài có thực sự lên không
                         st.setdefault("scheduled", {})[code] = {
                             "when": when.isoformat(), "post_ids": done_item.get("post_ids", {}),
-                            "message": msg, "src_images": src, "source_url": item.get("source_url", "")}
+                            "message": msg, "src_images": item.get("src_images", []),
+                            "source_url": item.get("source_url", ""),
+                            "type": item.get("type", "photo"), "as_reel": item.get("as_reel", False),
+                            "asset_id": item.get("asset_id"), "asset_goc": item.get("asset_goc")}
+                    elif item.get("type") == "video":   # đã đăng xong -> xóa file tạm
+                        store.delete(item.get("asset_id"))
+                        store.delete(item.get("asset_goc"))
                 head = (f"🕒 Bài #{code} đã HẸN đăng lúc {_vn_str(when)} (Facebook tự đăng, xem ở mục Đã lên lịch của page):"
                         if when else f"Bài #{code}:")
                 if not when:
@@ -242,7 +258,10 @@ def check_scheduled(st):
             if not page:
                 continue
             try:
-                ok_pub = facebook.post_status(page, post_id).get("is_published")
+                if it.get("type") == "video":
+                    ok_pub = facebook.video_published(page, post_id)
+                else:
+                    ok_pub = facebook.post_status(page, post_id).get("is_published")
             except Exception as e:
                 ok_pub = False
                 print(f"[hẹn giờ] #{code} {page['name']}: {e}")
@@ -252,12 +271,17 @@ def check_scheduled(st):
             st.setdefault("pending", {})[code] = {
                 "message": it["message"], "src_images": it.get("src_images", []),
                 "source_url": it.get("source_url", ""), "photo_ids": {}, "created": NOW.isoformat(),
+                "type": it.get("type", "photo"), "as_reel": it.get("as_reel", False),
+                "asset_id": it.get("asset_id"), "asset_goc": it.get("asset_goc"),
                 "done_pages": [p["id"] for p in config.FB_PAGES if p["name"] in ok]}
             zalo.broadcast(f"⚠️ Bài #{code} hẹn lúc {_vn_str(when)} KHÔNG lên được trên: {', '.join(bad)}.\n"
                            f"Bài đã được đưa lại vào danh sách chờ duyệt – anh nhắn OK {code} để đăng ngay "
                            f"hoặc HEN/XEP {code} để hẹn lại.")
         else:
             zalo.broadcast(f"✅ Bài #{code} hẹn lúc {_vn_str(when)} đã lên đủ {len(ok)} page.")
+            if it.get("type") == "video":
+                store.delete(it.get("asset_id"))
+                store.delete(it.get("asset_goc"))
 
 
 def restore_drafts(st, codes):
@@ -286,7 +310,9 @@ def restore_drafts(st, codes):
         st.setdefault("pending", {})[c] = {
             "message": it.get("message", ""), "src_images": it.get("src_images", []),
             "source_url": it.get("source_url", ""), "source_id": it.get("source_id", ""),
-            "photo_ids": {}, "created": NOW.isoformat()}
+            "photo_ids": {}, "created": NOW.isoformat(),
+            "type": it.get("type", "photo"), "as_reel": it.get("as_reel", False),
+            "asset_id": it.get("asset_id"), "asset_goc": it.get("asset_goc")}
         st.get("scheduled", {}).pop(c, None)
     miss = sorted(want - set(found))
     zalo.broadcast("♻️ Đã khôi phục bản nháp: " + (", ".join(f"#{c}" for c in sorted(found)) or "không có")
@@ -299,7 +325,10 @@ def expire_pending(st):
     for code in list(pending):
         created = datetime.fromisoformat(pending[code]["created"])
         if NOW - created > timedelta(hours=config.PENDING_EXPIRE_HOURS):
-            pending.pop(code)
+            it = pending.pop(code)
+            if it.get("type") == "video":
+                store.delete(it.get("asset_id"))
+                store.delete(it.get("asset_goc"))
             zalo.broadcast(f"⌛ Bài #{code} quá {config.PENDING_EXPIRE_HOURS}h không duyệt, đã tự hủy.")
 
 
@@ -353,6 +382,55 @@ def make_draft(st, post):
                             f"ANHGOC {code}  → đăng với ẢNH GỐC VinFast (khi ảnh thay logo bị lỗi)\n"
                             f"HEN {code} 16:30  → hẹn giờ đăng (vd: HEN {code} 20h | HEN {code} mai 8:00)\n"
                             f"XEP {code}  → tự xếp vào khung giờ vàng còn trống ({', '.join(config.POST_SLOTS)})")
+
+
+def make_video_draft(st, post):
+    code = str(st.get("next_code", 1))
+    work = config.WORK_DIR
+    work.mkdir(parents=True, exist_ok=True)
+    src = video.get_video(post["url"], work, f"v{code}")
+    info = video.probe(src)
+    if info["dur"] > config.VIDEO_MAX_SEC:
+        zalo.broadcast(f"🎬 Bỏ qua video dài {int(info['dur'])} giây (giới hạn {config.VIDEO_MAX_SEC}s):\n{post['url']}")
+        return False
+    st["next_code"] = int(code) + 1
+    res = video.process(src, work / f"v{code}_out.mp4")
+    as_reel = res["info"]["out_h"] / res["info"]["out_w"] >= 1.7     # dọc 9:16 -> đăng Reels
+    asset_id = store.put(res["path"], f"draft-{code}.mp4")
+    asset_goc = store.put(src, f"draft-{code}-goc.mp4")
+    page0 = config.FB_PAGES[0]
+    previews = [facebook.upload_unpublished_photo(page0, p)[1] for p in res["previews"]]
+    recent = st.setdefault("recent_hooks", [])
+    body, used_ai, note = rewrite.rewrite(post["text"], recent_hooks=recent[-8:])
+    if used_ai:
+        recent.append(rewrite.first_line(body))
+        st["recent_hooks"] = recent[-8:]
+    message = rewrite.compose(body)
+    st["pending"][code] = {
+        "type": "video", "as_reel": as_reel, "asset_id": asset_id, "asset_goc": asset_goc,
+        "source_id": post["id"], "source_url": post["url"], "message": message,
+        "photo_ids": {}, "src_images": [], "created": NOW.isoformat(),
+    }
+    inf = res["info"]
+    if res["kind"] == "mau" and res["presence"] >= 0.9:
+        lnote = f"✅ Logo: đã thay trên toàn bộ video ({int(res['presence'] * 100)}% khung hình có logo VinFast)"
+    elif res["kind"] == "mau":
+        lnote = (f"⚠️ Logo VinFast chỉ có ở {int(res['presence'] * 100)}% thời lượng – đã thay ở các đoạn đó, "
+                 f"anh xem kỹ ảnh xem trước")
+    else:
+        lnote = f"⚠️ Không khớp mẫu logo VinFast trong video – anh kiểm tra kỹ. Lỗi: ANHGOC {code} để đăng video gốc"
+    for cid in config.ZALO_ADMIN_CHAT_IDS:
+        for i, url in enumerate(previews):
+            zalo.send_photo(cid, url, f"🎬 #{code} – khung hình {i + 1}/{len(previews)}")
+        zalo.send_text(cid, f"🎬 BẢN NHÁP VIDEO #{code}" + (f" ({post['why']})" if post.get('why') else "")
+                            + f"\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}\n{lnote}\n"
+                            f"📐 {inf['out_w']}×{inf['out_h']}, {inf['dur']:.0f} giây → đăng dạng "
+                            f"{'REELS' if as_reel else 'VIDEO'}\n━━━━━━━━━━━━\n{message}")
+        zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
+                            f"SUA {code} <nội dung mới>  → đăng bản anh sửa\n"
+                            f"ANHGOC {code}  → đăng VIDEO GỐC VinFast (khi thay logo bị lỗi)\n"
+                            f"HEN {code} 16:30  → hẹn giờ đăng\nXEP {code}  → tự xếp khung giờ vàng")
+    return True
 
 
 def _usage(st):
@@ -430,7 +508,11 @@ def fetch_new(st):
     for post in todo:
         try:
             if post["is_video"]:
-                zalo.broadcast(f"🎬 VinFast vừa đăng bài VIDEO (chưa hỗ trợ tự động):\n{post['url']}")
+                if not config.VIDEO_ENABLED:
+                    zalo.broadcast(f"🎬 VinFast vừa đăng bài VIDEO (chưa bật xử lý video):\n{post['url']}")
+                elif make_video_draft(st, post):
+                    d["count"] += 1
+                    u["usd"] = round(u["usd"] + config.PRICE_VIDEO, 4)
             elif not post["text"] and not post["images"]:
                 pass
             else:

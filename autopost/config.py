@@ -38,6 +38,10 @@ APIFY_INPUT_JSON = env("APIFY_INPUT_JSON")  # VD: {"pageUrls":["{URL}"],"maxPost
 PHOTO_ACTOR = env("PHOTO_ACTOR", "apify~facebook-photos-scraper")  # lấy ảnh gốc độ phân giải cao
 PHOTO_INPUT_JSON = env("PHOTO_INPUT_JSON")  # VD: {"startUrls":[{"url":"{URL}"}],"resultsLimit":{LIMIT}}
 PHOTO_LIMIT = int(env("PHOTO_LIMIT", "8"))
+VIDEO_ENABLED = env("VIDEO_ENABLED", "1") == "1"   # xử lý bài video/Reels
+VIDEO_ACTOR = env("VIDEO_ACTOR", "hasnainnisar67~facebook-downloader")
+VIDEO_INPUT_JSON = env("VIDEO_INPUT_JSON", '{"videoUrls":["{URL}"]}')
+VIDEO_MAX_SEC = int(env("VIDEO_MAX_SEC", "180"))     # bỏ qua video dài hơn (giây)
 FETCH_LIMIT = int(env("FETCH_LIMIT", "3"))               # số bài mới nhất lấy mỗi lần
 FETCH_INTERVAL_MIN = int(env("FETCH_INTERVAL_MIN", "180"))  # bao lâu quét page VinFast 1 lần
 OPENAI_API_KEY = env("OPENAI_API_KEY")
@@ -56,6 +60,7 @@ MAX_DRAFTS_PER_DAY = int(env("MAX_DRAFTS_PER_DAY", "10"))     # số bản nháp
 MAX_POSTS_PER_DAY = int(env("MAX_POSTS_PER_DAY", "5"))        # số bài ĐĂNG lên page tối đa / ngày
 APIFY_BUDGET_USD = float(env("APIFY_BUDGET_USD", "4.5"))      # ngân sách Apify ước tính / tháng
 PRICE_POST = float(env("PRICE_POST", "0.005"))                # USD / bài (công cụ lấy bài, gói Free)
+PRICE_VIDEO = float(env("PRICE_VIDEO", "0.002"))               # USD / video (công cụ tải video)
 PRICE_PHOTO = float(env("PRICE_PHOTO", "0.003"))              # USD / ảnh (công cụ lấy ảnh HD)
 # --- Hẹn giờ đăng ---
 POST_SLOTS = [x.strip() for x in env("POST_SLOTS", "07:30,11:30,17:00,20:30").split(",") if x.strip()]  # khung giờ vàng (giờ VN)

@@ -28,7 +28,7 @@ def _norm(t):
 def classify(post):
     """Trả về (loại, lý_do). loại: 'uu_tien' | 'thuong' | 'bo_qua'."""
     t = _norm(post.get("text", ""))
-    if post.get("is_video"):
+    if post.get("is_video") and not config.VIDEO_ENABLED:
         return "bo_qua", "bài video"
     if not t.strip() and not post.get("images"):
         return "bo_qua", "bài trống"
@@ -59,7 +59,7 @@ def pick(posts):
         tagged.append(p)
     tagged.sort(key=lambda p: rank[p["kind"]])
     if mode == "tat_ca":
-        keep = [p for p in tagged if p["kind"] != "bo_qua" or p.get("is_video")]
+        keep = [p for p in tagged if p["kind"] != "bo_qua"]
     else:  # uu_tien: chỉ làm bài xe + ưu đãi/thông số
         keep = [p for p in tagged if p["kind"] == "uu_tien"]
     drop = [p for p in tagged if p not in keep]

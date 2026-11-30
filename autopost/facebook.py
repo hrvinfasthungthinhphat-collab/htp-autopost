@@ -1,5 +1,6 @@
 """Đăng bài lên các fanpage của đại lý qua Meta Graph API chính thức."""
 import json
+from pathlib import Path
 import requests
 
 from . import config
@@ -57,3 +58,43 @@ def post_status(page, post_id):
     r = requests.get(_g(post_id), params={"fields": "is_published,scheduled_publish_time",
                                           "access_token": page["token"]}, timeout=60)
     return _check(r)
+
+
+def _gv(path):
+    return f"https://graph-video.facebook.com/{config.GRAPH_VERSION}/{path}"
+
+
+def publish_video(page, path, message, when=None, as_reel=False):
+    """Đăng video lên page. as_reel=True: đăng dạng Reels (video dọc 9:16); ngược lại: video thường.
+    when: datetime UTC để hẹn giờ. Trả về (id, link, loại)."""
+    if as_reel:
+        st = _check(requests.post(_g(f"{page['id']}/video_reels"),
+                                  data={"upload_phase": "start", "access_token": page["token"]}, timeout=60))
+        vid = st["video_id"]
+        size = Path(path).stat().st_size
+        with open(path, "rb") as f:
+            up = requests.post(st.get("upload_url") or f"https://rupload.facebook.com/video-upload/{config.GRAPH_VERSION}/{vid}",
+                               headers={"Authorization": f"OAuth {page['token']}", "offset": "0",
+                                        "file_size": str(size)}, data=f, timeout=600)
+        _check(up)
+        data = {"access_token": page["token"], "video_id": vid, "upload_phase": "finish",
+                "description": message, "video_state": "PUBLISHED"}
+        if when is not None:
+            data["video_state"] = "SCHEDULED"
+            data["scheduled_publish_time"] = str(int(when.timestamp()))
+        _check(requests.post(_g(f"{page['id']}/video_reels"), data=data, timeout=120))
+        return vid, f"https://www.facebook.com/reel/{vid}", "reel"
+    data = {"description": message, "access_token": page["token"]}
+    if when is not None:
+        data["published"] = "false"
+        data["scheduled_publish_time"] = str(int(when.timestamp()))
+        data["unpublished_content_type"] = "SCHEDULED"
+    with open(path, "rb") as f:
+        r = requests.post(_gv(f"{page['id']}/videos"), data=data, files={"source": f}, timeout=900)
+    vid = _check(r)["id"]
+    return vid, f"https://www.facebook.com/{page['id']}/videos/{vid}", "video"
+
+
+def video_published(page, video_id):
+    r = requests.get(_g(video_id), params={"fields": "published", "access_token": page["token"]}, timeout=60)
+    return bool(_check(r).get("published"))

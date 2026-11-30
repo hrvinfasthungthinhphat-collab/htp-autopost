@@ -228,7 +228,7 @@ def _smooth_fill(rgb, x0, y0, x1, y1):
     return big[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
 
 
-def _erase(rgb, mask, h):
+def _erase(rgb, mask, h, force=None, info=None):
     """Xóa logo VinFast.
     - Nền phẳng / chuyển màu: lấp cả khung bằng nội suy 4 cạnh (sạch, không vệt).
     - Nền nhiều chi tiết: chỉ vá các nét logo (giữ họa tiết nền xung quanh)."""
@@ -251,6 +251,15 @@ def _erase(rgb, mask, h):
     reg = rgb[y0:y1, x0:x1].astype(np.float32)
     coons = _smooth_fill(rgb, x0, y0, x1, y1)
     fill = coons
+    if force is not None:                      # video: dùng cùng 1 cách lấp cho mọi khung hình (không nhấp nháy)
+        if force.get("stroke") is not None:
+            return cv2.inpaint(rgb, force["stroke"], max(3, int(h * 0.15)), cv2.INPAINT_TELEA)
+        if force.get("sy0") is not None:
+            strip = rgb[force["sy0"]:force["sy0"] + bh, x0:x1][::-1].astype(np.float32)
+            fill = strip + (coons - cv2.GaussianBlur(strip, (0, 0), max(4, bh / 3)))
+        out[y0:y1, x0:x1] = (reg * (1 - a) + fill.clip(0, 255) * a).astype(np.uint8)
+        return out
+    chosen = None
     if texture >= 1.0:
         # nền nhiều chi tiết: mượn họa tiết từ dải bên dưới/bên trên — chỉ khi dải đó KHÔNG có chữ
         cmap = _contrast(rgb)
@@ -263,9 +272,31 @@ def _erase(rgb, mask, h):
             if best is None or txt < best[0]:
                 best = (txt, sy0)
         if best and best[0] < 0.01:
+            chosen = best[1]
             strip = rgb[best[1]:best[1] + bh, x0:x1][::-1].astype(np.float32)
             fill = strip + (coons - cv2.GaussianBlur(strip, (0, 0), max(4, bh / 3)))
+        else:
+            # không có dải nền sạch: chỉ vá đúng nét logo, giữ nguyên họa tiết cây/nhà xung quanh
+            # chỉ lấy nét cùng "chiều sáng" với logo (chữ trắng trên nền tối hoặc ngược lại), bỏ lá cây/vân nền
+            top = rgb[: min(H, y1 + 2 * bh), :]
+            k = min(255, (min(top.shape[:2]) // 2) | 1)
+            bg = cv2.medianBlur(np.ascontiguousarray(top), k).astype(np.int16)
+            sd = (top.astype(np.int16) - bg).mean(axis=2)[y0:y1, x0:x1]
+            pol = 1 if np.percentile(sd, 97) > -np.percentile(sd, 3) else -1
+            sm = np.zeros(mask.shape, np.uint8)
+            sm[y0:y1, x0:x1] = (sd * pol > 45).astype(np.uint8)
+            n, lab, stt, _ = cv2.connectedComponentsWithStats(sm, 8)
+            for j in range(1, n):                      # bỏ chấm nhiễu li ti
+                if stt[j][4] < max(4, (h * h) // 400):
+                    sm[lab == j] = 0
+            d = max(3, int(h * 0.07)) | 1
+            sm = cv2.dilate(sm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))) * 255
+            if info is not None:
+                info["sy0"], info["stroke"] = None, sm
+            return cv2.inpaint(rgb, sm, max(3, int(h * 0.15)), cv2.INPAINT_TELEA)
     out[y0:y1, x0:x1] = (reg * (1 - a) + fill.clip(0, 255) * a).astype(np.uint8)
+    if info is not None:
+        info["sy0"] = chosen
     return out
 
 
@@ -274,7 +305,7 @@ def _busy(fg, x0, y0, x1, y1, margin=0):
     return reg.size and reg.mean() > 0.002
 
 
-def replace_logo(img: Image.Image, logos=None):
+def replace_logo(img: Image.Image, logos=None, plan=None):
     """Trả về (ảnh_mới, mức_tin_cậy): 'mau' | 'hinh' | 'khong_thay'.
 
     Tầng 1: so khớp mẫu logo VinFast thật (chính xác nhất).
@@ -296,7 +327,8 @@ def replace_logo(img: Image.Image, logos=None):
         mask, (bx0, by0, bx1, by1) = _logo_mask(rgb, (x, y, w, h))
         if found["kind"] == "hinh" and found.get("mask") is not None:
             mask |= cv2.dilate(found["mask"], np.ones((5, 5), np.uint8))
-        clean = _erase(rgb, mask, h)
+        einfo = {}
+        clean = _erase(rgb, mask, h, info=einfo)
         # kiểm tra sót: còn khớp logo VinFast ở gần chỗ cũ -> xóa thêm lần 2
         again = match_vinfast(clean, min_score=0.55)
         if again and abs(again["x"] - x) < w and abs(again["y"] - y) < 2 * h:
@@ -331,7 +363,21 @@ def replace_logo(img: Image.Image, logos=None):
     lg = (dark if bright >= 140 else light).resize((lw, lh), Image.LANCZOS)
     out = Image.fromarray(rgb)
     out.paste(lg, (ax, ay), lg)
+    if plan is not None:
+        plan.update({"found": bool(found), "kind": found["kind"] if found else "khong_thay",
+                     "mask": mask if found else None, "h": found["h"] if found else 0,
+                     "erase": einfo if found else None, "logo": lg, "ax": ax, "ay": ay,
+                     "box": (found["x"], found["y"], found["w"], found["h"]) if found else None})
     return out, (found["kind"] if found else "khong_thay")
+
+
+def apply_plan(rgb, plan, erase=True):
+    """Áp dụng kế hoạch thay logo (tính từ 1 khung hình) cho khung hình khác của video."""
+    if erase and plan.get("mask") is not None:
+        rgb = _erase(rgb, plan["mask"], plan["h"], force=plan["erase"])
+    out = Image.fromarray(rgb)
+    out.paste(plan["logo"], (plan["ax"], plan["ay"]), plan["logo"])
+    return np.asarray(out)
 
 
 TARGET = 2048  # Facebook giữ chất lượng tốt nhất với ảnh cạnh dài 2048px
