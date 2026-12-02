@@ -123,18 +123,6 @@
         "https://scontent-iad3-1.xx.fbcdn.net/v/t39.99422-6/938412249_1156001303498135_2371066733777415874_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s1122x1402&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bm0aJok4aaAQ7kNvwEqVz6A&_nc_oc=AdpuhsaJVPfzCASqTYmnGMs-bdCuk5KRuAZL-_XWldwFtt2bvDDNHZi6EJqHW4jx9Eo&_nc_zt=14&_nc_ht=scontent-iad3-1.xx&_nc_gid=Tdpm0xoMtqZdhdHmJ8BHMw&_nc_ss=70389&oh=00_AQX7o5rJ1Oc0Z4T-Ze-s1NAIRZ6jDrTjV77CnXZKtM36_g&oe=6B1457C1"
       ],
       "created": "2026-12-01T06:37:19.239831+00:00"
-    },
-    "127": {
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 818074074,
-      "asset_goc": 818074074,
-      "source_id": "1472688901746026",
-      "source_url": "https://www.facebook.com/reel/2336345147188254/",
-      "message": "CHỈ CÒN 18 NGÀY – CHỐT VF 6, ĐÓN TRỌN ƯU ĐÃI CUỐI NĂM 🚙⚡\n \nCơ hội sở hữu mẫu SUV điện mạnh mẽ, năng động dành cho gia đình trẻ đang bước vào chặng cuối. Đến hết 19/12/2026, khách hàng có thể sở hữu VinFast VF 6 chỉ từ 587 triệu đồng* cùng chính sách ưu đãi hấp dẫn.\nNgồi sau vô-lăng chiếc SUV này, anh chị sẽ cảm nhận rõ sự thảnh thơi nhờ khoang nội thất rộng rãi, thao tác lái mượt mà và loạt tiện ích thông minh luôn sẵn sàng hỗ trợ trên mọi cung đường.\n \n⏳ Khoảng thời gian nước rút tính bằng 18 ngày\n*Mức giá áp dụng theo chương trình ưu đãi và các điều kiện, điều khoản hiện hành.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-01T15:43:29.909344+00:00"
     }
   },
   "zalo_done": [
@@ -246,7 +234,9 @@
     "row107",
     "row108",
     "row109",
-    "row110"
+    "row110",
+    "row111",
+    "row112"
   ],
   "seen": [
     "1458042346544015",
@@ -386,7 +376,7 @@
     "1472584501756466",
     "1472688901746026"
   ],
-  "inbox_since": 110,
+  "inbox_since": 112,
   "last_fetch": "2026-12-01T22:06:07.546371+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -431,8 +421,7 @@
     "2026-11-29": 6,
     "2026-11-30": 5,
     "2026-12-01": 10,
-    "2026-12-02": 4,
-    "2026-11-20": 2
+    "2026-12-02": 5
   },
   "post_times": [
     "2026-11-30T01:00:00+00:00",
@@ -453,7 +442,8 @@
     "2026-12-02T02:00:00+00:00",
     "2026-12-02T07:00:00+00:00",
     "2026-12-02T08:00:00+00:00",
-    "2026-12-02T03:00:00+00:00"
+    "2026-12-02T03:00:00+00:00",
+    "2026-12-02T00:21:45.029072+00:00"
   ],
   "scheduled": {
     "124": {
