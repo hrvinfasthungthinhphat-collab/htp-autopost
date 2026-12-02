@@ -163,18 +163,6 @@
         "https://scontent-mia3-3.xx.fbcdn.net/v/t39.99422-6/931427470_1507614817932558_5582675590890069360_n.png?stp=dst-jpg_tt6&cstp=mx1504x1203&ctp=s1504x1203&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=k_QnFcGMcrkQ7kNvwHYlIcE&_nc_oc=AdqyK4RadA4buXn3NVW8buGbeylWFF6xjtRT0BFz5ZcUvryFecNWGOvtGwBa0VoKYHHhEGpEEUeUOsFNMX0AxCVz&_nc_zt=14&_nc_ht=scontent-mia3-3.xx&_nc_gid=J5XRkQoqxdf2IJ-XfvM5yw&_nc_ss=70389&oh=00_AQW3RvvJzJ-7Jv2pSOK9YenMsgnA902Q9w5uSqPZePg-2A&oe=6B15FB8D"
       ],
       "created": "2026-12-02T13:10:27.432276+00:00"
-    },
-    "142": {
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 823013269,
-      "asset_goc": 823013269,
-      "source_id": "1473743511640565",
-      "source_url": "https://www.facebook.com/reel/1496862979260862/",
-      "message": "Chẳng cần phải đắn đo quá nhiều về bài toán chi phí nuôi xe mỗi tháng khi bạn chọn đồng hành cùng một dòng SUV cỡ lớn chạy điện. Khoản tiền đổ vào năng lượng nay đã được thu gọn đáng kể, giúp chủ nhân thoải mái tận hưởng trọn vẹn từng cung đường mà chẳng hề bận lòng về hóa đơn nhiên liệu mỗi khi đến kỳ thanh toán. \n\nBước vào khoang cabin, một thế giới tiện nghi hạng sang mở ra với không gian rộng rãi tuyệt đối, kết hợp cùng ngoại hình bề thế và khối động cơ uy lực mang lại những cú bứt tốc mượt mà, đầy tự tin. Đây thực sự là khoản đầu tư xứng tầm cho những ai đang tìm kiếm một phương án di chuyển vừa kinh tế, vừa thể hiện trọn vẹn khí chất dẫn đầu.\n\n(*) Hình ảnh mang tính minh họa, được tạo bởi AI.\n\nHãy ghé ngay showroom của chúng tôi hôm nay để tự mình cầm lái và cảm nhận trọn vẹn chất lượng đỉnh cao từ mẫu xe đầu bảng này nhé!\n\n#VF9 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-02T16:07:47.599852+00:00"
     }
   },
   "zalo_done": [
@@ -299,7 +287,8 @@
     "row120",
     "row121",
     "row122",
-    "row123"
+    "row123",
+    "row124"
   ],
   "seen": [
     "1458042346544015",
@@ -455,7 +444,7 @@
     "1473688941646022",
     "1473743511640565"
   ],
-  "inbox_since": 123,
+  "inbox_since": 124,
   "last_fetch": "2026-12-02T22:06:13.047366+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -500,8 +489,7 @@
     "2026-11-30": 5,
     "2026-12-01": 10,
     "2026-12-02": 10,
-    "2026-12-03": 5,
-    "2026-11-20": 2
+    "2026-12-03": 6
   },
   "post_times": [
     "2026-12-01T07:00:00+00:00",
@@ -528,7 +516,8 @@
     "2026-12-03T10:00:00+00:00",
     "2026-12-03T03:00:00+00:00",
     "2026-12-03T09:00:00+00:00",
-    "2026-12-02T13:13:39.554209+00:00"
+    "2026-12-02T13:13:39.554209+00:00",
+    "2026-12-03T00:00:00+00:00"
   ],
   "scheduled": {
     "134": {
@@ -609,6 +598,21 @@
       "as_reel": false,
       "asset_id": null,
       "asset_goc": null
+    },
+    "142": {
+      "when": "2026-12-03T00:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "4498385033745395",
+        "1043219388877425": "1662182748729101",
+        "1050617144799590": "1820058435880527"
+      },
+      "message": "Chẳng cần phải đắn đo quá nhiều về bài toán chi phí nuôi xe mỗi tháng khi bạn chọn đồng hành cùng một dòng SUV cỡ lớn chạy điện. Khoản tiền đổ vào năng lượng nay đã được thu gọn đáng kể, giúp chủ nhân thoải mái tận hưởng trọn vẹn từng cung đường mà chẳng hề bận lòng về hóa đơn nhiên liệu mỗi khi đến kỳ thanh toán. \n\nBước vào khoang cabin, một thế giới tiện nghi hạng sang mở ra với không gian rộng rãi tuyệt đối, kết hợp cùng ngoại hình bề thế và khối động cơ uy lực mang lại những cú bứt tốc mượt mà, đầy tự tin. Đây thực sự là khoản đầu tư xứng tầm cho những ai đang tìm kiếm một phương án di chuyển vừa kinh tế, vừa thể hiện trọn vẹn khí chất dẫn đầu.\n\n(*) Hình ảnh mang tính minh họa, được tạo bởi AI.\n\nHãy ghé ngay showroom của chúng tôi hôm nay để tự mình cầm lái và cảm nhận trọn vẹn chất lượng đỉnh cao từ mẫu xe đầu bảng này nhé!\n\n#VF9 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [],
+      "source_url": "https://www.facebook.com/reel/1496862979260862/",
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 823013269,
+      "asset_goc": 823013269
     }
   }
 }
