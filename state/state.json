@@ -163,26 +163,6 @@
         "https://scontent-mia3-3.xx.fbcdn.net/v/t39.99422-6/931427470_1507614817932558_5582675590890069360_n.png?stp=dst-jpg_tt6&cstp=mx1504x1203&ctp=s1504x1203&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=k_QnFcGMcrkQ7kNvwHYlIcE&_nc_oc=AdqyK4RadA4buXn3NVW8buGbeylWFF6xjtRT0BFz5ZcUvryFecNWGOvtGwBa0VoKYHHhEGpEEUeUOsFNMX0AxCVz&_nc_zt=14&_nc_ht=scontent-mia3-3.xx&_nc_gid=J5XRkQoqxdf2IJ-XfvM5yw&_nc_ss=70389&oh=00_AQW3RvvJzJ-7Jv2pSOK9YenMsgnA902Q9w5uSqPZePg-2A&oe=6B15FB8D"
       ],
       "created": "2026-12-02T13:10:27.432276+00:00"
-    },
-    "143": {
-      "source_id": "1474256121589304",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02tzxEdCyPUz3DpgXJRY8Ne2pNGwXUwBupw4KtpGzQSkZHshCo1s8hvdvgRjiJxkfMl",
-      "message": "Khoản đầu tư thông minh cho nhu cầu đi lại hàng ngày chính là một phương tiện vừa vặn túi tiền, chi phí sử dụng cực kỳ \"dễ thở\" mà vẫn đem lại sự tiện nghi trọn vẹn. 🚗\n\nSở hữu chiều dài 3.090 mm, VF 2 mở ra giải pháp di chuyển kinh tế và linh hoạt vượt trội:\n✨ Luồn lách êm ru qua từng ngõ phố đông đúc, giảm thiểu tối đa rủi ro va quẹt\n✨ Ghép xe gọn gàng, nhanh chóng vào những khoảng trống eo hẹp nơi công sở\n\nĐến hết ngày 19.12.2026, khách hàng sở hữu VinFast VF 2 được hưởng ưu đãi chuyển đổi xanh 3%.*\n\nĐể tận tay trải nghiệm sự tiện dụng và độ linh hoạt ấn tượng trên cung đường thực tế, bạn chỉ cần nhắn tin cho đội ngũ chúng mình để giữ lịch lái thử ngay hôm nay!\n\n(*) Chương trình áp dụng có điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n\n#VinFast #VF2 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104787888539288"
-        ],
-        "1043219388877425": [
-          "122145945230809607"
-        ],
-        "1050617144799590": [
-          "122138976278984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932171761_2485265242002766_5873961799292331000_n.png?stp=dst-jpg_tt6&cstp=mx1673x1338&ctp=s1673x1338&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=zn9AooEBvm4Q7kNvwE0iAm1&_nc_oc=AdptB2ZXbt9vJty3y72U9QJbi5VVAbrPlL15av-M-X6QthZO1zvofFXlFN2jmV_Wl8cnrwFMYPyaDva7ciOelkH7&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=jfyt6lPo60ypEoSJCQYRbQ&_nc_ss=70389&oh=00_AQVq7Ucbn2x2rQerU51J9DvrlBG8u-MHRMrQD9AyfAvOeg&oe=6B16897F"
-      ],
-      "created": "2026-12-03T01:06:23.366780+00:00"
     }
   },
   "zalo_done": [
@@ -308,7 +288,8 @@
     "row121",
     "row122",
     "row123",
-    "row124"
+    "row124",
+    "row125"
   ],
   "seen": [
     "1458042346544015",
@@ -465,7 +446,7 @@
     "1473743511640565",
     "1474256121589304"
   ],
-  "inbox_since": 124,
+  "inbox_since": 125,
   "last_fetch": "2026-12-03T01:06:23.366780+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -510,12 +491,10 @@
     "2026-11-30": 5,
     "2026-12-01": 10,
     "2026-12-02": 10,
-    "2026-12-03": 6,
-    "2026-11-20": 2
+    "2026-12-03": 7
   },
   "post_times": [
     "2026-12-01T07:00:00+00:00",
-    "2026-12-01T01:00:00+00:00",
     "2026-12-01T02:00:00+00:00",
     "2026-12-01T03:00:00+00:00",
     "2026-12-01T04:00:00+00:00",
@@ -539,7 +518,8 @@
     "2026-12-03T03:00:00+00:00",
     "2026-12-03T09:00:00+00:00",
     "2026-12-02T13:13:39.554209+00:00",
-    "2026-12-03T00:00:00+00:00"
+    "2026-12-03T00:00:00+00:00",
+    "2026-12-03T04:30:00+00:00"
   ],
   "scheduled": {
     "134": {
@@ -616,6 +596,23 @@
         "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/939743052_1858476008800841_6341996264317141308_n.png?stp=dst-jpg_tt6&cstp=mx1921x1440&ctp=s1921x1440&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=pHoMlepoj98Q7kNvwFx9q7t&_nc_oc=AdoWSw4OWhb71oSc1ToOOv3E1aIrEwJK0-y5QqLMWIS69HbuVqH8P1cbBnoXDj8CCs4&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=4MV_9M3xLane95mCjpCfIw&_nc_ss=70389&oh=00_AQUkUiPErremNOqPF94aIf-J_9bWZPXdYCF0OIR5NsQHzQ&oe=6B15D9C3"
       ],
       "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0uG2PVAPMByiwiViexVhxmBGmMZmvTRtRKqNEuVViF2NQVduG2L7WuBNC2LjqCZBPl",
+      "type": "photo",
+      "as_reel": false,
+      "asset_id": null,
+      "asset_goc": null
+    },
+    "143": {
+      "when": "2026-12-03T04:30:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1095519086975480_122104788080539288",
+        "1043219388877425": "1043219388877425_122145945440809607",
+        "1050617144799590": "1050617144799590_122138976512984098"
+      },
+      "message": "Khoản đầu tư thông minh cho nhu cầu đi lại hàng ngày chính là một phương tiện vừa vặn túi tiền, chi phí sử dụng cực kỳ \"dễ thở\" mà vẫn đem lại sự tiện nghi trọn vẹn. 🚗\n\nSở hữu chiều dài 3.090 mm, VF 2 mở ra giải pháp di chuyển kinh tế và linh hoạt vượt trội:\n✨ Luồn lách êm ru qua từng ngõ phố đông đúc, giảm thiểu tối đa rủi ro va quẹt\n✨ Ghép xe gọn gàng, nhanh chóng vào những khoảng trống eo hẹp nơi công sở\n\nĐến hết ngày 19.12.2026, khách hàng sở hữu VinFast VF 2 được hưởng ưu đãi chuyển đổi xanh 3%.*\n\nĐể tận tay trải nghiệm sự tiện dụng và độ linh hoạt ấn tượng trên cung đường thực tế, bạn chỉ cần nhắn tin cho đội ngũ chúng mình để giữ lịch lái thử ngay hôm nay!\n\n(*) Chương trình áp dụng có điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n\n#VinFast #VF2 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [
+        "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932171761_2485265242002766_5873961799292331000_n.png?stp=dst-jpg_tt6&cstp=mx1673x1338&ctp=s1673x1338&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=zn9AooEBvm4Q7kNvwE0iAm1&_nc_oc=AdptB2ZXbt9vJty3y72U9QJbi5VVAbrPlL15av-M-X6QthZO1zvofFXlFN2jmV_Wl8cnrwFMYPyaDva7ciOelkH7&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=jfyt6lPo60ypEoSJCQYRbQ&_nc_ss=70389&oh=00_AQVq7Ucbn2x2rQerU51J9DvrlBG8u-MHRMrQD9AyfAvOeg&oe=6B16897F"
+      ],
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02tzxEdCyPUz3DpgXJRY8Ne2pNGwXUwBupw4KtpGzQSkZHshCo1s8hvdvgRjiJxkfMl",
       "type": "photo",
       "as_reel": false,
       "asset_id": null,
