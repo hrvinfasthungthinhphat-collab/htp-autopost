@@ -183,26 +183,6 @@
       "photo_ids": {},
       "src_images": [],
       "created": "2026-12-03T10:06:10.651437+00:00"
-    },
-    "150": {
-      "source_id": "1474630818218501",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0EzmSPDhMUNdUt2WFPTNSEYjd3rb1YnkpLseXQ8hhayrNAcnngTNEgx926PtZN1cdl",
-      "message": "Nhiều anh em làm dịch vụ vận tải cứ than thở rằng tiền nhiên liệu dạo này ngốn kha khá doanh thu mỗi tháng. Muốn đổi xe để nhẹ gánh chi phí, tối ưu hóa lợi nhuận mà vẫn đảm bảo sự thoải mái cho hành khách thì chuyển qua xe điện chính là bước đi rất đáng cân nhắc.\n\nMẫu VinFast VF Limo Green sinh ra là để giải quyết bài toán kinh tế ấy cho bác tài. Không chỉ ghi điểm nhờ khả năng di chuyển linh hoạt từ phố thị đến các chuyến đưa đón sân bay, xe còn mang lại sự yên tâm tuyệt đối về năng lượng. Cụ thể với tầm hoạt động ấn tượng lên tới 450 km/lần sạc*, các bác tài hoàn toàn tự tin nhận cuốc xa, chủ động sắp xếp thời gian sạc pin dọc đường nhờ hạ tầng trạm sạc đang hiện diện khắp nơi. \n\nĐầu tư một lần, nhẹ ví dài lâu, công việc kinh doanh từ nay cứ thế tiến bước. \n\n(*) Quãng đường theo tiêu chuẩn NEDC. \n\n#VFLimoGreen #VinFastHungThinhPhat #VinFastThaiBinh\n\nMời anh em ghé đại lý ngay hôm nay để trực tiếp trải nghiệm và nhận tư vấn chi tiết!\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104798658539288"
-        ],
-        "1043219388877425": [
-          "122145999728809607"
-        ],
-        "1050617144799590": [
-          "122139019370984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-phx1-1.xx.fbcdn.net/v/t39.99422-6/935721333_1539007604953451_4268905885901410143_n.png?stp=dst-jpg_tt6&cstp=mx1120x1404&ctp=s1120x1404&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ecrhPsRvvrEQ7kNvwG0qIRJ&_nc_oc=AdqCsOJNz6zB-1PH0HjPfxou_hJE5e4xG0qGe7TEWeoO1elSq8obOpVKdunGMAFWYU4&_nc_zt=14&_nc_ht=scontent-phx1-1.xx&_nc_gid=kpsGsBJxyvNq2-cAxQXgvw&_nc_ss=70389&oh=00_AQXNrPM7h1vJjCOEP5rxAA5M27O82YyplMim6pGmyAjBeQ&oe=6B171B9A"
-      ],
-      "created": "2026-12-03T10:06:10.651437+00:00"
     }
   },
   "zalo_done": [
@@ -332,7 +312,8 @@
     "row125",
     "row126",
     "row127",
-    "row128"
+    "row128",
+    "row129"
   ],
   "seen": [
     "1458042346544015",
@@ -498,7 +479,7 @@
     "1474617911553125",
     "1474630818218501"
   ],
-  "inbox_since": 128,
+  "inbox_since": 129,
   "last_fetch": "2026-12-03T10:06:10.651437+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -543,8 +524,7 @@
     "2026-12-01": 10,
     "2026-12-02": 10,
     "2026-12-03": 8,
-    "2026-12-04": 2,
-    "2026-11-20": 2
+    "2026-12-04": 3
   },
   "post_times": [
     "2026-12-01T07:00:00+00:00",
@@ -575,7 +555,8 @@
     "2026-12-03T04:30:00+00:00",
     "2026-12-03T06:30:00+00:00",
     "2026-12-04T01:00:00+00:00",
-    "2026-12-04T02:00:00+00:00"
+    "2026-12-04T02:00:00+00:00",
+    "2026-12-04T07:00:00+00:00"
   ],
   "scheduled": {
     "134": {
@@ -639,6 +620,23 @@
       "as_reel": false,
       "asset_id": 825997713,
       "asset_goc": 825997713
+    },
+    "150": {
+      "when": "2026-12-04T07:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1095519086975480_122104798808539288",
+        "1043219388877425": "1043219388877425_122146000130809607",
+        "1050617144799590": "1050617144799590_122139019676984098"
+      },
+      "message": "Nhiều anh em làm dịch vụ vận tải cứ than thở rằng tiền nhiên liệu dạo này ngốn kha khá doanh thu mỗi tháng. Muốn đổi xe để nhẹ gánh chi phí, tối ưu hóa lợi nhuận mà vẫn đảm bảo sự thoải mái cho hành khách thì chuyển qua xe điện chính là bước đi rất đáng cân nhắc.\n\nMẫu VinFast VF Limo Green sinh ra là để giải quyết bài toán kinh tế ấy cho bác tài. Không chỉ ghi điểm nhờ khả năng di chuyển linh hoạt từ phố thị đến các chuyến đưa đón sân bay, xe còn mang lại sự yên tâm tuyệt đối về năng lượng. Cụ thể với tầm hoạt động ấn tượng lên tới 450 km/lần sạc*, các bác tài hoàn toàn tự tin nhận cuốc xa, chủ động sắp xếp thời gian sạc pin dọc đường nhờ hạ tầng trạm sạc đang hiện diện khắp nơi. \n\nĐầu tư một lần, nhẹ ví dài lâu, công việc kinh doanh từ nay cứ thế tiến bước. \n\n(*) Quãng đường theo tiêu chuẩn NEDC. \n\n#VFLimoGreen #VinFastHungThinhPhat #VinFastThaiBinh\n\nMời anh em ghé đại lý ngay hôm nay để trực tiếp trải nghiệm và nhận tư vấn chi tiết!\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [
+        "https://scontent-phx1-1.xx.fbcdn.net/v/t39.99422-6/935721333_1539007604953451_4268905885901410143_n.png?stp=dst-jpg_tt6&cstp=mx1120x1404&ctp=s1120x1404&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ecrhPsRvvrEQ7kNvwG0qIRJ&_nc_oc=AdqCsOJNz6zB-1PH0HjPfxou_hJE5e4xG0qGe7TEWeoO1elSq8obOpVKdunGMAFWYU4&_nc_zt=14&_nc_ht=scontent-phx1-1.xx&_nc_gid=kpsGsBJxyvNq2-cAxQXgvw&_nc_ss=70389&oh=00_AQXNrPM7h1vJjCOEP5rxAA5M27O82YyplMim6pGmyAjBeQ&oe=6B171B9A"
+      ],
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0EzmSPDhMUNdUt2WFPTNSEYjd3rb1YnkpLseXQ8hhayrNAcnngTNEgx926PtZN1cdl",
+      "type": "photo",
+      "as_reel": false,
+      "asset_id": null,
+      "asset_goc": null
     }
   }
 }
