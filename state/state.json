@@ -191,18 +191,6 @@
         "https://scontent-lax7-1.xx.fbcdn.net/v/t39.99422-6/935667148_1683072146661447_7482857781515033874_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=a28KnNN45CcQ7kNvwHy2_lM&_nc_oc=AdoOzBjSOIuTuJsBFh6hiQMAWMJXQBJG9_23AmZY8QuN-yPsdRLNyybeeGC7uS6owWQjc-ou5n8hUO-XxPUZx_vQ&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=MPKHuTzFu_BJQksAMfJBTg&_nc_ss=70389&oh=00_AQWot0msHDm1gosd5v0wlJIfe3E3yM0s_MbeuuZAVlO2Qg&oe=6B16CF32"
       ],
       "created": "2026-12-03T07:06:18.338427+00:00"
-    },
-    "148": {
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 825997713,
-      "asset_goc": 825997713,
-      "source_id": "1474503934897856",
-      "source_url": "https://www.facebook.com/reel/4316686085132153/",
-      "message": "✨ VINFAST VF 9 – CHỈ CÒN 16 NGÀY ĐÓN NHẬN ƯU ĐÃI LÊN TỚI 76 TRIỆU ĐỒNG*\n \nNhững lựa chọn xứng tầm luôn cần một thời điểm thích hợp. Và cơ hội sở hữu VinFast VF 9 với ưu đãi hấp dẫn đang dần khép lại!\n\nNghĩ lại thời điểm còn đi xe xăng, mỗi lần chuẩn bị xuất phát đi xa là tôi lại thấy ngán ngẩm cảnh hít khói bụi, tiếng động cơ gầm rú và nhất là nỗi lo giá nhiên liệu cứ chực chờ leo thang. Thế mà từ ngày sang trọng đồng hành cùng VinFast VF 9, mọi thứ bước sang một trang hoàn toàn khác: những chuyến đi bỗng trở nên êm ru, nhẹ nhõm và thư thái đến lạ thường.\n\nSở hữu ngoại hình bề thế đầy uy quyền cùng những đường nét thiết kế chuẩn mực, mẫu SUV điện cỡ lớn này lập tức thu hút mọi ánh nhìn dù xuất hiện ở bất cứ đâu. Không chỉ dừng lại ở vẻ ngoài sang trọng, bên trong khoang cabin là một không gian tiện nghi đỉnh cao, được tinh chỉnh tỉ mỉ để mang đến những phút giây nghỉ ngơi xứng tầm cho những chủ nhân thành đạt trên mọi hành trình.\n\n🎁 Ưu đãi lên tới 76 triệu đồng* – cơ hội nâng tầm phong cách sống, khẳng định vị thế và tiên phong chuyển đổi xanh.\n⏳ CHỈ CÒN 16 NGÀY! Chương trình ưu đãi kết thúc vào 19/12/2026. Đừng bỏ lỡ cơ hội sở hữu VF 9 với chính sách hấp dẫn dịp cuối năm!\n\nVinFast VF 9 – Chuẩn di chuyển xanh của người thành đạt.\n\n(*) Ưu đãi áp dụng theo điều kiện và điều khoản của chương trình.\n#VinFast #VF9 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-03T07:06:18.338427+00:00"
     }
   },
   "zalo_done": [
@@ -331,7 +319,8 @@
     "row124",
     "row125",
     "row126",
-    "row127"
+    "row127",
+    "row128"
   ],
   "seen": [
     "1458042346544015",
@@ -494,7 +483,7 @@
     "1474483344899915",
     "1474503934897856"
   ],
-  "inbox_since": 127,
+  "inbox_since": 128,
   "last_fetch": "2026-12-03T07:06:18.338427+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -539,8 +528,7 @@
     "2026-12-01": 10,
     "2026-12-02": 10,
     "2026-12-03": 8,
-    "2026-12-04": 1,
-    "2026-11-20": 2
+    "2026-12-04": 2
   },
   "post_times": [
     "2026-12-01T07:00:00+00:00",
@@ -570,7 +558,8 @@
     "2026-12-03T00:00:00+00:00",
     "2026-12-03T04:30:00+00:00",
     "2026-12-03T06:30:00+00:00",
-    "2026-12-04T01:00:00+00:00"
+    "2026-12-04T01:00:00+00:00",
+    "2026-12-04T02:00:00+00:00"
   ],
   "scheduled": {
     "134": {
@@ -636,6 +625,21 @@
       "as_reel": false,
       "asset_id": 825457522,
       "asset_goc": 825457522
+    },
+    "148": {
+      "when": "2026-12-04T02:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "4414470438697311",
+        "1043219388877425": "1821471592414961",
+        "1050617144799590": "2339435633280260"
+      },
+      "message": "✨ VINFAST VF 9 – CHỈ CÒN 16 NGÀY ĐÓN NHẬN ƯU ĐÃI LÊN TỚI 76 TRIỆU ĐỒNG*\n \nNhững lựa chọn xứng tầm luôn cần một thời điểm thích hợp. Và cơ hội sở hữu VinFast VF 9 với ưu đãi hấp dẫn đang dần khép lại!\n\nNghĩ lại thời điểm còn đi xe xăng, mỗi lần chuẩn bị xuất phát đi xa là tôi lại thấy ngán ngẩm cảnh hít khói bụi, tiếng động cơ gầm rú và nhất là nỗi lo giá nhiên liệu cứ chực chờ leo thang. Thế mà từ ngày sang trọng đồng hành cùng VinFast VF 9, mọi thứ bước sang một trang hoàn toàn khác: những chuyến đi bỗng trở nên êm ru, nhẹ nhõm và thư thái đến lạ thường.\n\nSở hữu ngoại hình bề thế đầy uy quyền cùng những đường nét thiết kế chuẩn mực, mẫu SUV điện cỡ lớn này lập tức thu hút mọi ánh nhìn dù xuất hiện ở bất cứ đâu. Không chỉ dừng lại ở vẻ ngoài sang trọng, bên trong khoang cabin là một không gian tiện nghi đỉnh cao, được tinh chỉnh tỉ mỉ để mang đến những phút giây nghỉ ngơi xứng tầm cho những chủ nhân thành đạt trên mọi hành trình.\n\n🎁 Ưu đãi lên tới 76 triệu đồng* – cơ hội nâng tầm phong cách sống, khẳng định vị thế và tiên phong chuyển đổi xanh.\n⏳ CHỈ CÒN 16 NGÀY! Chương trình ưu đãi kết thúc vào 19/12/2026. Đừng bỏ lỡ cơ hội sở hữu VF 9 với chính sách hấp dẫn dịp cuối năm!\n\nVinFast VF 9 – Chuẩn di chuyển xanh của người thành đạt.\n\n(*) Ưu đãi áp dụng theo điều kiện và điều khoản của chương trình.\n#VinFast #VF9 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [],
+      "source_url": "https://www.facebook.com/reel/4316686085132153/",
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 825997713,
+      "asset_goc": 825997713
     }
   }
 }
