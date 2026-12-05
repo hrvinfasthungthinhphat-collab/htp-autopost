@@ -211,26 +211,6 @@
         "https://scontent-lga3-3.xx.fbcdn.net/v/t39.99422-6/931981853_4686654311616282_4334577380274524116_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=J-mRV5pOCkwQ7kNvwGOYy3U&_nc_oc=Adryr-zLRa5t6wKdXestBQZ8wm1U2vXUQpJH47ukDMn-z1zf-5ZO0AjLCjF0jD9s951vif66Q5vAyUUyjNZo9Qgs&_nc_zt=14&_nc_ht=scontent-lga3-3.xx&_nc_gid=HRrqiPScss4dm15JeO_4PQ&_nc_ss=70389&oh=00_AQWLY6Tlzznyt9RgZBuJ7eXRbvkcQD3YZj1fWu5_u0WKrA&oe=6B1827EA"
       ],
       "created": "2026-12-04T05:06:05.498459+00:00"
-    },
-    "166": {
-      "source_id": "1475769994771250",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02RHANQmQRsKGaisjzdc1AYeXBkEPzb3qvad4WAaXMWtWE5FRcXQPaRW3Nvo2AGo6tl",
-      "message": "Liệu chiếc xe nào có thể vừa luồn lách mượt mà qua những con phố đông đúc giờ cao điểm, lại vừa giúp chủ nhân cắt giảm tối đa chi phí xăng xe để tối ưu hóa biên độ lợi nhuận?\n\nCÒN 15 NGÀY SỞ HỮU VINFAST EC VAN ƯU ĐÃI 5%*\n\nGiải pháp hoàn hảo cho mùa cao điểm buôn bán chính là đây, khi bạn chọn đồng hành cùng VinFast EC Van. Dòng xe này mang lại sự linh hoạt tuyệt đối cho việc chuyên chở hàng hóa trong nội thành, đồng thời giải quyết triệt để bài toán tài chính nhờ khả năng tiết kiệm chi phí vận hành vượt trội qua từng cây số.\n\n▪️ Ưu đãi 5% đến hết ngày 19/12/2026.*\n▪️ Sở hữu xe với mức trả trước từ 0 đồng.*\n▪️ Miễn phí sạc tại hệ thống trạm sạc V-Green.*\nTrải nghiệm ngay sức mạnh và sự tiện lợi của mẫu xe này bằng cách đăng ký cầm lái trực tiếp tại showroom của chúng tôi.\n\n(*) Áp dụng có điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #ECVan #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122104834922539288"
-        ],
-        "1043219388877425": [
-          "122146188620809607"
-        ],
-        "1050617144799590": [
-          "122139134090984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-sea5-1.xx.fbcdn.net/v/t39.99422-6/935740782_1144252181559905_596718500191420782_n.png?stp=dst-jpg_tt6&cstp=mx2048x1482&ctp=s2048x1482&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=DgcntLf_jcgQ7kNvwFWQLHC&_nc_oc=Adrudhl-fU7Y3guuzkr8KkUbjlrQR-vkgWkCYX5qUT_UpsYVOmFnRAw6fpDlibSqCAo&_nc_zt=14&_nc_ht=scontent-sea5-1.xx&_nc_gid=8VRMDmfKEcgd97J4FKEXlA&_nc_ss=70389&oh=00_AQXOvB868W-T8iE1iC9Ll5MXwgkmrPgCfEzqt8tnrdGVSw&oe=6B18CA8B"
-      ],
-      "created": "2026-12-04T17:06:26.201662+00:00"
     }
   },
   "zalo_done": [
@@ -374,7 +354,8 @@
     "row139",
     "row140",
     "row141",
-    "row142"
+    "row142",
+    "row143"
   ],
   "seen": [
     "1458042346544015",
@@ -558,7 +539,7 @@
     "1475884738093109",
     "1475769994771250"
   ],
-  "inbox_since": 142,
+  "inbox_since": 143,
   "last_fetch": "2026-12-04T23:06:07.261720+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -603,8 +584,7 @@
     "2026-12-02": 10,
     "2026-12-03": 8,
     "2026-12-04": 7,
-    "2026-12-05": 7,
-    "2026-11-20": 2
+    "2026-12-05": 8
   },
   "post_times": [
     "2026-12-02T07:00:00+00:00",
@@ -633,7 +613,8 @@
     "2026-12-05T07:00:00+00:00",
     "2026-12-05T08:00:00+00:00",
     "2026-12-05T02:30:00+00:00",
-    "2026-12-05T10:00:00+00:00"
+    "2026-12-05T10:00:00+00:00",
+    "2026-12-05T05:00:00+00:00"
   ],
   "scheduled": {
     "158": {
@@ -750,6 +731,23 @@
         "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/936183857_1725966742421399_8305726253603941203_n.png?stp=dst-jpg_tt6&cstp=mx1350x1071&ctp=s1350x1071&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=liSIrenF98UQ7kNvwFOo9zt&_nc_oc=AdoatZ5sJ8Yq_Zkwb39LA-EtUwWLGNNPyBnHgIOvOnquHlDyodXjlNF_W6u7souum3A&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=4-T-cjDE0EM511Sp2BNAog&_nc_ss=70389&oh=00_AQUiO3Ofo9fGPrRA2WVi2J2g11yiIFUa0I0w1zaW03nBWA&oe=6B1886D3"
       ],
       "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0kRW8HkLKsZks8JkstW2A7X88zq5RMRrCFjL5jQrvAvF35o542EnadEJF7zEi7H1Dl",
+      "type": "photo",
+      "as_reel": false,
+      "asset_id": null,
+      "asset_goc": null
+    },
+    "166": {
+      "when": "2026-12-05T05:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1095519086975480_122104843064539288",
+        "1043219388877425": "1043219388877425_122146220036809607",
+        "1050617144799590": "1050617144799590_122139154298984098"
+      },
+      "message": "Liệu chiếc xe nào có thể vừa luồn lách mượt mà qua những con phố đông đúc giờ cao điểm, lại vừa giúp chủ nhân cắt giảm tối đa chi phí xăng xe để tối ưu hóa biên độ lợi nhuận?\n\nCÒN 15 NGÀY SỞ HỮU VINFAST EC VAN ƯU ĐÃI 5%*\n\nGiải pháp hoàn hảo cho mùa cao điểm buôn bán chính là đây, khi bạn chọn đồng hành cùng VinFast EC Van. Dòng xe này mang lại sự linh hoạt tuyệt đối cho việc chuyên chở hàng hóa trong nội thành, đồng thời giải quyết triệt để bài toán tài chính nhờ khả năng tiết kiệm chi phí vận hành vượt trội qua từng cây số.\n\n▪️ Ưu đãi 5% đến hết ngày 19/12/2026.*\n▪️ Sở hữu xe với mức trả trước từ 0 đồng.*\n▪️ Miễn phí sạc tại hệ thống trạm sạc V-Green.*\nTrải nghiệm ngay sức mạnh và sự tiện lợi của mẫu xe này bằng cách đăng ký cầm lái trực tiếp tại showroom của chúng tôi.\n\n(*) Áp dụng có điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #ECVan #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [
+        "https://scontent-sea5-1.xx.fbcdn.net/v/t39.99422-6/935740782_1144252181559905_596718500191420782_n.png?stp=dst-jpg_tt6&cstp=mx2048x1482&ctp=s2048x1482&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=DgcntLf_jcgQ7kNvwFWQLHC&_nc_oc=Adrudhl-fU7Y3guuzkr8KkUbjlrQR-vkgWkCYX5qUT_UpsYVOmFnRAw6fpDlibSqCAo&_nc_zt=14&_nc_ht=scontent-sea5-1.xx&_nc_gid=8VRMDmfKEcgd97J4FKEXlA&_nc_ss=70389&oh=00_AQXOvB868W-T8iE1iC9Ll5MXwgkmrPgCfEzqt8tnrdGVSw&oe=6B18CA8B"
+      ],
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02RHANQmQRsKGaisjzdc1AYeXBkEPzb3qvad4WAaXMWtWE5FRcXQPaRW3Nvo2AGo6tl",
       "type": "photo",
       "as_reel": false,
       "asset_id": null,
