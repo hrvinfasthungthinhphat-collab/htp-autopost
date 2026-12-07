@@ -200,18 +200,6 @@
       "src_images": [],
       "created": "2026-12-06T11:06:08.398937+00:00"
     },
-    "188": {
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 845270908,
-      "asset_goc": 845270908,
-      "source_id": "1479144837767099",
-      "source_url": "https://www.facebook.com/reel/1143884551617198/",
-      "message": "Tính toán chi phí vận hành mỗi tháng cho một chiếc xe gia đình hay xe dịch vụ luôn là bài toán khiến nhiều chủ xe phải cân nhắc kỹ lưỡng. Chọn đúng phương án không chỉ giúp tối ưu nguồn vốn ban đầu mà còn tạo ra biên độ lợi nhuận cực kỳ thảnh thơi trong suốt quá trình sử dụng lâu dài.\n\nCÒN 12 NGÀY HƯỞNG ƯU ĐÃI 9%\nĐầu tư ngay mẫu xe 7 chỗ với mức giá chỉ 621,09 triệu đồng, anh chị đã có thể sở hữu một giải pháp di chuyển cực kỳ kinh tế và đáng tiền. Khoang nội thất rộng rãi mang lại sự thoải mái tối đa cho cả gia đình hay những đoàn khách đường dài. Bên cạnh đó, khả năng vận hành bền bỉ với phạm vi di chuyển lên đến 450 km sau mỗi lần sạc đầy giúp tài xế hoàn toàn chủ động trên mọi cung đường mà không phải lo lắng về chi phí năng lượng.\n\nĐến hết 19.12.2026, khách hàng sở hữu VF Limo Green ưu đãi 9% và nhận thêm 2 năm bảo hiểm vật chất xe tương đương 15 triệu đồng đến hết ngày 31.12.2026. \nGhé ngay VinFast Hưng Thịnh Phát để tự mình trải nghiệm cảm giác lái thực tế và nhận tư vấn chi tiết về mẫu xe này.\n\n*Áp dụng theo điều kiện và điều khoản của chương trình.\n#VinFast #VFLimoGreen #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-07T11:36:06.443203+00:00"
-    },
     "189": {
       "type": "video",
       "as_reel": false,
@@ -402,7 +390,8 @@
     "row155",
     "row156",
     "row157",
-    "row158"
+    "row158",
+    "row159"
   ],
   "seen": [
     "1458042346544015",
@@ -615,7 +604,7 @@
     "1479167947764788",
     "1479186914429558"
   ],
-  "inbox_since": 158,
+  "inbox_since": 159,
   "last_fetch": "2026-12-07T11:36:06.443203+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -660,8 +649,7 @@
     "2026-12-05": 8,
     "2026-12-06": 7,
     "2026-12-07": 5,
-    "2026-12-08": 1,
-    "2026-11-20": 2
+    "2026-12-08": 2
   },
   "post_times": [
     "2026-12-05T10:00:00+00:00",
@@ -677,7 +665,8 @@
     "2026-12-07T04:00:00+00:00",
     "2026-12-07T05:15:58.648407+00:00",
     "2026-12-07T08:11:01.195747+00:00",
-    "2026-12-08T03:00:00+00:00"
+    "2026-12-08T03:00:00+00:00",
+    "2026-12-08T02:30:00+00:00"
   ],
   "scheduled": {
     "186": {
@@ -696,6 +685,21 @@
       "as_reel": false,
       "asset_id": null,
       "asset_goc": null
+    },
+    "188": {
+      "when": "2026-12-08T02:30:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1357061776470135",
+        "1043219388877425": "1197816209238864",
+        "1050617144799590": "1836392474063774"
+      },
+      "message": "Tính toán chi phí vận hành mỗi tháng cho một chiếc xe gia đình hay xe dịch vụ luôn là bài toán khiến nhiều chủ xe phải cân nhắc kỹ lưỡng. Chọn đúng phương án không chỉ giúp tối ưu nguồn vốn ban đầu mà còn tạo ra biên độ lợi nhuận cực kỳ thảnh thơi trong suốt quá trình sử dụng lâu dài.\n\nCÒN 12 NGÀY HƯỞNG ƯU ĐÃI 9%\nĐầu tư ngay mẫu xe 7 chỗ với mức giá chỉ 621,09 triệu đồng, anh chị đã có thể sở hữu một giải pháp di chuyển cực kỳ kinh tế và đáng tiền. Khoang nội thất rộng rãi mang lại sự thoải mái tối đa cho cả gia đình hay những đoàn khách đường dài. Bên cạnh đó, khả năng vận hành bền bỉ với phạm vi di chuyển lên đến 450 km sau mỗi lần sạc đầy giúp tài xế hoàn toàn chủ động trên mọi cung đường mà không phải lo lắng về chi phí năng lượng.\n\nĐến hết 19.12.2026, khách hàng sở hữu VF Limo Green ưu đãi 9% và nhận thêm 2 năm bảo hiểm vật chất xe tương đương 15 triệu đồng đến hết ngày 31.12.2026. \nGhé ngay VinFast Hưng Thịnh Phát để tự mình trải nghiệm cảm giác lái thực tế và nhận tư vấn chi tiết về mẫu xe này.\n\n*Áp dụng theo điều kiện và điều khoản của chương trình.\n#VinFast #VFLimoGreen #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [],
+      "source_url": "https://www.facebook.com/reel/1143884551617198/",
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 845270908,
+      "asset_goc": 845270908
     }
   }
 }
