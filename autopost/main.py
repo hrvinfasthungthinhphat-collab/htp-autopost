@@ -333,7 +333,39 @@ def expire_pending(st):
 
 
 # ---------- 2. Quét bài mới ----------
+def in_quiet_hours():
+    q = config.QUIET_HOURS.strip()
+    if not q or "-" not in q:
+        return False
+    a, b = (int(x) for x in q.split("-"))
+    h = (NOW + VN).hour
+    return (a <= h or h < b) if a > b else (a <= h < b)
+
+
+def apify_ok(st):
+    """Chia đều ngân sách Apify thật theo thời gian chu kỳ; vượt nhịp thì tạm hoãn lượt quét."""
+    if not config.APIFY_PACING:
+        return True
+    try:
+        used, lim, frac, reset = source.apify_usage()
+    except Exception as e:
+        print("[apify] không đọc được mức dùng:", str(e)[:200])
+        return True
+    allowed = lim * 0.92 * frac + 0.35          # dư 0,35 USD cho đầu chu kỳ / lấy theo link
+    print(f"[apify] đã dùng {used:.2f}/{lim:.2f} USD, chu kỳ qua {frac * 100:.0f}% -> mức cho phép {allowed:.2f}")
+    if used >= lim * 0.97:
+        day = _vn_day(NOW)
+        if st.get("apify_warned") != day:
+            zalo.broadcast(f"💰 Apify đã dùng {used:.2f}/{lim:.2f} USD – tạm dừng quét đến "
+                           f"{(reset + VN).strftime('%d/%m')} (chu kỳ mới). Lệnh duyệt trên Zalo vẫn dùng bình thường.")
+            st["apify_warned"] = day
+        return False
+    return used <= allowed
+
+
 def due_for_fetch(st):
+    if in_quiet_hours():
+        return False
     last = st.get("last_fetch")
     return not last or NOW - datetime.fromisoformat(last) >= timedelta(minutes=config.FETCH_INTERVAL_MIN - 10)
 
@@ -478,6 +510,10 @@ def fetch_new(st):
                            f"Tạm dừng quét bài đến đầu tháng sau để không vượt ngân sách.")
             u["warned"] = True
         print(f"[ngân sách] hết ngân sách tháng ({u['usd']:.2f} USD) -> bỏ qua quét")
+        return
+    if not apify_ok(st):
+        st["last_fetch"] = NOW.isoformat()
+        print("[apify] đang dùng nhanh hơn nhịp cho phép -> hoãn lượt quét này")
         return
     try:
         posts, raw = source.fetch_posts()

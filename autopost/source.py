@@ -173,6 +173,22 @@ def parse(item):
     }
 
 
+def apify_usage():
+    """Mức dùng thật của Apify trong chu kỳ: (đã dùng USD, giới hạn USD, % thời gian chu kỳ đã qua, ngày reset)."""
+    r = requests.get("https://api.apify.com/v2/users/me/limits", params={"token": config.APIFY_TOKEN}, timeout=30)
+    r.raise_for_status()
+    d = r.json().get("data", {})
+    used = float(d.get("current", {}).get("monthlyUsageUsd") or 0)
+    lim = float(d.get("limits", {}).get("maxMonthlyUsageUsd") or 5)
+    cyc = d.get("monthlyUsageCycle", {})
+    from datetime import datetime, timezone
+    a = datetime.fromisoformat(cyc["startAt"].replace("Z", "+00:00"))
+    b = datetime.fromisoformat(cyc["endAt"].replace("Z", "+00:00"))
+    now = datetime.now(timezone.utc)
+    frac = min(1.0, max(0.0, (now - a) / (b - a)))
+    return used, lim, frac, b
+
+
 def fetch_single(post_url):
     """Lấy nội dung 1 bài cụ thể theo link (dùng khi chạy thủ công với ô post_url)."""
     url = (f"https://api.apify.com/v2/acts/{config.APIFY_ACTOR}/run-sync-get-dataset-items"
