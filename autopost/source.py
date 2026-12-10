@@ -20,7 +20,8 @@ def fetch_raw():
     else:
         payload = {"startUrls": [{"url": config.SOURCE_PAGE_URL}], "resultsLimit": config.FETCH_LIMIT}
     r = requests.post(url, json=payload, timeout=320)
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise RuntimeError(f"Apify HTTP {r.status_code}: {r.text[:300]}")
     data = r.json()
     return data if isinstance(data, list) else []
 

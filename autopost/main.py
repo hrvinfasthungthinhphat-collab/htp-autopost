@@ -479,7 +479,22 @@ def fetch_new(st):
             u["warned"] = True
         print(f"[ngân sách] hết ngân sách tháng ({u['usd']:.2f} USD) -> bỏ qua quét")
         return
-    posts, raw = source.fetch_posts()
+    try:
+        posts, raw = source.fetch_posts()
+    except Exception as e:
+        msg = str(e)
+        print("[apify] lỗi khi quét:", msg[:500])
+        st["last_fetch"] = NOW.isoformat()          # không thử lại liên tục mỗi 30 phút
+        day = _vn_day(NOW)
+        if st.get("apify_warned") != day:            # báo Zalo tối đa 1 lần/ngày
+            hint = ""
+            if "403" in msg or "402" in msg or "limit" in msg.lower():
+                hint = ("\n👉 Thường do hết 5 USD miễn phí tháng này của Apify. Vào console.apify.com → "
+                        "Billing để xem; tài khoản sẽ tự mở lại khi sang chu kỳ mới (hoặc nạp thêm).")
+            zalo.broadcast(f"⚠️ Không quét được page VinFast (Apify lỗi).{hint}\nChi tiết: {msg[:300]}")
+            st["apify_warned"] = day
+        return
+    st.pop("apify_warned", None)
     u["posts"] += len(raw)
     u["usd"] = round(u["usd"] + len(raw) * config.PRICE_POST, 4)
     print(f"[apify] nhận {len(raw)} bản ghi, đọc được {len(posts)} bài")
