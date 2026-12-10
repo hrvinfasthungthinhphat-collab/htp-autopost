@@ -613,7 +613,10 @@ def fetch_link(st, link):
     link = link.strip()
     print(f"[link] tạo bản nháp từ: {link}")
     post = source.fetch_single(link) or {}
-    is_video = post.get("is_video") or any(k in link for k in ("/reel/", "/videos/", "/watch", "fb.watch"))
+    is_video = post.get("is_video") or any(k in link for k in ("/reel/", "/videos/", "/watch", "fb.watch",
+                                                                "/share/v/", "/share/r/"))
+    if not is_video and not post.get("images"):
+        is_video = True        # không đọc được bài (vd Apify tạm dừng) -> thử tải như video
     post.setdefault("url", link)
     post["url"] = post.get("url") or link
     post.setdefault("text", "")
