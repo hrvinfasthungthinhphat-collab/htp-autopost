@@ -53,6 +53,8 @@ jobs:
           VIDEO_INPUT_JSON: ${{ vars.VIDEO_INPUT_JSON }}
           VIDEO_MAX_SEC: ${{ vars.VIDEO_MAX_SEC }}
           VIDEO_REPLACE_LOGO: ${{ vars.VIDEO_REPLACE_LOGO }}
+          QUIET_HOURS: ${{ vars.QUIET_HOURS }}
+          APIFY_PACING: ${{ vars.APIFY_PACING }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
