@@ -1,18 +1,5 @@
 {
-  "pending": {
-    "197": {
-      "type": "video",
-      "as_reel": true,
-      "asset_id": 863594516,
-      "asset_goc": 863594516,
-      "source_id": "https://www.facebook.com/share/r/1FzzzZw9yM/",
-      "source_url": "https://www.facebook.com/share/r/1FzzzZw9yM/",
-      "message": "Những chuyến đi êm ái cùng người thân luôn bắt đầu từ cảm giác an tâm tuyệt đối sau tay lái, nơi từng thói quen sử dụng xe hằng ngày đều góp phần giữ trọn sự bền bỉ và an toàn cho cả nhà. 🛡️\n\nSạc càng đầy, càng tốt? Liệu bạn đã biết cách sạc để vừa tiết kiệm thời gian, vừa tối ưu tuổi thọ pin?\n\nĐể phương tiện của gia đình luôn sẵn sàng cho mọi lịch trình, thói quen nạp năng lượng chuẩn xác đóng vai trò rất quan trọng: Liệu việc nạp đầy 100% dung lượng pin có thực sự là lựa chọn tối ưu? 💡\n\nTrong số mở màn của chuỗi chia sẻ VinFast Care & Share, đội ngũ kỹ sư kỹ thuật sẽ cùng đồng hành để gỡ rối băn khoăn này, đồng thời bật mí những phương pháp dưỡng pin chuẩn xác nhất:\n\n- Hiểu đúng về cơ chế vận hành và tuổi thọ pin xe điện\n- Nắm trọn mẹo sử dụng thông minh, đảm bảo sự bền bỉ qua từng chuyến đi\n\nBác tài hãy vào ngay khu vực Diễn đàn Chăm sóc & Chia sẻ trên app VinFast để trò chuyện và nhận giải đáp trực tiếp từ các chuyên gia nhé! 📲\n\nNếu cần giải đáp thêm bất kỳ mẹo vận hành xe an toàn nào cho gia đình mình, đừng ngần ngại nhắn tin để chúng mình hỗ trợ ngay!\n\n#VinFast #VinFastCareAndShare #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-11T03:48:33.766440+00:00"
-    }
-  },
+  "pending": {},
   "zalo_done": [
     "row2",
     "row3",
@@ -177,7 +164,8 @@
     "row162",
     "row163",
     "row164",
-    "row165"
+    "row165",
+    "row166"
   ],
   "seen": [
     "1458042346544015",
@@ -399,7 +387,7 @@
     "https://www.facebook.com/reel/1561048829214176",
     "https://www.facebook.com/share/r/1FzzzZw9yM/"
   ],
-  "inbox_since": 165,
+  "inbox_since": 166,
   "last_fetch": "2026-12-11T03:06:06.245973+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -435,7 +423,6 @@
     "count": 2
   },
   "posts_by_day": {
-    "2026-11-30": 5,
     "2026-12-01": 10,
     "2026-12-02": 10,
     "2026-12-03": 8,
@@ -445,13 +432,30 @@
     "2026-12-07": 5,
     "2026-12-08": 7,
     "2026-12-10": 1,
-    "2026-11-20": 2
+    "2026-12-12": 1
   },
   "post_times": [
     "2026-12-08T07:30:00+00:00",
     "2026-12-08T07:25:17.995096+00:00",
-    "2026-12-10T07:30:00+00:00"
+    "2026-12-10T07:30:00+00:00",
+    "2026-12-12T01:00:00+00:00"
   ],
-  "scheduled": {},
+  "scheduled": {
+    "197": {
+      "when": "2026-12-12T01:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "2995573777462247",
+        "1043219388877425": "40752402061070859",
+        "1050617144799590": "1684704436615975"
+      },
+      "message": "Những chuyến đi êm ái cùng người thân luôn bắt đầu từ cảm giác an tâm tuyệt đối sau tay lái, nơi từng thói quen sử dụng xe hằng ngày đều góp phần giữ trọn sự bền bỉ và an toàn cho cả nhà. 🛡️\n\nSạc càng đầy, càng tốt? Liệu bạn đã biết cách sạc để vừa tiết kiệm thời gian, vừa tối ưu tuổi thọ pin?\n\nĐể phương tiện của gia đình luôn sẵn sàng cho mọi lịch trình, thói quen nạp năng lượng chuẩn xác đóng vai trò rất quan trọng: Liệu việc nạp đầy 100% dung lượng pin có thực sự là lựa chọn tối ưu? 💡\n\nTrong số mở màn của chuỗi chia sẻ VinFast Care & Share, đội ngũ kỹ sư kỹ thuật sẽ cùng đồng hành để gỡ rối băn khoăn này, đồng thời bật mí những phương pháp dưỡng pin chuẩn xác nhất:\n\n- Hiểu đúng về cơ chế vận hành và tuổi thọ pin xe điện\n- Nắm trọn mẹo sử dụng thông minh, đảm bảo sự bền bỉ qua từng chuyến đi\n\nBác tài hãy vào ngay khu vực Diễn đàn Chăm sóc & Chia sẻ trên app VinFast để trò chuyện và nhận giải đáp trực tiếp từ các chuyên gia nhé! 📲\n\nNếu cần giải đáp thêm bất kỳ mẹo vận hành xe an toàn nào cho gia đình mình, đừng ngần ngại nhắn tin để chúng mình hỗ trợ ngay!\n\n#VinFast #VinFastCareAndShare #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [],
+      "source_url": "https://www.facebook.com/share/r/1FzzzZw9yM/",
+      "type": "video",
+      "as_reel": true,
+      "asset_id": 863594516,
+      "asset_goc": 863594516
+    }
+  },
   "apify_warned": "2026-12-11"
 }
