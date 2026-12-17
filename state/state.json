@@ -51,26 +51,6 @@
         "https://scontent-lga3-1.xx.fbcdn.net/v/t39.99422-6/934918084_1396495592418493_6077450965693281266_n.png?stp=dst-jpg_tt6&cstp=mx1500x1500&ctp=s1500x1500&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=2NiNSaIZ_ZUQ7kNvwGizzib&_nc_oc=AdpbHcocs8g-tYAE8PqnENBmYpkmMXm-IEdeE8bgtMM5usooPScg4exHeFIZ8D9TNjI&_nc_zt=14&_nc_ht=scontent-lga3-1.xx&_nc_gid=lABnWuDWjc8-YKNCXwLZiA&_nc_ss=70389&oh=00_AQU2lsLto5w7zF2p82L9IbrE-2333qWXOwF3NTmHGSnxDw&oe=6B291DCC"
       ],
       "created": "2026-12-17T02:56:18.580824+00:00"
-    },
-    "202": {
-      "source_id": "1489218556759727",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0cE7qLXr5x9G4cRnYW8NNeWkLR4x86zF6PPgt5fr2UekDWPnhb1h6qh9BBTke66Zul",
-      "message": "🌿 KHỞI ĐẦU MỚI TỪ MỘT LỰA CHỌN XANH\n\nMột khởi đầu mới đôi khi đến từ chính những thay đổi trong hành trình quen thuộc mỗi ngày.\n\nCùng VinFast VF 8 Thế hệ mới, tận hưởng những chuyến đi êm ái, không gian rộng rãi cho cả gia đình và sự an tâm từ loạt công nghệ an toàn tiên tiến. Để mỗi lần lên xe là một trải nghiệm đáng mong chờ, mỗi hành trình là một lựa chọn xanh cho tương lai.\n\n👉 Đến Đại lý VinFast gần nhất, lái thử VF 8 Thế hệ mới và khám phá những đặc quyền từ chương trình Vì Tương Lai Xanh.\n#VinFast #VF8 #ViTuongLaiXanh #XeTotChoBanXanhChoTuongLai\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122105148530539288"
-        ],
-        "1043219388877425": [
-          "122147768348809607"
-        ],
-        "1050617144799590": [
-          "122140301978984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-mad2-1.xx.fbcdn.net/v/t39.99422-6/936168858_3750731565091455_1410173907799254185_n.png?stp=dst-jpg_tt6&cstp=mx1500x1500&ctp=p526x296&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=dc2a-_3hvncQ7kNvwFsSvwk&_nc_oc=AdrhnClgLOUNALyYA7QveqfOu3_-H3nVaLiPc9NsjMbO7gtZ_Bo3hvpW_t3JI9Elg1Y&_nc_zt=14&_nc_ht=scontent-mad2-1.xx&_nc_gid=5ruJ-HjGGOdoPxdXTE-T9g&_nc_ss=70389&oh=00_AQWLVtqZTWz0aajQMHVRC_yqnhfzYwa1h3WtjoOUOjR8-A&oe=6B2936E0"
-      ],
-      "created": "2026-12-17T03:47:54.111345+00:00"
     }
   },
   "zalo_done": [
@@ -240,7 +220,8 @@
     "row165",
     "row166",
     "row167",
-    "row168"
+    "row168",
+    "row169"
   ],
   "seen": [
     "1458042346544015",
@@ -466,7 +447,7 @@
     "1489962320018684",
     "1489218556759727"
   ],
-  "inbox_since": 168,
+  "inbox_since": 169,
   "last_fetch": "2026-12-17T02:56:18.580824+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -511,12 +492,12 @@
     "2026-12-08": 7,
     "2026-12-10": 1,
     "2026-12-12": 1,
-    "2026-12-17": 2,
-    "2026-11-20": 2
+    "2026-12-17": 3
   },
   "post_times": [
     "2026-12-17T03:02:39.923223+00:00",
-    "2026-12-17T03:46:45.134541+00:00"
+    "2026-12-17T03:46:45.134541+00:00",
+    "2026-12-17T03:51:27.196630+00:00"
   ],
   "scheduled": {}
 }
