@@ -51,26 +51,6 @@
         "https://scontent-lga3-1.xx.fbcdn.net/v/t39.99422-6/934918084_1396495592418493_6077450965693281266_n.png?stp=dst-jpg_tt6&cstp=mx1500x1500&ctp=s1500x1500&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=2NiNSaIZ_ZUQ7kNvwGizzib&_nc_oc=AdpbHcocs8g-tYAE8PqnENBmYpkmMXm-IEdeE8bgtMM5usooPScg4exHeFIZ8D9TNjI&_nc_zt=14&_nc_ht=scontent-lga3-1.xx&_nc_gid=lABnWuDWjc8-YKNCXwLZiA&_nc_ss=70389&oh=00_AQU2lsLto5w7zF2p82L9IbrE-2333qWXOwF3NTmHGSnxDw&oe=6B291DCC"
       ],
       "created": "2026-12-17T02:56:18.580824+00:00"
-    },
-    "200": {
-      "source_id": "1489962320018684",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0hnPzZNRujJA2nEmLs9K9JFpfwZdt7Uuy3GECYcdkVrGVrtionq3q4dtVzBhj5FTZl",
-      "message": "Chỉ còn 2 ngày nữa để anh em tận hưởng trọn vẹn sức hút từ chuỗi hoạt động đổi mới phương tiện lớn nhất năm, mang đến cơ hội tiếp cận trực tiếp các dòng ô tô điện thông minh thế hệ mới mà không phải chờ đợi lâu. \n\nChỉ còn 2 ngày nữa, hành trình “Thu xăng đổi điện” sẽ chính thức trở lại từ 18–20/12 với loạt hoạt động lái thử thực tế và ưu đãi hấp dẫn cuối năm! \n\nĐừng bỏ lỡ thời điểm vàng này để tự mình cầm vô lăng và cảm nhận sự khác biệt vượt trội:\n- Trực tiếp kiểm chứng khả năng vận hành êm ái, bốc vượt trội và không tiếng ồn của dàn xe điện.\n- Đội ngũ tư vấn đồng hành giải đáp chi tiết mọi thắc mắc về chính sách hỗ trợ chuyển đổi từ xe xăng sang xe điện.\n- Trải nghiệm không gian nội thất rộng rãi cùng công nghệ hỗ trợ lái tiên tiến.\n\nNhắn tin ngay cho chúng tôi để đặt lịch giữ chỗ trải nghiệm xe sớm nhất trong tuần này!\n\n#VinFast #ThuXangDoiDien #ViTuongLaiXanh #ChonXeChonVinFast #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1095519086975480": [
-          "122105147222539288"
-        ],
-        "1043219388877425": [
-          "122147761814809607"
-        ],
-        "1050617144799590": [
-          "122140298840984098"
-        ]
-      },
-      "src_images": [
-        "https://scontent-lga3-1.xx.fbcdn.net/v/t39.99422-6/932906138_1076802634819023_1296643818282704447_n.png?stp=dst-jpg_tt6&cstp=mx1200x1500&ctp=s1200x1500&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=vq031QRKuWgQ7kNvwGpXJdc&_nc_oc=AdpJjgLsjjSXNtxqsSCkDP6Rl-bhtkfOni77Cqw16h9JPUI_HldQ6LA5uT4Llgo0rog&_nc_zt=14&_nc_ht=scontent-lga3-1.xx&_nc_gid=lABnWuDWjc8-YKNCXwLZiA&_nc_ss=70389&oh=00_AQW4XW7rSw_ACQ-M2vmi-CnDKcxJSwxX-wE5UjH4dl_lRQ&oe=6B290DF9"
-      ],
-      "created": "2026-12-17T02:56:18.580824+00:00"
     }
   },
   "zalo_done": [
@@ -238,7 +218,8 @@
     "row163",
     "row164",
     "row165",
-    "row166"
+    "row166",
+    "row167"
   ],
   "seen": [
     "1458042346544015",
@@ -463,7 +444,7 @@
     "1489451783403071",
     "1489962320018684"
   ],
-  "inbox_since": 166,
+  "inbox_since": 167,
   "last_fetch": "2026-12-17T02:56:18.580824+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -499,7 +480,6 @@
     "count": 2
   },
   "posts_by_day": {
-    "2026-12-01": 10,
     "2026-12-02": 10,
     "2026-12-03": 8,
     "2026-12-04": 7,
@@ -509,13 +489,10 @@
     "2026-12-08": 7,
     "2026-12-10": 1,
     "2026-12-12": 1,
-    "2026-11-20": 2
+    "2026-12-17": 1
   },
   "post_times": [
-    "2026-12-08T07:30:00+00:00",
-    "2026-12-08T07:25:17.995096+00:00",
-    "2026-12-10T07:30:00+00:00",
-    "2026-12-12T01:00:00+00:00"
+    "2026-12-17T03:02:39.923223+00:00"
   ],
   "scheduled": {}
 }
