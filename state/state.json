@@ -585,21 +585,5 @@
     "2026-12-18T03:08:19.533887+00:00",
     "2026-12-18T07:14:03.883301+00:00"
   ],
-  "scheduled": {
-    "211": {
-      "when": "2026-12-18T09:00:00+00:00",
-      "post_ids": {
-        "1095519086975480": "1880670146584498",
-        "1043219388877425": "1144858165222549",
-        "1050617144799590": "1676837537471132"
-      },
-      "message": "Tính toán chi li từng khoản chi phí nuôi xe mới thấy, chọn đúng phương tiện từ đầu chính là cách đầu tư thông minh nhất cho ví tiền của mỗi gia đình.\n\nCÒN 2 NGÀY ĐỂ SỞ HỮU VF 2 VỚI ƯU ĐÃI 3%*\n\nThay vì loay hoay với những dòng xe bề thế tốn diện tích, mẫu xe gầm cao cỡ nhỏ này mang lại sự linh hoạt đáng kinh ngạc. Sở hữu chiều dài chỉ 3,09 m kết hợp không gian 4 chỗ, việc tìm chỗ đỗ trong phố đông hay di chuyển hàng ngày bỗng trở nên nhàn tênh và cực kỳ kinh tế. 🚗💨\n\nTừ nay đến hết 19/12/2026, khách hàng mua VF 2 được hưởng ưu đãi 3%* theo chương trình “Vì tương lai xanh”. \n\n*Áp dụng có điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF2 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [],
-      "source_url": "https://www.facebook.com/reel/1181236804394176/",
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 898302507,
-      "asset_goc": 898302507
-    }
-  }
+  "scheduled": {}
 }
