@@ -103,18 +103,6 @@
         "https://scontent-iad3-2.xx.fbcdn.net/v/t39.99422-6/972154319_1794053119390561_7437726970847738397_n.png?stp=dst-jpg_tt6&cstp=mx1600x2000&ctp=s1600x2000&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=NErvoQZhM3oQ7kNvwFn7ofP&_nc_oc=AdqPTfPxDP6UzJxqnQjzXm6UxpaYOa6dGp7uwgFF7m1824-T-PrXemLElnaM8iVzqxc&_nc_zt=14&_nc_ht=scontent-iad3-2.xx&_nc_gid=r2_oBCH7-b5m_uDjOUq8iQ&_nc_ss=70389&oh=00_AQWCPcxjwFDCwXgZrKs3oT7Y1MilbPCeJo-pxaT6fkz--g&oe=6B2AA9E1"
       ],
       "created": "2026-12-18T07:06:14.499034+00:00"
-    },
-    "216": {
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 900696249,
-      "asset_goc": 900696249,
-      "source_id": "1491319096549673",
-      "source_url": "https://www.facebook.com/reel/928683443599788/",
-      "message": "⏳ CHỈ CÒN 1 NGÀY – SỞ HỮU VF 5 VỚI ƯU ĐÃI LÊN ĐẾN 54 TRIỆU ĐỒNG*\n \nĐừng bỏ lỡ cơ hội đón VinFast VF 5 về nhà với loạt ưu đãi hấp dẫn, giúp bạn tiết kiệm ngay từ khi mua xe đến suốt quá trình sử dụng.\n\nMỗi bận cao điểm cuối tuần, khi chiếc xe xăng cũ cứ ì ạch cõng theo bao nhiêu lỉnh kỉnh đồ đạc về quê thăm ngoại, tiếng động cơ gầm rú và mùi khói quẩn quanh bỗng khiến người ta thấy mệt ngang. Chuyển sang một không gian di chuyển hoàn toàn khác biệt chính là cách đơn giản nhất để những chuyến đi chơi trở về đúng nghĩa là phút giây nghỉ ngơi của cả nhà. \n\nKhông còn những cú giật cục mỗi lần sang số hay tiếng máy gầm gào, chiếc xe lướt đi trong sự tĩnh lặng tuyệt đối, để lại phía sau những bận rộn thường nhật. Mọi lo toan về chi phí nuôi xe hàng tháng cũng theo đó mà bay biến nhờ những đặc quyền thiết thực:\n\n⚡ 0 đồng chi phí nhiên liệu*\n🚗 0 đồng lệ phí trước bạ\n🛡️ 2 năm bảo hiểm vật chất xe\n💚 9% ưu đãi từ chương trình Vì tương lai xanh\n\n👉 Đặt cọc VF 5 ngay hôm nay trước khi chương trình ưu đãi kết thúc vào ngày 19/12!\n\n*Chương trình áp dụng theo điều kiện và điều khoản hiện hành.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF5 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-18T11:06:08.497470+00:00"
     }
   },
   "zalo_done": [
@@ -299,7 +287,9 @@
     "row180",
     "row181",
     "row182",
-    "row183"
+    "row183",
+    "row184",
+    "row185"
   ],
   "seen": [
     "1458042346544015",
@@ -544,7 +534,7 @@
     "1491516893196560",
     "1491335619881354"
   ],
-  "inbox_since": 183,
+  "inbox_since": 185,
   "last_fetch": "2026-12-18T23:06:11.328715+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -588,7 +578,7 @@
     "2026-12-12": 1,
     "2026-12-17": 4,
     "2026-12-18": 9,
-    "2026-12-19": 3,
+    "2026-12-19": 4,
     "2026-12-20": 1
   },
   "post_times": [
@@ -608,7 +598,8 @@
     "2026-12-19T01:00:00+00:00",
     "2026-12-19T03:00:00+00:00",
     "2026-12-19T04:30:00+00:00",
-    "2026-12-20T01:00:00+00:00"
+    "2026-12-20T01:00:00+00:00",
+    "2026-12-19T06:00:00+00:00"
   ],
   "scheduled": {
     "218": {
@@ -685,6 +676,21 @@
       "as_reel": false,
       "asset_id": null,
       "asset_goc": null
+    },
+    "216": {
+      "when": "2026-12-19T06:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "1708494774247415",
+        "1043219388877425": "1776545800112610",
+        "1050617144799590": "2173250093331232"
+      },
+      "message": "⏳ CHỈ CÒN 1 NGÀY – SỞ HỮU VF 5 VỚI ƯU ĐÃI LÊN ĐẾN 54 TRIỆU ĐỒNG*\n \nĐừng bỏ lỡ cơ hội đón VinFast VF 5 về nhà với loạt ưu đãi hấp dẫn, giúp bạn tiết kiệm ngay từ khi mua xe đến suốt quá trình sử dụng.\n\nMỗi bận cao điểm cuối tuần, khi chiếc xe xăng cũ cứ ì ạch cõng theo bao nhiêu lỉnh kỉnh đồ đạc về quê thăm ngoại, tiếng động cơ gầm rú và mùi khói quẩn quanh bỗng khiến người ta thấy mệt ngang. Chuyển sang một không gian di chuyển hoàn toàn khác biệt chính là cách đơn giản nhất để những chuyến đi chơi trở về đúng nghĩa là phút giây nghỉ ngơi của cả nhà. \n\nKhông còn những cú giật cục mỗi lần sang số hay tiếng máy gầm gào, chiếc xe lướt đi trong sự tĩnh lặng tuyệt đối, để lại phía sau những bận rộn thường nhật. Mọi lo toan về chi phí nuôi xe hàng tháng cũng theo đó mà bay biến nhờ những đặc quyền thiết thực:\n\n⚡ 0 đồng chi phí nhiên liệu*\n🚗 0 đồng lệ phí trước bạ\n🛡️ 2 năm bảo hiểm vật chất xe\n💚 9% ưu đãi từ chương trình Vì tương lai xanh\n\n👉 Đặt cọc VF 5 ngay hôm nay trước khi chương trình ưu đãi kết thúc vào ngày 19/12!\n\n*Chương trình áp dụng theo điều kiện và điều khoản hiện hành.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF5 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [],
+      "source_url": "https://www.facebook.com/reel/928683443599788/",
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 900696249,
+      "asset_goc": 900696249
     }
   }
 }
