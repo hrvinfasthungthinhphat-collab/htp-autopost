@@ -555,21 +555,5 @@
     "2026-12-21T09:00:00+00:00",
     "2026-12-21T10:30:00+00:00"
   ],
-  "scheduled": {
-    "229": {
-      "when": "2026-12-21T10:30:00+00:00",
-      "post_ids": {
-        "1095519086975480": "1225779053114736",
-        "1043219388877425": "973339449047429",
-        "1050617144799590": "2876422989426595"
-      },
-      "message": "Cuối năm là thời điểm ai cũng tất bật hoàn thành nốt những dự định dở dang và tự thưởng cho bản thân một phương tiện mới để việc đi lại thêm phần thảnh thơi, vậy bạn đã tính toán xong xuôi cho kế hoạch đổi xe chưa?\n\nCơ hội lên đời ô tô điện VinFast vẫn đang chờ bạn với những ưu đãi hấp dẫn dịp cuối năm!\n📍 Đến hết 27/12/2026 - Ghé Ngày hội Thu xăng đổi điện mỗi cuối tuần tại hệ thống TTTM Vincom toàn quốc, trực tiếp cầm lái và trải nghiệm mẫu xe yêu thích.\n🎁 Đến hết 31/12/2026 - Ưu đãi Vì Tương Lai Xanh 2 chính thức được gia hạn! Đây cũng là hạn cuối sử dụng Voucher chuyển đổi xanh trị giá tới 80 triệu đồng dành cho chủ sở hữu đầu tiên của xe xăng VinFast.*\n\nNhắn ngay cho VinFast Hưng Thịnh Phát hoặc ghé trực tiếp showroom để trải nghiệm thực tế và rinh ngay xế xịn về nhà kịp đón Tết nhé! 🚗💨\n\n(*) Hai chính sách không áp dụng đồng thời. Áp dụng có điều kiện và điều khoản.\n\n#VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [],
-      "source_url": "https://www.facebook.com/reel/2641249039709157/",
-      "type": "video",
-      "as_reel": true,
-      "asset_id": 912958390,
-      "asset_goc": 912958390
-    }
-  }
+  "scheduled": {}
 }
