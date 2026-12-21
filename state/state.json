@@ -556,26 +556,6 @@
     "2026-12-21T10:30:00+00:00"
   ],
   "scheduled": {
-    "230": {
-      "when": "2026-12-21T09:00:00+00:00",
-      "post_ids": {
-        "1095519086975480": "1095519086975480_122105247146539288",
-        "1043219388877425": "1043219388877425_122148271268809607",
-        "1050617144799590": "1050617144799590_122140688840984098"
-      },
-      "message": "Nhiều gia đình cứ đắn đo mãi về khoản nuôi xe hàng tháng, nhưng thực tế việc sở hữu một phương tiện bốn bánh di chuyển linh hoạt trong phố chưa bao giờ nhẹ nhàng đến thế.\n\nĐặc biệt, tiếp nối chuyển đổi xanh ưu đãi 3% chương trình\" Vì tương lai xanh\" đến hết ngày 31.12.2026.\n\nTrải nghiệm thực tế ngay mẫu xe này bằng cách ghé qua showroom của chúng tôi để tự mình cầm vô lăng và cảm nhận sự khác biệt.\n\n*Áp dụng có điều kiện và điều khoản.\n\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF2 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [
-        "https://scontent.xx.fbcdn.net/v/t39.99422-6/936911388_1751908586560946_1547261600214164887_n.png?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=_vuloce0Q8kQ7kNvwHmqZxx&_nc_oc=Adq2i6FMfHqzvmJxiuwbinCPSrK3Nh9eMSYJ1TcX8H-ejOu9AcoulA4Scrk4MTKImGY&_nc_zt=14&_nc_ht=scontent.ffxe1-1.fna&_nc_gid=MNfZpunBqxPo99Xph22vNA&_nc_ss=70389&oh=00_AQUG9ukdC5yZFPmmdNulujVT1WNInwXcIzF27zOUYb2uIw&oe=6B2EA71E",
-        "https://scontent.xx.fbcdn.net/v/t39.99422-6/938795378_1737152847782052_8163670423398396422_n.png?stp=dst-jpg_tt6&cstp=mx1201x1200&ctp=s1201x1200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=BGv0cVv_Y9kQ7kNvwELRNth&_nc_oc=AdqYmTBBgg_0y-6OG1bSp5BKYphnm5k6qBEOwjAJ3vHF0mr260NV0FQlvqoqOcz94V0&_nc_zt=14&_nc_ht=scontent.ffxe1-2.fna&_nc_gid=MNfZpunBqxPo99Xph22vNA&_nc_ss=70389&oh=00_AQUGM2SiYkV30QVW58sQaFFuIv-c-xMcTIeZZQMt-qa15Q&oe=6B2EBC47",
-        "https://scontent.xx.fbcdn.net/v/t39.99422-6/967436142_1807606073630201_7095942569158102993_n.png?stp=dst-jpg_tt6&cstp=mx1201x1200&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=qSpjOr0ieDEQ7kNvwFpWn9v&_nc_oc=Adr8QKnSWqQJiz7Gvd0x-fTysZHPZRTudxspLx6XFlQQ9mCSK2aKODfWfSLPyDgCkGg8J0q34bP81Az0LgKcm0nH&_nc_zt=14&_nc_ht=scontent.fmkc1-1.fna&_nc_gid=fqM7r3A1T_oKyZ59GJgwcA&_nc_ss=70389&oh=00_AQU696N6e_ZfxReP1KsOVaffzjafUM9L5VKZDLw0I_pPTQ&oe=6B2EC1E2",
-        "https://scontent.xx.fbcdn.net/v/t39.99422-6/972154036_1043979461465228_6393768673620753172_n.png?stp=dst-jpg_tt6&cstp=mx1201x1200&ctp=s1201x1200&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=uDFH592Z9qYQ7kNvwHWyJ0Q&_nc_oc=Ado9zZIdbTtk6MQT3DhgOp6nHNzRSRntRQ7ck0IQKBQpae5ZljbSsAUCdO5J0Kqx3VY&_nc_zt=14&_nc_ht=scontent.ffxe1-1.fna&_nc_gid=MNfZpunBqxPo99Xph22vNA&_nc_ss=70389&oh=00_AQXqJDLSUu7ahXxR5lsjv0dPI2AGTLhiKV8vCuo1FLEADQ&oe=6B2EC68F"
-      ],
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02tWEwPYq5UJQAkfHxdHxZsJ7bPTXZLt2ieiwjiZwVs9HJ7nH9jcyavfZ7qKJVfirWl",
-      "type": "photo",
-      "as_reel": false,
-      "asset_id": null,
-      "asset_goc": null
-    },
     "229": {
       "when": "2026-12-21T10:30:00+00:00",
       "post_ids": {
