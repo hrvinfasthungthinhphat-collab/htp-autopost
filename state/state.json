@@ -20,18 +20,6 @@
       ],
       "created": "2026-12-21T12:07:04.934399+00:00"
     },
-    "243": {
-      "type": "video",
-      "as_reel": true,
-      "asset_id": 926408631,
-      "asset_goc": 926408631,
-      "source_id": "1496561066025476",
-      "source_url": "https://www.facebook.com/reel/1488596532724025/",
-      "message": "Chi phí nuôi xe mỗi tháng luôn là bài toán khiến nhiều gia đình đắn đo nhất khi quyết định xuống tiền mua ô tô. Lựa chọn VinFast VF 6, hành trình sở hữu một phương tiện che mưa che nắng bỗng trở nên nhẹ gánh hơn bao giờ hết nhờ những trợ lực tài chính vô cùng thiết thực:\n\nMỞ KHÓA VF 6 – NHẬN LOẠT ƯU ĐÃI HẤP DẪN CUỐI NĂM 🎯🚙\n\n💰 Ưu đãi lên tới 75 triệu đồng*\n✨ Trút bỏ hoàn toàn nỗi lo biến động giá xăng với chi phí nhiên liệu 0 đồng*.\n🌿 Chính sách Vì Tương Lai Xanh tiếp tục áp dụng đến 31/12/2026*\n✨ Dễ dàng rước ngay chiếc SUV điện khỏe khoắn, tiện nghi để nâng tầm chất lượng di chuyển cho cả nhà.\nThời gian ưu đãi đã được kéo dài, nhưng cơ hội vẫn có hạn.\n\n👉 Mở khóa ưu đãi – sở hữu VF 6 ngay hôm nay.\n\n*Chương trình áp dụng kèm điều kiện và điều khoản hiện hành.\n\nNhắn tin ngay cho VinFast Hưng Thịnh Phát để được tính toán bài toán lăn bánh tối ưu và tiết kiệm nhất cho gia đình mình!\n\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-23T07:06:15.010843+00:00"
-    },
     "244": {
       "type": "video",
       "as_reel": true,
@@ -269,7 +257,8 @@
     "row202",
     "row203",
     "row204",
-    "row205"
+    "row205",
+    "row206"
   ],
   "seen": [
     "1458042346544015",
@@ -543,7 +532,7 @@
     "1496623066019276",
     "1496642656017317"
   ],
-  "inbox_since": 205,
+  "inbox_since": 206,
   "last_fetch": "2026-12-23T07:06:15.010843+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -588,8 +577,7 @@
     "2026-12-20": 5,
     "2026-12-21": 4,
     "2026-12-22": 6,
-    "2026-12-23": 4,
-    "2026-11-20": 2
+    "2026-12-23": 5
   },
   "post_times": [
     "2026-12-21T08:21:23.134033+00:00",
@@ -604,7 +592,24 @@
     "2026-12-23T01:00:00+00:00",
     "2026-12-23T03:00:00+00:00",
     "2026-12-23T06:00:00+00:00",
-    "2026-12-23T04:30:00+00:00"
+    "2026-12-23T04:30:00+00:00",
+    "2026-12-23T13:00:00+00:00"
   ],
-  "scheduled": {}
+  "scheduled": {
+    "243": {
+      "when": "2026-12-23T13:00:00+00:00",
+      "post_ids": {
+        "1095519086975480": "40783481684599534",
+        "1043219388877425": "1926834945328978",
+        "1050617144799590": "4622438924700406"
+      },
+      "message": "Chi phí nuôi xe mỗi tháng luôn là bài toán khiến nhiều gia đình đắn đo nhất khi quyết định xuống tiền mua ô tô. Lựa chọn VinFast VF 6, hành trình sở hữu một phương tiện che mưa che nắng bỗng trở nên nhẹ gánh hơn bao giờ hết nhờ những trợ lực tài chính vô cùng thiết thực:\n\nMỞ KHÓA VF 6 – NHẬN LOẠT ƯU ĐÃI HẤP DẪN CUỐI NĂM 🎯🚙\n\n💰 Ưu đãi lên tới 75 triệu đồng*\n✨ Trút bỏ hoàn toàn nỗi lo biến động giá xăng với chi phí nhiên liệu 0 đồng*.\n🌿 Chính sách Vì Tương Lai Xanh tiếp tục áp dụng đến 31/12/2026*\n✨ Dễ dàng rước ngay chiếc SUV điện khỏe khoắn, tiện nghi để nâng tầm chất lượng di chuyển cho cả nhà.\nThời gian ưu đãi đã được kéo dài, nhưng cơ hội vẫn có hạn.\n\n👉 Mở khóa ưu đãi – sở hữu VF 6 ngay hôm nay.\n\n*Chương trình áp dụng kèm điều kiện và điều khoản hiện hành.\n\nNhắn tin ngay cho VinFast Hưng Thịnh Phát để được tính toán bài toán lăn bánh tối ưu và tiết kiệm nhất cho gia đình mình!\n\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [],
+      "source_url": "https://www.facebook.com/reel/1488596532724025/",
+      "type": "video",
+      "as_reel": true,
+      "asset_id": 926408631,
+      "asset_goc": 926408631
+    }
+  }
 }
