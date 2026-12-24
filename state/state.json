@@ -207,6 +207,26 @@
       "photo_ids": {},
       "src_images": [],
       "created": "2026-12-24T07:06:14.173075+00:00"
+    },
+    "256": {
+      "source_id": "1497711839243732",
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0YWehynWeqS1gJh9wUK84Uhgf2Aei8WDxqgUz5aYA5h2FWHtSQKfjA8j3LUoR5JpFl",
+      "message": "VF 5 – VẬN HÀNH ÊM ÁI, ĐỒNG HÀNH HIỆU QUẢ\n \nĐi làm trong phố hay đổi gió cuối tuần, cùng VF 5 tận hưởng những chuyến đi êm ái và chủ động với lịch trình của riêng bạn.\n⚡ Công suất tối đa 100 kW (134 hp) – đáp ứng nhu cầu di chuyển hằng ngày.\n🔄 Mô-men xoắn cực đại 135 Nm – mang đến trải nghiệm cầm lái linh hoạt.\n🔋 Quãng đường di chuyển 326 km/lần sạc theo chuẩn NEDC – thuận tiện lên kế hoạch cho những điểm đến tiếp theo.\n \nVF 5 – Người bạn đồng hành thông minh và hiệu quả, sẵn sàng cùng bạn trên mỗi hành trình.\n \n#VinFast #VF5\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {
+        "1043219388877425": [
+          "122148685466809607"
+        ],
+        "1095519086975480": [
+          "122105325794539288"
+        ],
+        "1050617144799590": [
+          "122141082086984098"
+        ]
+      },
+      "src_images": [
+        "https://scontent-phl2-1.xx.fbcdn.net/v/t39.99422-6/981435972_2286190768963332_4735247339474885514_n.png?stp=dst-jpg_tt6&cstp=mx1638x2048&ctp=s640x640&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ALDw7QnCLrIQ7kNvwFwFpiw&_nc_oc=AdrjHev29G7QvWxXJfzAwy6q3UtvyLgAJysc1EIqLrJ9Y6CXyHcmGBj_V93IhuwzvdUNtxlRoZtWr9jzl5ySui1O&_nc_zt=14&_nc_ht=scontent-phl2-1.xx&_nc_gid=spptWvVIfYuF3IfjFjvd0A&_nc_ss=70389&oh=00_AQVI16krM7U_KMggUjiSOW47N_bcXYdDtoft6TcB3tVsCg&oe=6B32B5D6"
+      ],
+      "created": "2026-12-24T08:13:08.238589+00:00"
     }
   },
   "zalo_done": [
@@ -703,7 +723,8 @@
     "1497510935930489",
     "1497552809259635",
     "1497653032582946",
-    "1497672375914345"
+    "1497672375914345",
+    "1497711839243732"
   ],
   "inbox_since": 211,
   "last_fetch": "2026-12-24T07:06:14.173075+00:00",
@@ -713,7 +734,7 @@
     "1458994806448769": 1
   },
   "bootstrapped": true,
-  "next_code": 256,
+  "next_code": 257,
   "recent_hooks": [
     "Mỗi lần nhìn ông bà hay con trẻ bước lên xe, điều người lái xe an tâm nhất không phải là xe chạy nhanh thế nào, mà là không gian bên trong có đủ rộng ",
     "Đầu tư một phương tiện kinh doanh, chiếc xe sinh lời tốt nhất chính là chiếc xe giúp bác tài nhẹ gánh chi phí vận hành mỗi ngày. VinFast VF Limo Green",
@@ -726,7 +747,7 @@
   ],
   "usage": {
     "month": "2026-12",
-    "usd": 2.5688,
+    "usd": 2.5755,
     "posts": 263,
     "photos": 344,
     "warned": false
