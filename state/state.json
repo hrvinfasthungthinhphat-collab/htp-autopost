@@ -211,6 +211,30 @@
       "asset_id": 932002839,
       "asset_goc": 932002839,
       "done_pages": []
+    },
+    "264": {
+      "type": "video",
+      "as_reel": true,
+      "asset_id": 938301183,
+      "asset_goc": 938301183,
+      "source_id": "1498506595830923",
+      "source_url": "https://www.facebook.com/reel/2538571133219652/",
+      "message": "Cả tuần đầu tắt mặt tối với đống báo cáo ở văn phòng, đến chiều thứ Bảy chỉ muốn phóng ngay chiếc xe nhỏ xinh dạo một vòng thành phố, ghé quán cà phê quen thuộc và tận hưởng trọn vẹn sự tự do.\n\nĐể những buổi dạo phố cuối tuần thêm phần hứng khởi, một chiếc xe mang đậm cá tính bản thân đóng vai trò cực kỳ quan trọng. Bộ sưu tập 7 lựa chọn màu sắc đa dạng của VinFast VF 3 chính là chìa khóa để bạn thoải mái thể hiện phong cách độc bản trên mọi cung đường.\n\nChọn màu xe bạn yêu, đón năm mới thêm sắc màu cùng ưu đãi 3%* được nối dài đến hết 31.12.2026 chương trình \"Vì tương lai xanh\".\n\nChần chừ gì mà chưa ghé đại lý để tìm ngay gam màu hợp gu nhất?\n\n(*) Áp dụng có điều kiện và điều khoản.\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF3 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {},
+      "src_images": [],
+      "created": "2026-12-25T03:32:51.017030+00:00"
+    },
+    "265": {
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 938309351,
+      "asset_goc": 938309351,
+      "source_id": "1498539752494274",
+      "source_url": "https://www.facebook.com/reel/29894289570210203/",
+      "message": "🎄 VINFAST VF 9 – GIÁNG SINH AN LÀNH, TRAO \"ƯU ĐÃI XỨNG TẦM\"\n \nMùa lễ hội là dịp để dành tặng những người thân yêu món quà đặc biệt, cùng nhau tận hưởng những hành trình đáng nhớ và đón chờ những khởi đầu mới.\n \nVới thiết kế sang trọng, không gian rộng rãi cùng trải nghiệm vận hành êm ái, VinFast VF 9 đồng hành cùng gia đình bạn trên những chuyến đi ngập tràn cảm xúc mùa Giáng sinh.\n \n🎁 Đón mùa lễ hội với ưu đãi lên đến 76 triệu đồng* khi sở hữu VF 9.\nVinFast kính chúc Quý khách hàng và gia đình một mùa Giáng sinh an lành, ấm áp và trọn vẹn yêu thương!\n \n(*) Chương trình áp dụng kèm điều kiện, điều khoản.\n#VinFast #VF9 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {},
+      "src_images": [],
+      "created": "2026-12-25T03:32:51.017030+00:00"
     }
   },
   "zalo_done": [
@@ -721,37 +745,40 @@
     "1497786789236237",
     "1497799945901588",
     "1497842745897308",
-    "1498562112492038"
+    "1498562112492038",
+    "1498609975820585",
+    "1498506595830923",
+    "1498539752494274"
   ],
   "inbox_since": 219,
-  "last_fetch": "2026-12-24T23:06:07.979045+00:00",
+  "last_fetch": "2026-12-25T03:32:51.017030+00:00",
   "fails": {
     "1458834899798093": 2,
     "1459463626401887": 2,
     "1458994806448769": 1
   },
   "bootstrapped": true,
-  "next_code": 264,
+  "next_code": 266,
   "recent_hooks": [
-    "Cầm vô lăng chiếc xe đưa vợ con và ông bà đi chơi cuối tuần, điều khiến tôi thấy nhẹ lòng nhất không phải là xe bốc hay đẹp, mà là sự yên tâm tuyệt đố",
-    "🎄 GIÁNG SINH RINH VF 5 – MUA XE NHẬN \"QUÀ\", ĐẦY ẮP NIỀM VUI",
     "Ưu Đãi Nối Dài - Chuyển Đổi Xanh 3% Sở Hữu VinFast VF 2.",
     "Tính toán kỹ càng bài toán kinh tế khi cầm lái một chiếc SUV cỡ lớn mới thấy, việc tối ưu chi phí vận hành hàng ngày mang lại sự nhẹ nhõm lớn nhường n",
     "🎄 GIÁNG SINH AN LÀNH – TRỌN VẸN YÊU THƯƠNG",
     "Sáng nay chở con đến trường, đứng chờ đèn đỏ giữa dòng xe cộ ken đặc, tiếng máy nổ inh ỏi và khói bụi mịt mù tự dưng làm mình thấy ngột ngạt quá. Tự h",
     "Tự lái một chiếc xe mang đậm dấu ấn cá nhân giữa dòng người đông đúc cuối năm, cảm giác thu hút mọi ánh nhìn thực ra không khó như bạn nghĩ.",
-    "Chở gia đình nhỏ đi trên những cung đường quen thuộc, điều khiến người cầm lái cảm thấy ấm áp nhất chính là sự an tâm trọn vẹn trong từng khoảnh khắc."
+    "Chở gia đình nhỏ đi trên những cung đường quen thuộc, điều khiến người cầm lái cảm thấy ấm áp nhất chính là sự an tâm trọn vẹn trong từng khoảnh khắc.",
+    "Cả tuần đầu tắt mặt tối với đống báo cáo ở văn phòng, đến chiều thứ Bảy chỉ muốn phóng ngay chiếc xe nhỏ xinh dạo một vòng thành phố, ghé quán cà phê ",
+    "🎄 VINFAST VF 9 – GIÁNG SINH AN LÀNH, TRAO \"ƯU ĐÃI XỨNG TẦM\""
   ],
   "usage": {
     "month": "2026-12",
-    "usd": 2.6638,
-    "posts": 269,
+    "usd": 2.6839,
+    "posts": 272,
     "photos": 352,
     "warned": false
   },
   "drafts_day": {
     "day": "2026-12-25",
-    "count": 0
+    "count": 2
   },
   "token_warned": true,
   "posts_day": {
@@ -768,7 +795,8 @@
     "2026-12-22": 6,
     "2026-12-23": 5,
     "2026-12-24": 5,
-    "2026-12-25": 3
+    "2026-12-25": 3,
+    "2026-11-20": 2
   },
   "post_times": [
     "2026-12-23T03:00:00+00:00",
@@ -785,21 +813,6 @@
     "2026-12-25T02:45:51.020134+00:00"
   ],
   "scheduled": {
-    "260": {
-      "when": "2026-12-25T03:00:00+00:00",
-      "post_ids": {
-        "1043219388877425": "4184425381693799",
-        "1095519086975480": "1202499959403343",
-        "1050617144799590": "1159634996961859"
-      },
-      "message": "Tự lái một chiếc xe mang đậm dấu ấn cá nhân giữa dòng người đông đúc cuối năm, cảm giác thu hút mọi ánh nhìn thực ra không khó như bạn nghĩ.\n\nKhoác lên mình tinh thần rộn ràng của mùa lễ hội, VinFast VF 3 chính là mảnh ghép hoàn hảo để bạn tự tin tung tăng phố thị, thoải mái bộc lộ chất riêng và tận hưởng trọn vẹn những ngày cuối năm theo nhịp sống của chính mình.\n\n• 7 lựa chọn màu sắc đa dạng giúp bạn dễ dàng chọn được tông màu hợp mệnh, luôn tỏa sáng ở bất cứ góc phố nào.\n• Hành trình vi vu thả ga nhờ khả năng di chuyển 215 km/lần sạc (NEDC), giúp bạn luôn chủ động trong mọi lịch trình hẹn hò.\n• Thư giãn trọn vẹn với màn hình giải trí 10 inch, nơi bạn bật những bản nhạc quen thuộc và tận hưởng không khí cuối năm ngay trên xe.\n\n(*) Hình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF3 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [],
-      "source_url": "https://www.facebook.com/reel/1195442699521640/",
-      "type": "video",
-      "as_reel": true,
-      "asset_id": 934038543,
-      "asset_goc": 934038543
-    },
     "259": {
       "when": "2026-12-25T07:00:00+00:00",
       "post_ids": {
