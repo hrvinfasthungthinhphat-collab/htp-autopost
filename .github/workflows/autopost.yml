@@ -1,8 +1,6 @@
 name: VinFast HTP AutoPost
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # 30 phút chạy 1 lần (GitHub có thể trễ vài phút)
   workflow_dispatch:
     inputs:
       force_fetch:
