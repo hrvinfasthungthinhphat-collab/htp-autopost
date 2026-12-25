@@ -211,26 +211,6 @@
       "asset_id": 932002839,
       "asset_goc": 932002839,
       "done_pages": []
-    },
-    "263": {
-      "source_id": "1498562112492038",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02DVC463QkzobxfHKvqymrgkEbmE94CL5AWMJzE1UER7jJQrk57M32vV2iowXFpwBJl",
-      "message": "Chở gia đình nhỏ đi trên những cung đường quen thuộc, điều khiến người cầm lái cảm thấy ấm áp nhất chính là sự an tâm trọn vẹn trong từng khoảnh khắc.\n\nGhé gian hàng VinFast để trực tiếp lái thử xe và mở khóa đặc quyền khi đặt cọc tại sự kiện*: \n✅ Giảm trực tiếp 1.000.000 VNĐ/xe & tặng 01 chai rượu vang cao cấp theo dòng xe \n🎉 Sự kiện khép lại chuỗi hoạt động “Thu xăng đổi điện” sẽ chính thức diễn ra từ 25–27/12/2026, mang đến những thời khắc cuối cùng đầy mong chờ tại các TTTM Vincom trên toàn quốc.\n✅ Cơ hội mua xe VinFast trúng chiếc VF 2 cuối cùng trong giải \n\n(*) Áp dụng có điều kiện và điều khoản. Hình ảnh chỉ mang tính chất minh họa và có thể khác biệt so với sản phẩm thực tế. \n\nMời anh chị và gia đình ghé showroom VinFast Hưng Thịnh Phát ngày mai để cùng trải nghiệm và tận hưởng không khí sự kiện.\n\n#VinFast #ThuXangDoiDien #ViTuongLaiXanh #ChonXeChonVinFast #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1050617144799590": [
-          "122141158898984098"
-        ],
-        "1095519086975480": [
-          "122105343416539288"
-        ],
-        "1043219388877425": [
-          "122148780746809607"
-        ]
-      },
-      "src_images": [
-        "https://scontent-lga3-2.xx.fbcdn.net/v/t39.99422-6/983241229_1728414028840860_8854536800609653253_n.png?stp=dst-jpg_tt6&cstp=mx1600x2000&ctp=s640x640&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=_VyOcNXXTugQ7kNvwFiVqsx&_nc_oc=AdqgjETx72ENimz43YKYZdWxy_uhLkF9LAFPfcFILDI_4QGBJi-M4ablzfiPl2CIyeBryM7p_Tz5wgrgOvGeIUxu&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=G1tCVe0rgAT4azJrJf8tXA&_nc_ss=70389&oh=00_AQW1gsBrnsqgmvuSftlz2-AaNyQQ07cCx--wR8pqpUVFnA&oe=6B3394E3"
-      ],
-      "created": "2026-12-25T02:39:08.416205+00:00"
     }
   },
   "zalo_done": [
@@ -450,7 +430,8 @@
     "row215",
     "row216",
     "row217",
-    "row218"
+    "row218",
+    "row219"
   ],
   "seen": [
     "1458042346544015",
@@ -742,7 +723,7 @@
     "1497842745897308",
     "1498562112492038"
   ],
-  "inbox_since": 218,
+  "inbox_since": 219,
   "last_fetch": "2026-12-24T23:06:07.979045+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -787,8 +768,7 @@
     "2026-12-22": 6,
     "2026-12-23": 5,
     "2026-12-24": 5,
-    "2026-12-25": 2,
-    "2026-11-20": 2
+    "2026-12-25": 3
   },
   "post_times": [
     "2026-12-23T03:00:00+00:00",
@@ -801,7 +781,8 @@
     "2026-12-24T08:21:19.168883+00:00",
     "2026-12-24T10:30:00+00:00",
     "2026-12-25T03:00:00+00:00",
-    "2026-12-25T07:00:00+00:00"
+    "2026-12-25T07:00:00+00:00",
+    "2026-12-25T02:45:51.020134+00:00"
   ],
   "scheduled": {
     "260": {
