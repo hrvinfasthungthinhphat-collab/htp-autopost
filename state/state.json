@@ -211,26 +211,6 @@
       "asset_id": 932002839,
       "asset_goc": 932002839,
       "done_pages": []
-    },
-    "268": {
-      "source_id": "1498924639122452",
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02KvUJWm6SAQjznoVGRJKAFgYk3A99r4vaqWBQBiG5pBArP2HUQBQANmWkjWZDx4BNl",
-      "message": "🚗 Càng đi nhiều, người chọn xe điện càng thấy quyết định của mình sáng suốt khi bài toán chi phí nhiên liệu được giải quyết trọn vẹn ở mức 0 đồng.\n\nTận hưởng đặc quyền miễn phí sạc tại hệ thống trạm V-Green trên toàn quốc đến hết ngày 10/02/2029 khi sở hữu ô tô điện VinFast.\n\n✨ Tự do lăn bánh muôn nơi mà không cần bận tâm về tiền nạp năng lượng.\n⚡ Trải nghiệm trọn vẹn từng khoảnh khắc cầm lái êm ái, bứt phá xanh trên mọi cung đường.\n\n👉 Nhắn tin cho VinFast Hưng Thịnh Phát ngay hôm nay để nhận tư vấn phương án xe tối ưu nhất cho bạn!\n\n#VinFast #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {
-        "1050617144799590": [
-          "122141195150984098"
-        ],
-        "1095519086975480": [
-          "122105351618539288"
-        ],
-        "1043219388877425": [
-          "122148872978809607"
-        ]
-      },
-      "src_images": [
-        "https://scontent-sea5-2.xx.fbcdn.net/v/t39.99422-6/978963101_1001491846098390_8942009254294816142_n.png?stp=dst-jpg_tt6&cstp=mx2000x1598&ctp=s2000x1598&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=BfFt5mUh4YEQ7kNvwEYrYg6&_nc_oc=Adpua9ZEFfTzqNrUKEDWb4tYbZ74NyuyH6GNgDW_-aPOrpwXGWIrEsf6ej2wTiUYxN6uq8i67-uA8GRs9mJ4l4X2&_nc_zt=14&_nc_ht=scontent-sea5-2.xx&_nc_gid=BYjibbOWY96vToBy3-D0rw&_nc_ss=70389&oh=00_AQU3lDCuz-e5deSWdah-VO44t17idfLZaWbR0wC2eG3ulw&oe=6B342FCB"
-      ],
-      "created": "2026-12-25T10:29:55.697124+00:00"
     }
   },
   "zalo_done": [
@@ -456,7 +436,8 @@
     "row221",
     "row222",
     "row223",
-    "row224"
+    "row224",
+    "row225"
   ],
   "seen": [
     "1458042346544015",
@@ -755,7 +736,7 @@
     "1498829455798637",
     "1498924639122452"
   ],
-  "inbox_since": 224,
+  "inbox_since": 225,
   "last_fetch": "2026-12-25T08:45:40.261459+00:00",
   "fails": {
     "1458834899798093": 2,
@@ -800,8 +781,7 @@
     "2026-12-23": 5,
     "2026-12-24": 5,
     "2026-12-25": 6,
-    "2026-12-26": 1,
-    "2026-11-20": 2
+    "2026-12-26": 2
   },
   "post_times": [
     "2026-12-23T13:00:00+00:00",
@@ -816,7 +796,8 @@
     "2026-12-25T10:30:00+00:00",
     "2026-12-25T12:00:00+00:00",
     "2026-12-25T08:52:14.037162+00:00",
-    "2026-12-26T02:00:00+00:00"
+    "2026-12-26T02:00:00+00:00",
+    "2026-12-26T03:00:00+00:00"
   ],
   "scheduled": {
     "264": {
@@ -864,6 +845,23 @@
         "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/981973942_1929863304679464_3760639810865682309_n.png?stp=dst-jpg_tt6&cstp=mx1200x1201&ctp=s1200x1201&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=MP8w_2_R2BsQ7kNvwHzxOQz&_nc_oc=Adr8UoThVfD1LSdNKUZy6ZYMmxTLyaAsR1q9_6On0E89R0vwyrReEPwsxapfvJDwmRE&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=QSNI4yyQ77v3zltDoCUf1A&_nc_ss=70389&oh=00_AQWQR1jqT8alim9OfhdOinzHhik16NBdVsOnrVYh9q1oXw&oe=6B33F2EE"
       ],
       "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0UhHLUDJasFEKeENycszMgUHXkZLeTogJzTm43jkwz8ALhbZaucgfz3KojuPtB4Mkl",
+      "type": "photo",
+      "as_reel": false,
+      "asset_id": null,
+      "asset_goc": null
+    },
+    "268": {
+      "when": "2026-12-26T03:00:00+00:00",
+      "post_ids": {
+        "1050617144799590": "1050617144799590_122141195852984098",
+        "1095519086975480": "1095519086975480_122105351822539288",
+        "1043219388877425": "1043219388877425_122148873848809607"
+      },
+      "message": "🚗 Càng đi nhiều, người chọn xe điện càng thấy quyết định của mình sáng suốt khi bài toán chi phí nhiên liệu được giải quyết trọn vẹn ở mức 0 đồng.\n\nTận hưởng đặc quyền miễn phí sạc tại hệ thống trạm V-Green trên toàn quốc đến hết ngày 10/02/2029 khi sở hữu ô tô điện VinFast.\n\n✨ Tự do lăn bánh muôn nơi mà không cần bận tâm về tiền nạp năng lượng.\n⚡ Trải nghiệm trọn vẹn từng khoảnh khắc cầm lái êm ái, bứt phá xanh trên mọi cung đường.\n\n👉 Nhắn tin cho VinFast Hưng Thịnh Phát ngay hôm nay để nhận tư vấn phương án xe tối ưu nhất cho bạn!\n\n#VinFast #ViTuongLaiXanh #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "src_images": [
+        "https://scontent-sea5-2.xx.fbcdn.net/v/t39.99422-6/978963101_1001491846098390_8942009254294816142_n.png?stp=dst-jpg_tt6&cstp=mx2000x1598&ctp=s2000x1598&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=BfFt5mUh4YEQ7kNvwEYrYg6&_nc_oc=Adpua9ZEFfTzqNrUKEDWb4tYbZ74NyuyH6GNgDW_-aPOrpwXGWIrEsf6ej2wTiUYxN6uq8i67-uA8GRs9mJ4l4X2&_nc_zt=14&_nc_ht=scontent-sea5-2.xx&_nc_gid=BYjibbOWY96vToBy3-D0rw&_nc_ss=70389&oh=00_AQU3lDCuz-e5deSWdah-VO44t17idfLZaWbR0wC2eG3ulw&oe=6B342FCB"
+      ],
+      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid02KvUJWm6SAQjznoVGRJKAFgYk3A99r4vaqWBQBiG5pBArP2HUQBQANmWkjWZDx4BNl",
       "type": "photo",
       "as_reel": false,
       "asset_id": null,
