@@ -211,18 +211,6 @@
       "asset_id": 932002839,
       "asset_goc": 932002839,
       "done_pages": []
-    },
-    "272": {
-      "type": "video",
-      "as_reel": true,
-      "asset_id": 944261783,
-      "asset_goc": 944261783,
-      "source_id": "1499655125716070",
-      "source_url": "https://www.facebook.com/reel/2252535249025961/",
-      "message": "Nhiều tài xế từng thừa nhận rằng, trước khi cầm vô lăng xe điện, họ phải tính toán từng khoản tiền đổ xăng, xót ruột mỗi lần xe gầm rú kẹt cứng giữa phố đông giờ tan tầm. Thế nhưng, cảm giác bận lòng đó hoàn toàn biến mất ngay khi chuyển sang không gian tĩnh lặng, mượt mà và tiết kiệm của xe điện VinFast.\n\nMỞ MÀN 3 NGÀY CUỐI CÙNG CỦA CHUỖI SỰ KIỆN “THU XĂNG ĐỔI ĐIỆN” 🎄\nHòa cùng không khí Giáng sinh, các gian hàng VinFast tại hệ thống TTTM Vincom toàn quốc hôm nay đón nhiều lượt khách ghé trải nghiệm dàn ô tô điện, lái thử thực tế và nhận loạt quà tặng, ưu đãi cuối năm*. \n📍 3 ngày cuối cùng (25–27/12/2026) - lên lịch ghé ngay kẻo lỡ!\n(*) Áp dụng có điều kiện và điều khoản. \n\nHãy nhắn tin cho VinFast Hưng Thịnh Phát ngay hôm nay để đặt lịch trải nghiệm thực tế và nhận trọn vẹn đặc quyền trong giai đoạn nước rút này! 🚗💨\n\n#VinFast #ThuXangDoiDien #ViTuongLaiXanh #ChonXeChonVinFast #Vincom #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-26T03:40:06.825972+00:00"
     }
   },
   "zalo_done": [
@@ -453,7 +441,8 @@
     "row226",
     "row227",
     "row228",
-    "row229"
+    "row229",
+    "row230"
   ],
   "seen": [
     "1458042346544015",
@@ -757,7 +746,7 @@
     "1499625825719000",
     "1499655125716070"
   ],
-  "inbox_since": 229,
+  "inbox_since": 230,
   "last_fetch": "2026-12-26T03:40:06.825972+00:00",
   "fails": {
     "1458834899798093": 2,
