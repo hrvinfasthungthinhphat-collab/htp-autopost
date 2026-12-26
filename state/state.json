@@ -211,6 +211,18 @@
       "asset_id": 932002839,
       "asset_goc": 932002839,
       "done_pages": []
+    },
+    "271": {
+      "type": "video",
+      "as_reel": true,
+      "asset_id": 944139893,
+      "asset_goc": 944139893,
+      "source_id": "https://www.facebook.com/share/r/1ABJe4zLUD/",
+      "source_url": "https://www.facebook.com/share/r/1ABJe4zLUD/",
+      "message": "VF 7 – 4 ĐIỂM CHẠM CỦA PHONG CÁCH\n\nDáng xe thể thao, đường mái vuốt thấp cùng dải đèn chữ V đặc trưng tạo nên một VF 7 đầy cá tính.\n\nThư thái trong không gian khoáng đạt với khoang lái tối giản và công nghệ thông minh. Phấn khích sau tay lái với công suất lên tới 260 kW.\n\n🎬 Xem video để khám phá những dấu ấn làm nên phong cách riêng của VF 7.\n \n#VinFast #VF7 #ViTuongLaiXanh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {},
+      "src_images": [],
+      "created": "2026-12-26T03:05:23.257979+00:00"
     }
   },
   "zalo_done": [
@@ -739,7 +751,8 @@
     "1498829455798637",
     "1498924639122452",
     "1498988989116017",
-    "1499026582445591"
+    "1499026582445591",
+    "https://www.facebook.com/share/r/1ABJe4zLUD/"
   ],
   "inbox_since": 228,
   "last_fetch": "2026-12-25T23:40:06.281098+00:00",
@@ -749,7 +762,7 @@
     "1458994806448769": 1
   },
   "bootstrapped": true,
-  "next_code": 271,
+  "next_code": 272,
   "recent_hooks": [
     "Tự lái một chiếc xe mang đậm dấu ấn cá nhân giữa dòng người đông đúc cuối năm, cảm giác thu hút mọi ánh nhìn thực ra không khó như bạn nghĩ.",
     "Chở gia đình nhỏ đi trên những cung đường quen thuộc, điều khiến người cầm lái cảm thấy ấm áp nhất chính là sự an tâm trọn vẹn trong từng khoảnh khắc.",
@@ -762,7 +775,7 @@
   ],
   "usage": {
     "month": "2026-12",
-    "usd": 2.7789,
+    "usd": 2.7856,
     "posts": 281,
     "photos": 360,
     "warned": false
@@ -786,7 +799,8 @@
     "2026-12-23": 5,
     "2026-12-24": 5,
     "2026-12-25": 6,
-    "2026-12-26": 5
+    "2026-12-26": 5,
+    "2026-11-20": 2
   },
   "post_times": [
     "2026-12-24T13:00:00+00:00",
