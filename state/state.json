@@ -1,17 +1,5 @@
 {
   "pending": {
-    "254": {
-      "type": "video",
-      "as_reel": true,
-      "asset_id": 932941809,
-      "asset_goc": 932941809,
-      "source_id": "1497653032582946",
-      "source_url": "https://www.facebook.com/reel/1944777886510089/",
-      "message": "Ưu Đãi Nối Dài - Chuyển Đổi Xanh 3% Sở Hữu VinFast VF 2.\n\nCơ hội sở hữu chiếc ô tô đầu đời thêm rộng mở khi ưu đãi chương trình \"Vì tương lai xanh\" 3%* dành cho VinFast VF 2 được nối dài đến hết 31.12.2026.\n\nNhìn chiếc xe nhỏ gọn lướt nhẹ qua những con phố đông đúc giờ cao điểm, chợt nhận ra việc di chuyển trong đô thị chưa bao giờ nhẹ nhàng đến thế. Không còn tiếng động cơ gầm rú hay mùi khói bụi khó chịu, mỗi hành trình đưa đón con đi học hay ghé chợ cuối ngày giờ đây đều là những phút giây thư thái thực sự.\n\n(*) Áp dụng có điều kiện và điều khoản\nHình ảnh mang tính chất minh họa, được tạo bởi AI.\n#VinFast #VF2 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "photo_ids": {},
-      "src_images": [],
-      "created": "2026-12-24T07:06:14.173075+00:00"
-    },
     "258": {
       "type": "video",
       "as_reel": false,
@@ -583,7 +571,7 @@
     "1500634552284794"
   ],
   "inbox_since": 230,
-  "last_fetch": "2026-12-27T03:40:05.017035+00:00",
+  "last_fetch": "2026-12-27T07:39:59.325553+00:00",
   "fails": {
     "1458834899798093": 2,
     "1459463626401887": 2,
@@ -603,8 +591,8 @@
   ],
   "usage": {
     "month": "2026-12",
-    "usd": 2.8861,
-    "posts": 296,
+    "usd": 2.9062,
+    "posts": 299,
     "photos": 360,
     "warned": false
   },
