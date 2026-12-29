@@ -607,23 +607,5 @@
     "2026-12-29T06:00:00+00:00",
     "2026-12-29T07:30:00+00:00"
   ],
-  "scheduled": {
-    "278": {
-      "when": "2026-12-29T07:30:00+00:00",
-      "post_ids": {
-        "1050617144799590": "1050617144799590_122141532620984098",
-        "1095519086975480": "1095519086975480_122105431532539288",
-        "1043219388877425": "1043219388877425_122149289594809607"
-      },
-      "message": "Mỗi lần cầm bảng kê chi phí vận hành hằng tháng, không ít chủ xe từng giật mình vì số tiền hao hụt cho nhiên liệu và bảo dưỡng. Thế nhưng, câu chuyện ấy hoàn toàn thay đổi khi bạn chuyển sang một phương án di chuyển hiện đại hơn, nơi từng kilomet lăn bánh đều tối ưu hóa tối đa túi tiền của gia đình.\n\nMùa lễ hội, dù là những chuyến dạo phố hay hành trình về quê sum họp, VF 6 luôn đồng hành cùng gia đình với những công nghệ hỗ trợ lái thông minh.\nĐể những hành trình thêm phần thảnh thơi và an toàn tuyệt đối, mẫu SUV thông minh này được trang bị những công nghệ hỗ trợ lái tiên tiến nhất:\n🔹 Camera 360° – Bao quát không gian xung quanh xe.\n🔹 HUD – Hiển thị thông tin ngay trên kính lái, giúp duy trì sự tập trung.\n🔹 Cảnh báo điểm mù – Hỗ trợ chuyển làn an toàn hơn.\n\n(*) Trang bị tùy theo phiên bản.\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [
-        "https://scontent-hou1-1.xx.fbcdn.net/v/t39.99422-6/981943564_1822867769008545_7414463002010217986_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=pZNz_mep84MQ7kNvwFSCoEL&_nc_oc=AdqzfdaIN2Lb2LsB7hr_iiFKEEL7CWBPZdpgONGlSc1UsLbGNk-c-W_gaoX-iDsKi4HBOXpHmw1pdvwXjqFW_pd0&_nc_zt=14&_nc_ht=scontent-hou1-1.xx&_nc_gid=w4tvkGOcA7bQHuW2fEM-Cw&_nc_ss=70389&oh=00_AQYrK400xTCvnAoOSReQAyUYvHAoscyOgkGBvMQx-0U8bA&oe=6B38BC8E"
-      ],
-      "source_url": "https://www.facebook.com/VinFastAuto.Official/posts/pfbid0RqHVnLJewroaUzbJigQtaysRvubnaFigqfjy8beDAZoVaJKtwGArrXVopRMkLEGEl",
-      "type": "photo",
-      "as_reel": false,
-      "asset_id": null,
-      "asset_goc": null
-    }
-  }
+  "scheduled": {}
 }
