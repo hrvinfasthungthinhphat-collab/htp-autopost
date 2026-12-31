@@ -251,6 +251,18 @@
       "photo_ids": {},
       "src_images": [],
       "created": "2026-12-31T10:00:45.477345+00:00"
+    },
+    "299": {
+      "type": "video",
+      "as_reel": false,
+      "asset_id": 980784467,
+      "asset_goc": 980784467,
+      "source_id": "1505714181776831",
+      "source_url": "https://www.facebook.com/reel/1713057190134485/",
+      "message": "Một khi đã trực tiếp cầm lái VF 6, rất khó để bạn muốn quay lại cảm giác của những dòng xe truyền thống cùng tầm. Chiếc SUV điện này không chỉ ghi điểm bởi độ đầm chắc và ngập tràn công nghệ thông minh, mà còn mang đến cơ hội sở hữu dễ dàng hơn bao giờ hết: ✨\n\n⏰ NGÀY CUỐI CÙNG – SỞ HỮU VF 6 VỚI ƯU ĐÃI TỚI 75 TRIỆU ĐỒNG*\n\nChỉ còn hôm nay, 31/12, để nắm bắt cơ hội sở hữu VinFast VF 6 – mẫu SUV điện mạnh mẽ, năng động, lý tưởng cho gia đình với những ưu đãi hấp dẫn cuối năm.\n🔹 Ưu đãi tới 9% giá trị xe*\n🎁 Tặng 2 năm bảo hiểm vật chất*\nKhép lại năm cũ với một quyết định đáng giá, mở ra năm mới với những hành trình đầy hứng khởi cùng cả gia đình.\n\n(*) Chương trình áp dụng kèm điều kiện, điều khoản.\n\nNhắn tin cho em ngay hôm nay để nhận tư vấn chuyên sâu và sắp xếp lịch lái thử thực tế nhé! 🚗💨\n\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
+      "photo_ids": {},
+      "src_images": [],
+      "created": "2026-12-31T23:39:59.227409+00:00"
     }
   },
   "zalo_done": [
@@ -496,9 +508,6 @@
     "row241"
   ],
   "seen": [
-    "1460845669597016",
-    "1461020412912875",
-    "1461128006235449",
     "1461598762855040",
     "1461553152859601",
     "1461574109524172",
@@ -795,37 +804,40 @@
     "1505362468478669",
     "1505340065147576",
     "https://www.facebook.com/share/v/1NfGJeRQy1/",
-    "1505452015136381"
+    "1505452015136381",
+    "1505688908446025",
+    "1505872788427637",
+    "1505714181776831"
   ],
   "inbox_since": 241,
-  "last_fetch": "2026-12-31T11:40:02.486457+00:00",
+  "last_fetch": "2026-12-31T23:39:59.227409+00:00",
   "fails": {
     "1458834899798093": 2,
     "1459463626401887": 2,
     "1458994806448769": 1
   },
   "bootstrapped": true,
-  "next_code": 299,
+  "next_code": 300,
   "recent_hooks": [
-    "Mỗi chuyến đi sum họp ngày Tết không đơn thuần là một hành trình di chuyển, mà đó là khoảnh khắc cả nhà cùng nhau quây quần trong một không gian trọn ",
     "Nâng tầm trải nghiệm với một chiếc SUV bề thế mà vẫn giữ cho hầu bao thảnh thơi – bài toán tưởng khó nay đã có lời giải thật trọn vẹn. ✨",
     "Muốn xe lái bốc, ngồi êm mà chi phí nuôi nhẹ tênh, ở phân khúc này thực sự khó mẫu xe nào vượt qua được VF 6.",
     "Chạm nhẹ chân ga là cảm nhận trọn vẹn 310 Nm sức kéo tức thì – lợi thế giúp bạn vượt xe dứt khoát, nhập làn an toàn mà không hề có độ trễ khó chịu. 🚀",
     "Từng ngại cảnh chen chúc trong phố đông hay loay hoay tìm chỗ đỗ xe, nhưng từ khi đổi sang chiếc xe điện nhỏ nhắn này, mỗi lần ra đường bỗng trở nên n",
     "150 kW công suất tối đa mang đến khả năng bứt tốc dứt khoát, giúp người cầm lái luôn tự tin và chủ động kiểm soát trong từng cú nhấn ga.",
     "Chở vợ con qua những cung đường dài chưa bao giờ nhẹ đầu đến thế, khi mọi lo toan về an toàn đã có trợ lý ảo và hệ thống hỗ trợ lái thông minh lo trọn",
-    "EC VAN – KHÉP NĂM ƯU ĐÃI, MỞ NĂM ĐẮT HÀNG"
+    "EC VAN – KHÉP NĂM ƯU ĐÃI, MỞ NĂM ĐẮT HÀNG",
+    "Một khi đã trực tiếp cầm lái VF 6, rất khó để bạn muốn quay lại cảm giác của những dòng xe truyền thống cùng tầm. Chiếc SUV điện này không chỉ ghi điể"
   ],
   "usage": {
     "month": "2026-12",
-    "usd": 3.3867,
-    "posts": 350,
+    "usd": 3.4068,
+    "posts": 353,
     "photos": 392,
     "warned": false
   },
   "drafts_day": {
-    "day": "2026-12-31",
-    "count": 4
+    "day": "2027-01-01",
+    "count": 1
   },
   "token_warned": false,
   "posts_day": {
