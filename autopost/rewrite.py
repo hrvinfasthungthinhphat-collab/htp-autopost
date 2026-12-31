@@ -70,6 +70,19 @@ def mask(text: str):
     return masked, protected, specs
 
 
+def _drop_fake_ph(text, n):
+    """Xóa các mã [[Pk]] do AI tự bịa (k > số dòng đã khóa); bỏ luôn dòng chỉ chứa mã bịa."""
+    def fake(m):
+        return "" if int(m.group(1)) > n else m.group(0)
+    lines = []
+    for ln in text.splitlines():
+        new = PH_RE.sub(fake, ln)
+        if new.strip() == "" and ln.strip() != "":
+            continue
+        lines.append(new.rstrip())
+    return "\n".join(lines)
+
+
 def validate(ai_text: str, n_protected: int, original: str, specs=()):
     found = [int(x) for x in PH_RE.findall(ai_text)]
     if found != list(range(1, n_protected + 1)):
@@ -116,7 +129,7 @@ YÊU CẦU VĂN PHONG:
 - Hashtag: giữ hashtag dòng xe, thêm #VinFastHungThinhPhat #VinFastThaiBinh.
 
 QUY TẮC BẮT BUỘC (vi phạm sẽ bị loại):
-- Các mã [[P1]], [[P2]]... là nội dung ưu đãi/chính sách/lưu ý đã khóa. Giữ NGUYÊN mỗi mã đúng 1 lần, đúng thứ tự, đứng riêng 1 dòng.
+{ph_rule}
 - Giữ y nguyên các thông số: {specs}
 - TUYỆT ĐỐI không thêm con số, giá, %, ngày tháng, ưu đãi, quà tặng nào không có trong bài gốc.
 - Không thêm hotline, địa chỉ, link (hệ thống tự thêm chân trang).
@@ -256,7 +269,10 @@ def rewrite(original: str, llm=None, tries=3, recent_hooks=()):
     if not original.strip():
         return "", False, "Bài gốc không có chữ."
     masked, protected, specs = mask(original)
-    prompt = PROMPT.format(angle=random.choice(ANGLES), specs=", ".join(specs) or "(không có)",
+    ph_rule = ("- Các mã [[P1]], [[P2]]... là nội dung ưu đãi/chính sách/lưu ý đã khóa. Giữ NGUYÊN mỗi mã "
+               "đúng 1 lần, đúng thứ tự, đứng riêng 1 dòng." if protected else
+               "- Bài này KHÔNG có mã khóa: tuyệt đối không viết bất kỳ ký hiệu dạng [[P1]], [[P2]] nào.")
+    prompt = PROMPT.format(ph_rule=ph_rule, angle=random.choice(ANGLES), specs=", ".join(specs) or "(không có)",
                            recent="\n".join(f"- {h}" for h in recent_hooks) or "(chưa có)",
                            masked=masked)
     err = None
@@ -266,6 +282,7 @@ def rewrite(original: str, llm=None, tries=3, recent_hooks=()):
         except Exception as e:  # lỗi mạng / quota
             err = f"Lỗi gọi AI: {e}"
             continue
+        out = _drop_fake_ph(out, len(protected))
         err = validate(out, len(protected), original, specs)
         if not err:
             return (unmask(out, protected), True,

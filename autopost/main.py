@@ -370,6 +370,36 @@ def due_for_fetch(st):
     return not last or NOW - datetime.fromisoformat(last) >= timedelta(minutes=config.FETCH_INTERVAL_MIN - 10)
 
 
+def _collage(paths, out_path, width=1080):
+    """Ghép nhiều ảnh xem trước thành 1 ảnh (tiết kiệm hạn mức tin nhắn Zalo)."""
+    from PIL import Image
+    ims = [Image.open(x).convert("RGB") for x in paths[:6]]
+    if len(ims) == 1:
+        ims[0].save(out_path, quality=88)
+        return out_path
+    cols = 2 if len(ims) <= 4 else 3
+    rows = -(-len(ims) // cols)
+    cell = width // cols
+    tiles = []
+    for im in ims:
+        h = int(im.height * cell / im.width)
+        tiles.append(im.resize((cell, h)))
+    row_h = [max(t.height for t in tiles[r * cols:(r + 1) * cols]) for r in range(rows)]
+    sheet = Image.new("RGB", (cell * cols, sum(row_h)), "white")
+    y = 0
+    for r in range(rows):
+        for c, t in enumerate(tiles[r * cols:(r + 1) * cols]):
+            sheet.paste(t, (c * cell, y))
+        y += row_h[r]
+    sheet.save(out_path, quality=85)
+    return out_path
+
+
+def _cmd_line(code):
+    return (f"👉 OK {code} | HUY {code} | XEP {code} | HEN {code} 16:30 | "
+            f"SUA {code} <nội dung> | ANHGOC {code}  (gõ HELP để xem giải thích)")
+
+
 def make_draft(st, post):
     code = str(st.get("next_code", 1))
     st["next_code"] = int(code) + 1
@@ -394,6 +424,13 @@ def make_draft(st, post):
                 photo_ids[page["id"]].append(pid)
                 if n == 0:
                     preview_urls.append(url)
+        if len(files) > 1:
+            try:
+                col = _collage(files, config.WORK_DIR / f"p{code}_collage.jpg")
+                preview_urls = [facebook.upload_unpublished_photo(config.FB_PAGES[0], col)[1]]
+            except Exception as e:
+                print("[zalo] không ghép được ảnh xem trước:", e)
+                preview_urls = preview_urls[:1]
     recent = st.setdefault("recent_hooks", [])
     body, used_ai, note = rewrite.rewrite(post["text"], recent_hooks=recent[-8:])
     if used_ai:
@@ -405,15 +442,10 @@ def make_draft(st, post):
         "photo_ids": photo_ids, "src_images": post.get("images", []), "created": NOW.isoformat(),
     }
     for cid in config.ZALO_ADMIN_CHAT_IDS:
-        for i, url in enumerate(preview_urls):
-            zalo.send_photo(cid, url, f"#{code} – ảnh {i + 1}/{len(preview_urls)}")
+        for url in preview_urls[:1]:
+            zalo.send_photo(cid, url, f"#{code} – {len(files) if post['images'] else 0} ảnh")
         zalo.send_text(cid, f"📝 BẢN NHÁP #{code}" + (f" ({post['why']})" if post.get('why') else "") + f"\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}{logo_note}\n"
-                            f"━━━━━━━━━━━━\n{message}")
-        zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
-                            f"SUA {code} <nội dung mới>  → đăng bản anh sửa\n"
-                            f"ANHGOC {code}  → đăng với ẢNH GỐC VinFast (khi ảnh thay logo bị lỗi)\n"
-                            f"HEN {code} 16:30  → hẹn giờ đăng (vd: HEN {code} 20h | HEN {code} mai 8:00)\n"
-                            f"XEP {code}  → tự xếp vào khung giờ vàng còn trống ({', '.join(config.POST_SLOTS)})")
+                            f"━━━━━━━━━━━━\n{message}\n━━━━━━━━━━━━\n{_cmd_line(code)}")
 
 
 def make_video_draft(st, post):
@@ -436,7 +468,12 @@ def make_video_draft(st, post):
     asset_id = store.put(res["path"], f"draft-{code}.mp4")
     asset_goc = store.put(src, f"draft-{code}-goc.mp4") if config.VIDEO_REPLACE_LOGO else asset_id
     page0 = config.FB_PAGES[0]
-    previews = [facebook.upload_unpublished_photo(page0, p)[1] for p in res["previews"]]
+    try:
+        prev = [_collage(res["previews"], config.WORK_DIR / f"v{code}_collage.jpg")] if res["previews"] else []
+    except Exception as e:
+        print("[zalo] không ghép được khung hình:", e)
+        prev = res["previews"][:1]
+    previews = [facebook.upload_unpublished_photo(page0, p)[1] for p in prev]
     recent = st.setdefault("recent_hooks", [])
     if (post.get("text") or "").strip():
         body, used_ai, note = rewrite.rewrite(post["text"], recent_hooks=recent[-8:])
@@ -462,16 +499,12 @@ def make_video_draft(st, post):
     else:
         lnote = f"⚠️ Không khớp mẫu logo VinFast trong video – anh kiểm tra kỹ. Lỗi: ANHGOC {code} để đăng video gốc"
     for cid in config.ZALO_ADMIN_CHAT_IDS:
-        for i, url in enumerate(previews):
-            zalo.send_photo(cid, url, f"🎬 #{code} – khung hình {i + 1}/{len(previews)}")
+        for url in previews[:1]:
+            zalo.send_photo(cid, url, f"🎬 #{code} – khung hình đầu / giữa / cuối")
         zalo.send_text(cid, f"🎬 BẢN NHÁP VIDEO #{code}" + (f" ({post['why']})" if post.get('why') else "")
                             + f"\nNguồn: {post['url']}\n{'🤖 ' if used_ai else '⚠️ '}{note}\n{lnote}\n"
                             f"📐 {inf['out_w']}×{inf['out_h']}, {inf['dur']:.0f} giây → đăng dạng "
-                            f"{'REELS' if as_reel else 'VIDEO'}\n━━━━━━━━━━━━\n{message}")
-        zalo.send_text(cid, f"👉 Trả lời:\nOK {code}  → đăng lên {len(config.FB_PAGES)} page\nHUY {code}  → bỏ bài\n"
-                            f"SUA {code} <nội dung mới>  → đăng bản anh sửa\n"
-                            f"ANHGOC {code}  → đăng VIDEO GỐC VinFast (khi thay logo bị lỗi)\n"
-                            f"HEN {code} 16:30  → hẹn giờ đăng\nXEP {code}  → tự xếp khung giờ vàng")
+                            f"{'REELS' if as_reel else 'VIDEO'}\n━━━━━━━━━━━━\n{message}\n━━━━━━━━━━━━\n{_cmd_line(code)}")
     return True
 
 

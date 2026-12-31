@@ -147,6 +147,13 @@ def _is_video(item, media):
     return False
 
 
+def _as_text(v):
+    """Nội dung bài có thể là chuỗi hoặc object {text: ...} tùy công cụ."""
+    if isinstance(v, dict):
+        v = v.get("text") or v.get("message") or ""
+    return v.strip() if isinstance(v, str) else ""
+
+
 def parse(item):
     media = item.get("media") or item.get("attachments") or item.get("images") or []
     if isinstance(media, dict):
@@ -165,7 +172,7 @@ def parse(item):
     return {
         "id": str(pid),
         "url": item.get("url") or item.get("postUrl") or item.get("topLevelUrl") or "",
-        "text": (item.get("text") or item.get("message") or item.get("postText") or "").strip(),
+        "text": _as_text(item.get("text") or item.get("message") or item.get("postText")),
         "time": str(item.get("time") or item.get("timestamp") or item.get("date") or ""),
         "images": images[:10],
         "photo_ids": photo_ids[:10],
