@@ -854,21 +854,5 @@
     "2026-12-30T10:30:00+00:00",
     "2027-01-01T01:30:00+00:00"
   ],
-  "scheduled": {
-    "299": {
-      "when": "2027-01-01T01:30:00+00:00",
-      "post_ids": {
-        "1050617144799590": "2692099197898493",
-        "1095519086975480": "1729783395416063",
-        "1043219388877425": "1858075095510233"
-      },
-      "message": "Một khi đã trực tiếp cầm lái VF 6, rất khó để bạn muốn quay lại cảm giác của những dòng xe truyền thống cùng tầm. Chiếc SUV điện này không chỉ ghi điểm bởi độ đầm chắc và ngập tràn công nghệ thông minh, mà còn mang đến cơ hội sở hữu dễ dàng hơn bao giờ hết: ✨\n\n⏰ NGÀY CUỐI CÙNG – SỞ HỮU VF 6 VỚI ƯU ĐÃI TỚI 75 TRIỆU ĐỒNG*\n\nChỉ còn hôm nay, 31/12, để nắm bắt cơ hội sở hữu VinFast VF 6 – mẫu SUV điện mạnh mẽ, năng động, lý tưởng cho gia đình với những ưu đãi hấp dẫn cuối năm.\n🔹 Ưu đãi tới 9% giá trị xe*\n🎁 Tặng 2 năm bảo hiểm vật chất*\nKhép lại năm cũ với một quyết định đáng giá, mở ra năm mới với những hành trình đầy hứng khởi cùng cả gia đình.\n\n(*) Chương trình áp dụng kèm điều kiện, điều khoản.\n\nNhắn tin cho em ngay hôm nay để nhận tư vấn chuyên sâu và sắp xếp lịch lái thử thực tế nhé! 🚗💨\n\n#VinFast #VF6 #VinFastHungThinhPhat #VinFastThaiBinh\n\n----------------------------\n📍 HỆ THỐNG VINFAST HƯNG THỊNH PHÁT – ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC\n📌 Showroom Đông Hưng: Ngã 3 Đông La, Đông Hưng, Hưng Yên\n📌 Showroom Quỳnh Phụ: QL10, thị trấn An Bài, xã Phụ Dực, Hưng Yên (Thị Trấn An Bài, Quỳnh Phụ, Thái Bình)\n📌 Địa điểm lái thử 24/7: Số 2A Quang Trung, phường Trần Hưng Đạo, Hưng Yên (Sở giáo dục & đào tạo cũ)\n📞 Hotline: 0974 489 876\n🌐 Website: https://vinfasthungthinhphat.vn\n👉 Liên hệ ngay hoặc Inbox để nhận báo giá lăn bánh tốt nhất!",
-      "src_images": [],
-      "source_url": "https://www.facebook.com/reel/1713057190134485/",
-      "type": "video",
-      "as_reel": false,
-      "asset_id": 980784467,
-      "asset_goc": 980784467
-    }
-  }
+  "scheduled": {}
 }
